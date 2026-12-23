@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "description": "Só para montar index.html (tipografías e código QR)",
+  "dependencies": {
+    "@fontsource/dela-gothic-one": "*",
+    "@fontsource/familjen-grotesk": "*",
+    "qrcode-generator": "*"
+  }
+}
