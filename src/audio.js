@@ -9,12 +9,21 @@ const AU={on:true,mus:null,
   whis:()=>{o(2100,t,.16,.06,'sine',2350);n(t,.14,.04,2300)},splash:()=>n(t,.6,.4,1800,'lowpass',250),bump:()=>{o(170,t,.12,.3,'sine',70);n(t,.06,.15,600)},fall:()=>o(900,t,.7,.12,'triangle',120),hm:()=>o(170,t,.3,.17,'triangle',250),
   go:()=>o(1175,t,.25,.15),tic:()=>o(587,t,.12,.15),rul:()=>o(440+Math.random()*300,t,.05,.07)})[k]?.()},
  note(f,d){if(this.c){const t=this.c.currentTime;this.osc(f,t,d,.2,'triangle');this.osc(f*2,t,d*.6,.05,'square')}},
- /* re maior, 6/8: oito compases */
- MEL:[69,66,69,74,73,71, 69,66,62,66,67,69, 73,71,69,64,66,67, 69,67,64,61,64,67, 66,62,66,69,66,69, 71,67,71,74,71,74, 73,71,69,67,64,61, 62,66,69,74,0,0],
- BAS:[38,38,45,45,38,43,45,38],ACO:[[62,66,69],[62,66,69],[61,64,69],[61,64,69],[62,66,69],[62,67,71],[61,64,67],[62,66,69]],
+ /* cinco pezas de oito compases; n = pasos por compás, v = velocidade relativa, b/a = pasos de baixo e acorde */
+ TUN:[
+  {nome:'muiñeira',n:6,v:1,b:[0,3],a:[2,5],mel:[69,66,69,74,73,71, 69,66,62,66,67,69, 73,71,69,64,66,67, 69,67,64,61,64,67, 66,62,66,69,66,69, 71,67,71,74,71,74, 73,71,69,67,64,61, 62,66,69,74,0,0],
+   bas:[38,38,45,45,38,43,45,38],aco:[[62,66,69],[62,66,69],[61,64,69],[61,64,69],[62,66,69],[62,67,71],[61,64,67],[62,66,69]]},
+  {nome:'charanga',n:8,v:.98,b:[0,4],a:[2,6],mel:[67,0,71,0,74,0,71,74, 76,74,71,0,67,0,71,0, 72,0,76,0,79,0,76,72, 74,0,78,0,81,0,78,0, 79,78,76,74,71,0,74,0, 76,0,74,71,67,0,71,0, 72,0,76,74,72,0,67,0, 74,72,69,66,69,0,74,0],
+   bas:[43,43,36,38,43,40,36,38],aco:[[62,67,71],[62,67,71],[64,67,72],[62,66,69],[62,67,71],[64,67,71],[64,67,72],[60,66,69]]},
+  {nome:'romaría en menor',n:8,v:.94,b:[0,4],a:[2,6],mel:[69,71,72,0,76,0,72,0, 77,76,74,72,71,0,69,0, 68,71,74,0,76,0,74,71, 77,76,74,71,68,0,71,0, 72,0,76,0,81,0,76,0, 77,79,77,74,69,0,74,0, 76,74,71,68,71,0,74,0, 72,71,69,0,69,0,0,0],
+   bas:[45,45,40,40,45,38,40,45],aco:[[60,64,69],[60,64,69],[62,64,68],[62,64,68],[60,64,69],[62,65,69],[62,64,68],[60,64,69]]},
+  {nome:'valse tolo',n:6,v:.92,b:[0],a:[2,4],mel:[72,0,69,0,65,0, 69,0,72,0,77,0, 76,0,74,0,72,0, 70,0,67,0,64,0, 74,0,70,0,74,77, 77,0,72,0,69,0, 70,69,67,0,64,0, 65,0,69,0,72,0],
+   bas:[41,41,36,36,46,41,36,41],aco:[[60,65,69],[60,65,69],[60,64,70],[60,64,70],[62,65,70],[60,65,69],[60,64,70],[60,65,69]]},
+  {nome:'pasodobre',n:8,v:.9,b:[0,4],a:[2,3,6],mel:[71,0,76,0,77,76,74,0, 72,0,77,0,79,77,76,0, 76,74,72,71,68,0,71,0, 64,68,71,74,76,0,0,0, 72,0,76,0,81,0,79,77, 79,77,76,74,71,0,74,0, 77,76,74,72,69,0,72,0, 71,72,71,68,64,0,0,0],
+   bas:[40,41,40,40,45,43,41,40],aco:[[59,64,68],[60,65,69],[59,64,68],[59,64,68],[60,64,69],[59,62,67],[60,65,69],[59,64,68]]}],
+ tn:0,tune(i){if(i==this.tn)return;this.tn=i;this.k=0},
  play(sp){if(!this.c)return;if(this.mus==sp)return;this.mus=sp;if(!sp){clearInterval(this.iv);return}if(!this.nt||this.nt<this.c.currentTime){this.nt=this.c.currentTime+.08;this.k=0}clearInterval(this.iv);
-  this.iv=setInterval(()=>{const c=this.c;if(this.nt<c.currentTime-.5)this.nt=c.currentTime+.05;while(this.nt<c.currentTime+.16){const k=this.k%48,b=k/6|0,e=k%6,d=1/this.mus,f=m=>440*2**((m-69)/12),ro=(this.k/48|0)%4;
-   const m=this.MEL[k];if(m&&ro!=2)this.osc(f(m+(ro==3?12:0)),this.nt,d*.95,ro==3?.022:.032,'square');
-   if(e==0||e==3)this.osc(f(this.BAS[b]+(e?7:0)),this.nt,d*2,.13,'triangle');if(e==2||e==5)for(const q of this.ACO[b])this.osc(f(q),this.nt,d*.7,.016,'square');
-   if(e==0||e==3)this.noi(this.nt,.05,.09,220,'lowpass');if(e!=1&&e!=4)this.noi(this.nt,.03,e==2||e==5?.05:.02,6500,'highpass');this.nt+=d;this.k++}},40)}
+  this.iv=setInterval(()=>{const c=this.c;if(this.nt<c.currentTime-.5)this.nt=c.currentTime+.05;while(this.nt<c.currentTime+.16){const S=this.TUN[this.tn],N=S.n*8,k=this.k%N,b=k/S.n|0,e=k%S.n,d=1/(this.mus*S.v),f=m=>440*2**((m-69)/12),ro=(this.k/N|0)%4,m=S.mel[k];
+   if(m&&ro!=2)this.osc(f(m+(ro==3&&m<77?12:0)),this.nt,d*.95,ro==3?.022:.032,'square');const bi=S.b.indexOf(e);if(bi>=0){this.osc(f(S.bas[b]+(bi?7:0)),this.nt,d*2,.13,'triangle');this.noi(this.nt,.05,.09,220,'lowpass')}
+   if(S.a.includes(e))for(const q of S.aco[b])this.osc(f(q),this.nt,d*.7,.016,'square');if(bi>=0||S.a.includes(e))this.noi(this.nt,.03,bi>=0?.02:.05,6500,'highpass');this.nt+=d;this.k++}},40)}
 };

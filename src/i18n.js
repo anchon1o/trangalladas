@@ -42,6 +42,9 @@ const T={
  enequipos:['Por equipos','Per equips','Taldeka','Por equipos'],
  todos:['Todos á vez','Tots alhora','Denok batera','Todos a la vez'],
  sinrede:['Sen conexión coa sala. Reintentando…','Sense connexió amb la sala. Reintentant…','Gelarekin konexiorik ez. Berriro saiatzen…','Sin conexión con la sala. Reintentando…'],
+ volta:['Volta','Volta','Itzulia','Vuelta'],seguinte:['rematada','acabada','amaituta','terminada'],calibra:['Axustar o retardo da tele','Ajusta el retard de la tele','Doitu telebistaren atzerapena','Ajustar el retardo de la tele'],calmira:['Toca no móbil xusto cando a bóla bote','Toca al mòbil just quan la bola boti','Ukitu mugikorra bolak lurra jotzean','Toca en el móvil justo cuando la bola bote'],calfeito:['Tele axustada!','Tele ajustada!','Telebista doituta!','¡Tele ajustada!'],caltoca:['Toca ao botar!','Toca al bot!','Ukitu botean!','¡Toca al botar!'],
+ gustou:['Gustouche este xogo?','T’ha agradat aquest joc?','Gustatu zaizu joko hau?','¿Te ha gustado este juego?'],grazas:['Grazas! Por que?','Gràcies! Per què?','Eskerrik asko! Zergatik?','¡Gracias! ¿Por qué?'],m_longo:['Longo','Llarg','Luzea','Largo'],m_curto:['Curto','Curt','Laburra','Corto'],m_dificil:['Difícil','Difícil','Zaila','Difícil'],m_facil:['Fácil','Fàcil','Erraza','Fácil'],m_lioso:['Non se entende','No s’entén','Ez da ulertzen','No se entiende'],m_rapido:['Moi rápido','Massa ràpid','Azkarregia','Muy rápido'],
+ valora:['Valoracións dos xogos','Valoracions dels jocs','Jokoen balorazioak','Valoraciones de los juegos'],senvotos:['Aínda non hai votos','Encara no hi ha vots','Oraindik ez dago botorik','Todavía no hay votos'],
  mira:['Mira a tele','Mira la tele','Begiratu telebista','Mira la tele'],
 };
 /* nome e instrución de cada xogo */
