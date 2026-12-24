@@ -161,9 +161,9 @@ ref:'pementos garda xa ladrons toupas karate boxeo canas saida cores furna carri
 pun:'crono cunca martelo torre acantilado recta diana canastra arco bolos porterias canon doce tortilla grua curling paracaidas chourizo caixaforte retrato traca globo aterra ra afiador xusto tarta pesca fogos tanques golf portaminas',
 mov:'cesta sumo labirinto gaivota equilibrio pinta cadeiras xabaris serpe ovos xeo coroa foco bomba coches vallas calson numeros cinta tomates galinas neve eslalon tesouro estatuas cristais carril cruza pelexa',
 sal:'corda avoa voa valos pataca muino patas xeo gaivota equilibrio xabaris tomates furna cruza bomba petardos pelexa',
-cab:'memoria ponte orde comanda codigo segue volta dictado conta balanza casa libros falta escaleira coreo reloxos calcetin caixaforte',
+cab:'memoria ponte orde comanda codigo segue volta conta balanza casa libros falta escaleira coreo reloxos calcetin caixaforte',
 oll:'vacas trileiro mais sombra intruso maior cables pares pequeno falta xirado calcetin chaves cores garda dados retrato ladrons calson',
-oid:'ritmo sobe acorde cantasnotas dictado piano fogos coreo memoria cadeiras estatuas',
+oid:'ritmo sobe acorde cantasnotas piano fogos coreo memoria cadeiras estatuas',
 sor:'unica penalti moeda ppt maioria apostas trileiro codigo',
 equ:'tira trainera futbol',
 dep:'sumo penalti bolos arco curling boxeo karate eslalon porterias canastra diana tira trainera futbol beisbol golf vallas coches'}))for(const k of q.split(' '))(TIPOS[k]||(TIPOS[k]=[])).push(t);
