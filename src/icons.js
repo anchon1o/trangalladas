@@ -139,6 +139,15 @@ tesouro(){R(-36,-8,72,42,5,m);C.beginPath();C.ellipse(0,-8,36,24,0,PI,TAU);C.fil
 muino(){P(n,[-16,44],[16,44],[11,-8],[-11,-8]);P(r,[-15,-8],[15,-8],[0,-26]);for(let i=0;i<4;i++){const q=i*PI/2+.5;L(0,-8,cos(q)*38,-8+sin(q)*38,8,m)}Q(0,-8,6,y)},
 pelexa(){R(-44,18,88,12,6,g);P(m,[-40,30],[40,30],[0,48]);R(-40,-14,30,8,4,y);pers(-14,8,.75,b);pers(20,-14,.75,r);est(4,-10,15,w)},
 petardos(){R(-44,-44,26,26,5,m);R(18,-44,26,26,5,m);R(-44,18,26,26,5,m);R(18,18,26,26,5,m);R(-10,-44,20,88,8,o);R(-44,-10,88,20,8,o);Q(0,2,19,k);E(-6,-4,5,4,'#6b658c');L(10,-12,18,-24,4,n,3);est(19,-26,8,y)},
+foguetes(){L(-6,46,0,20,6,y);L(6,46,0,22,6,o);P(r,[-14,-14],[14,-14],[0,-44]);R(-14,-15,28,38,4,b);P(r,[-14,8],[-28,26],[-14,24]);P(r,[14,8],[28,26],[14,24]);Q(0,0,7,w);est(-34,-26,9,y);est(34,-30,11,G)},
+beisbol(){C.save();C.rotate(.7);R(-9,-46,18,64,9,'#e2a25a');R(-5,14,10,32,4,m);C.restore();Q(-20,-20,18,w);A(-38,-20,14,-.8,.8,3,r);A(-2,-20,14,2.4,3.9,3,r)},
+golf(){E(6,36,38,10,G);E(6,34,10,4,k);L(6,34,6,-44,5,w);P(r,[6,-44],[38,-30],[6,-16]);Q(-26,28,9,w)},
+vallas(){for(const i of[-1,1])L(i*30,42,i*30,-6,6,s);R(-40,-16,80,16,3,w);for(const i of[-1,0,1])R(i*26-7,-16,14,16,0,r);pers(0,-24,.7,y)},
+portaminas(){C.save();C.rotate(.6);R(-4,-48,8,12,2,s);R(-11,-38,22,54,5,b);P(s,[-11,16],[11,16],[4,30],[-4,30]);R(-2,30,4,14,0,k);C.restore();L(-40,42,-14,42,4,k,4)},
+tanques(){R(-36,2,64,26,12,k);for(const i of[-24,-4,16])Q(i,16,8,s);R(-28,-14,46,20,8,g);Q(-6,-16,14,g);L(4,-20,38,-30,9,g);Q(46,-33,6,y)},
+futbol(){Q(0,0,32,w);P(k,[0,-12],[12,-3],[7,11],[-7,11],[-12,-3]);for(let i=0;i<5;i++){const q=i*TAU/5-PI/2;L(cos(q)*12,sin(q)*12,cos(q)*29,sin(q)*29,4,k)}Q(-34,30,9,r);Q(34,30,9,b)},
+coches(){C.save();C.rotate(.5);R(-20,-36,40,72,14,r);R(-14,-20,28,16,5,'#bfe9ff');R(-14,14,28,10,4,'#bfe9ff');for(const i of[-1,1]){R(i*22-5,-28,10,18,4,k);R(i*22-5,12,10,18,4,k)}R(-4,-36,8,72,0,'#fff8');C.restore()},
+calson(){for(let i=0;i<9;i++)pers((i%3-1)*28,(i/3|0)*28-20,.55,i==4?y:s);T('?',0,-38,24,w)},
 patas(){R(-48,-48,96,12,0,s);R(-48,36,96,12,0,s);C.save();C.translate(-10,-10);C.scale(1,-1);pers(0,4,.9,y);C.restore();P(r,[14,36],[24,14],[34,36]);P(r,[28,36],[38,20],[48,36])},
 curling(){E(0,26,44,12,'#d2e8f5');E(0,16,32,16,'#c98a12');E(0,8,32,16,y);Q(-12,8,4,'#e2952a');Q(10,12,3,'#e2952a');L(-14,-8,-14,-24,6,r);L(-14,-24,12,-24,8,r)}};
  let G_BG='#4fa8e0';
@@ -148,12 +157,13 @@ const icona=(c,q,x,y,z)=>{rr(c,x-z/2,y-z/2,z,z,z*.24,G[q].bg);c.save();c.beginPa
 /* tipos de xogo (o primeiro é o principal) */
 const TIPOS={};for(const[t,q]of Object.entries({
 rap:'gaita carreira pinchos muxe tira manivela lata talar empacho caramelos letras telefono bocadillo canas pratos sardinas piano',
-ref:'pementos garda xa ladrons toupas karate boxeo canas saida cores furna carril',
-pun:'crono cunca martelo torre acantilado recta diana canastra arco bolos porterias canon doce tortilla grua curling paracaidas chourizo caixaforte retrato traca globo aterra ra afiador xusto tarta pesca fogos',
-mov:'cesta sumo labirinto gaivota equilibrio pinta cadeiras xabaris serpe ovos xeo coroa foco bomba numeros cinta tomates galinas neve eslalon tesouro estatuas cristais carril cruza pelexa',
+ref:'pementos garda xa ladrons toupas karate boxeo canas saida cores furna carril foguetes beisbol',
+pun:'crono cunca martelo torre acantilado recta diana canastra arco bolos porterias canon doce tortilla grua curling paracaidas chourizo caixaforte retrato traca globo aterra ra afiador xusto tarta pesca fogos tanques golf portaminas',
+mov:'cesta sumo labirinto gaivota equilibrio pinta cadeiras xabaris serpe ovos xeo coroa foco bomba coches vallas calson numeros cinta tomates galinas neve eslalon tesouro estatuas cristais carril cruza pelexa',
 sal:'corda avoa voa valos pataca muino patas xeo gaivota equilibrio xabaris tomates furna cruza bomba petardos pelexa',
 cab:'memoria ponte orde comanda codigo segue volta dictado conta balanza casa libros falta escaleira coreo reloxos calcetin caixaforte',
-oll:'vacas trileiro mais sombra intruso maior cables pares pequeno falta xirado calcetin chaves cores garda dados retrato ladrons',
+oll:'vacas trileiro mais sombra intruso maior cables pares pequeno falta xirado calcetin chaves cores garda dados retrato ladrons calson',
 oid:'ritmo sobe acorde cantasnotas dictado piano fogos coreo memoria cadeiras estatuas',
 sor:'unica penalti moeda ppt maioria apostas trileiro codigo',
-equ:'tira trainera'}))for(const k of q.split(' '))(TIPOS[k]||(TIPOS[k]=[])).push(t);
+equ:'tira trainera futbol',
+dep:'sumo penalti bolos arco curling boxeo karate eslalon porterias canastra diana tira trainera futbol beisbol golf vallas coches'}))for(const k of q.split(' '))(TIPOS[k]||(TIPOS[k]=[])).push(t);

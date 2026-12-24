@@ -15,6 +15,8 @@ const RX=o=>({T:60,noclock:1,bg:o.bg,ctl:o.ctl,quiet:o.quiet,
  input(g,p,m){const r=g.rx;if(!r||r.done)return;if(g.t<r.t0+r.lead||r.fs&&m.ti<r.t0+r.lead){if(r.fs&&g.t>r.t0+.5&&rxAdd(g,p,false,m.ti)){p.mood='hot';g.sfx('bad');g.buzz(p)}return}if(rxAdd(g,p,m.v===r.v,m.ti)){p.mood='wow';g.sfx('tap')}},
  bot(g,p){const r=g.rx;if(!r||r.done||r.a.has(p.i)||g.t<r.t0+r.lead)return;if(p.br!==r){p.br=r;p.bt=r.t0+r.lead+rnd(...(o.bt||[.5,1.3]))/p.sk;p.bg=Math.random()<(r.v===null?.13:o.ac||.88)}if(g.t>p.bt){if(r.v===null){if(p.bg)this.input(g,p,{v:0,ti:g.t})}else this.input(g,p,{v:p.bg?r.v:pick(o.ctl.b).k,ti:g.t})}},
  draw(c,g){o.draw(c,g,g.rx,g.rx?g.t-g.rx.t0:0);row(c,g,{s:1})}});
+/* a mesma disposición ca na tele: QH, catro en fila; QV, unhas enriba doutras */
+const QH=()=>Q4().map((z,i)=>({...z,x:i/4,y:0,w:.2505,h:1})),QV=n=>Q4().slice(0,n).map((z,i)=>({...z,x:0,y:i/n,w:1,h:1/n+.0005}));
 const bub=(c,x,y,r,z,on)=>{ell(c,x,y+6,r,r,'rgba(36,22,61,.35)');ell(c,x,y,r,r,on===0?'#8d82a3':z.col);ico(c,z.ic,x,y,r*1.05,z.ink)};
 const Q4=()=>[Z(0,0,0,.5,.5,CO.v,'circ','v'),Z(1,.5,0,.5,.5,CO.a,'cad','a'),Z(2,0,.5,.5,.5,CO.m,'tri','m',INK),Z(3,.5,.5,.5,.5,CO.e,'rom','e')],Q3=()=>[0,1,2].map(i=>Z(i,i/3,0,1/3+.0005,1,[CO.v,CO.a,CO.m][i],['circ','cad','tri'][i],['v','a','m'][i],i==2?INK:'#fff'));
 
