@@ -87,4 +87,8 @@ const TB={
 let LG=0;try{const l=localStorage.getItem('tg-l');if(l&&LANGS.includes(l))LG=LANGS.indexOf(l)}catch{}
 /* nome de cada personaxe, na orde de CH; é tamén o nome dos robots */
 const NCH=[['Pemento','Pebrot','Piperra','Pimiento'],['Centola','Cranca','Txangurroa','Centollo'],['Mexillón','Musclo','Muskuilua','Mejillón'],['Tetilla','Tetilla','Tetilla','Tetilla'],['Polbo','Pop','Olagarroa','Pulpo'],['Percebe','Percebe','Lanperna','Percebe'],['Cebola','Ceba','Tipula','Cebolla'],['Castaña','Castanya','Gaztaina','Castaña'],['Cabaza','Carabassa','Kalabaza','Calabaza'],['Allo','All','Baratxuria','Ajo'],['Sardiña','Sardina','Sardina','Sardina'],['Pera','Pera','Madaria','Pera'],['Cogomelo','Bolet','Perretxikoa','Champiñón'],['Remolacha','Remolatxa','Erremolatxa','Remolacha'],['Lagostino','Llagostí','Otarrainxka','Langostino'],['Repolo','Col','Aza','Repollo']];
+/* os avisos veñen da tele no idioma da tele; o móbil pásaos ao seu */
+let TRL;const TRS=(s,de)=>{if(de==null||de==LG)return s;TRL||(TRL=[...Object.values(T),...Object.values(TB)].filter(a=>Array.isArray(a)&&a.length==4&&a.every(x=>typeof x=='string'&&x.trim())));const b=TRL.filter(a=>s===a[de]||s.startsWith(a[de]+' ')).sort((x,y)=>y[de].length-x[de].length)[0];return b?b[LG]+s.slice(b[de].length):s};
+/* sen escoller nada, un móbil en galego, catalán ou éuscaro usa o seu idioma; o resto segue o da tele */
+let AL=0;const autol=()=>{try{if(localStorage.getItem('tg-l'))return}catch{}const i=LANGS.indexOf((navigator.language||'').slice(0,2).toLowerCase());if(i>=0&&LANGS[i]!='es'){LG=i;AL=1;document.documentElement.lang=LANGS[i]}};
 const L=k=>T[k][LG], LGt=(g,j)=>TG[g][LG][j], LB=k=>TB[k]?TB[k][LG]:k;

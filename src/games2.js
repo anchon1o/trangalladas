@@ -125,7 +125,7 @@ G.ritmo={bg:'#33225a',T:40,noclock:1,quiet:1,ctl:{o:'v',k:'tap',b:[Z(0,0,0,1,1,'
 
 const XA=[['XA!',['XAMÓN!','XABÓN!','XABARIL!','XARDÍN!','XEADA!','XATO!']],['JA!',['JAQUETA!','JARDÍ!','JAPÓ!','JOC!','JULIOL!','JERSEI!']],['ORAIN!',['ORAINDIK!','ORDAIN!','ORDUAN!','ORAIN EZ!','ORRAZIA!','ORENA!']],['¡YA!',['¡YAYA!','¡YATE!','¡YAK!','¡YEMA!','¡YOGUR!','¡YOYÓ!']]];
 G.xa=RX({N:9,bg:'#e8382f',bad:2,bt:[.28,.65],hold:.6,gap:1.6,ac:.95,ctl:{o:'v',k:'tap',b:[Z(0,0,0,1,1,'#ffc62b','tap','xa',INK)]},
- init(g){g.q=shuffle([1,1,1,1,0,0,0,0,1])},make(g,k){const ok=g.q[k];return{v:ok?0:null,s:ok?XA[LG][0]:pick(XA[LG][1]),w:1.1,rot:rnd(-.12,.12)}},
+ init(g){g.q=shuffle([1,1,1,1,0,0,0,0,1])},tick(g,r){const k=r.done?0:r.W;if(r.pk!==k){r.pk=k;g.P.forEach(p=>g.pad(p,{k,ko:1}))}},make(g,k){const ok=g.q[k],i=rint(0,5),W=XA.map(a=>ok?a[0]:a[1][i]);return{v:ok?0:null,W,s:W[LG],w:1.1,rot:rnd(-.12,.12)}},
  draw(c,g,r,u){for(let i=0;i<20;i++){const q=i/20*TAU;poly(c,[[800,330],[800+1700*cos(q+g.t*.2),330+1700*sin(q+g.t*.2)],[800+1700*cos(q+.157+g.t*.2),330+1700*sin(q+.157+g.t*.2)]],'#f0503f')}
   if(r){const k=back(u/.12);c.save();c.translate(800,340);c.scale(k,k);const p=[];for(let i=0;i<32;i++){const q=i/32*TAU,R=i%2?1:.84;p.push([cos(q)*640*R,sin(q)*280*R])}poly(c,p.map(([a,b])=>[a,b+16]),INK);poly(c,p,r.done?(r.v===0?'#7dff9b':'#d9cfe6'):'#fff');txt(c,r.s,0,0,170,INK,{rot:r.rot,max:940});c.restore()}else txt(c,'…',800,330,200,'#fff')}});
 
