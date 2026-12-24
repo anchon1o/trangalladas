@@ -89,4 +89,4 @@ Object.assign(TG,{
  apostas:[['O gran premio','Aposta por un caracol. Canto máis difícil, máis puntos'],['El gran premi','Aposta per un cargol. Com més difícil, més punts'],['Sari nagusia','Egin apustu barraskilo baten alde. Zailagoa, puntu gehiago'],['El gran premio','Apuesta por un caracol. Cuanto más difícil, más puntos']],
 });
 Object.assign(TB,{axita:['Axita!','Sacseja!','Astindu!','¡Agita!'],lanzatarta:['Tarta!','Pastís!','Tarta!','¡Tarta!'],tomate:['Tomate','Tomàquet','Tomatea','Tomate'],queixo:['Queixo','Formatge','Gazta','Queso'],leituga:['Leituga','Enciam','Letxuga','Lechuga'],carne:['Carne','Carn','Haragia','Carne'],bota1:['Bota!','Bota!','Salto!','¡Bota!'],agora:['Agora!','Ara!','Orain!','¡Ahora!'],lume2:['Lume!','Foc!','Su!','¡Fuego!'],corre:['Corre','Corre','Korrika','Corre'],xiraxira:['Xira, xira!','Gira, gira!','Biratu!','¡Gira, gira!'],golpea:['Golpea!','Colpeja!','Jo!','¡Golpea!'],esquiva:['Esquiva!','Esquiva!','Saihestu!','¡Esquiva!'],come:['Come!','Menja!','Jan!','¡Come!'],abre:['Abre!','Obre!','Ireki!','¡Abre!'],arranca:['Arranca!','Arrenca!','Abiatu!','¡Arranca!']});
-const GK=Object.keys(G);
+
