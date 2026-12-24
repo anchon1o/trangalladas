@@ -4735,7 +4735,7 @@ const PTS=(pos,n,ult,N)=>ult&&pos>1?0:min(N>4?10:12,TAB[clamp(n,1,8)][pos-1]);
 const APO=k=>['mash','alt'].includes(G[k].ctl.k),BAD=f=>f.c=='#ffe14a'||/^[−…]/.test(f.s);
 const SIN=r=>r<80?2:r<180?1:0;
 class Host{
- constructor(cv,ui,o={}){this.cv=cv;this.c=cv.getContext('2d');this.ui=ui;this.o=o;this.P=new Map;this.st='lobby';this.nr=10;this.lag=clamp(+(ls('tg-lag')??.09));const Q=(ls('tg-q')||'').split('|');if(Q[1]==new Date().toDateString())LOW=this.ql=+Q[0]||0;this.t0=now();this.tt=now();this.parts=[];this.tr=0;this.bag=[];this.tc={};this.ap=0;this.pl=[];this.qe=[];this.md={m:'n',eq:0,so:0,ue:0,te:''};this.tot=10;this.vel=1;this.code=o.code||'SOLO';this.seq=1;
+ constructor(cv,ui,o={}){this.cv=cv;this.c=cv.getContext('2d');this.ui=ui;this.o=o;this.P=new Map;this.st='lobby';this.nr=10;this.lag=clamp(+(ls('tg-lag')??.09));const Q=(ls('tg-q')||'').split('|');if(Q[1]==new Date().toDateString())LOW=this.ql=+Q[0]||0;this.t0=now();this.tt=now();this.parts=[];this.tr=0;this.bag=[];this.tc={};this.ap=0;this.pl=[];this.qe=[];/* as sorpresas veñen acesas, agás no modo para probar só */this.md={m:'n',eq:0,so:o.solo?0:1,ue:0,te:''};this.tot=10;this.vel=1;this.code=o.code||'SOLO';this.seq=1;
   this.on=this.on.bind(this);this.frame=this.frame.bind(this);this.last=now();requestAnimationFrame(this.frame)}
  list(){return[...this.P.values()].sort((a,b)=>a.ord-b.ord)}
  to(pid,m){if(!this.locs?.to(pid,m))this.net.to(pid,m)}
