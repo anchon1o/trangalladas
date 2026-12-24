@@ -106,4 +106,4 @@ Object.assign(TG,{
  traca:[['A gran traca','Fai estoupar o foguete cando estea no máis alto'],['La gran traca','Fes esclatar el coet quan sigui al punt més alt'],['Traka handia','Lehertu suziria gorenean dagoenean'],['La gran traca','Haz estallar el cohete cuando esté en lo más alto']],
 });
 Object.assign(TB,{tensa:['Mantén e solta','Mantén i deixa anar','Eutsi eta askatu','Mantén y suelta'],lanza:['Lanza!','Llança!','Bota!','¡Lanza!'],desenvolve:['Desenvolve','Desembolica','Atera papera','Desenvuelve'],estoura:['Pum!','Pum!','Danba!','¡Pum!']});
-const GK=Object.keys(G);
+
