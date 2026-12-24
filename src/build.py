@@ -8,9 +8,9 @@ ff=''.join(f"@font-face{{font-family:'{n}';font-weight:{w};src:url(data:font/wof
 qr=open('node_modules/qrcode-generator/dist/qrcode.js').read()
 h=f'''<!DOCTYPE html>
 <html lang="gl"><head><meta charset="utf-8"><title>Trangalladas</title>
-<meta name="claude:search" content="Trangalladas: xogo de festa de minixogos absurdos para a tele, co móbil de mando. A party game of 70 very short button-mashing and reaction minigames for 2 to 8 players: one screen shows the game, each phone is a controller. Flat colourful cartoon style with vegetable and seafood characters. Also has a single-screen mode against bots.">
+<meta name="claude:search" content="Trangalladas: xogo de festa de minixogos absurdos para a tele, co móbil de mando. A party game of 72 very short button-mashing and reaction minigames for 2 to 8 players: one screen shows the game, each phone is a controller. Flat colourful cartoon style with vegetable and seafood characters. Also has a single-screen mode against bots.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffc62b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Minixogos absurdos para a tele, co móbil de mando"><link rel="icon" href="trangalladas.png"><link rel="apple-touch-icon" href="trangalladas.png"><link rel="manifest" href="manifest.json"><meta property="og:title" content="Trangalladas"><meta property="og:description" content="70 minixogos absurdos para a tele, co móbil de mando"><meta property="og:image" content="https://trangalladas.vercel.app/trangalladas.png"><style>
+<meta name="description" content="Minixogos absurdos para a tele, co móbil de mando"><link rel="icon" href="trangalladas.png"><link rel="apple-touch-icon" href="trangalladas.png"><link rel="manifest" href="manifest.json"><meta property="og:title" content="Trangalladas"><meta property="og:description" content="72 minixogos absurdos para a tele, co móbil de mando"><meta property="og:image" content="https://trangalladas.vercel.app/trangalladas.png"><style>
 {r('style.css')}</style></head><body><div id="app"></div>
 <style>
 {ff}</style>
@@ -19,6 +19,6 @@ h=f'''<!DOCTYPE html>
 <script>
 {{
 '''
-h+='\n'.join(r(f+'.js') for f in['art','i18n','games','games2','games3','games4','net','audio','host','pad','main'])
+h+='\n'.join(r(f+'.js') for f in['art','i18n','games','games2','games3','games4','games5','net','audio','host','pad','main'])
 h+='\n}\n</script></body></html>\n'
 open('../index.html','w').write(h);print(len(h))

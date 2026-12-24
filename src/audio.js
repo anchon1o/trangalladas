@@ -7,6 +7,7 @@ const AU={on:true,mus:null,
   tap:()=>o(620+Math.random()*120,t,.06,.09,'triangle'),ok:()=>{o(784,t,.09,.13);o(1175,t+.08,.16,.13)},bad:()=>o(190,t,.3,.17,'sawtooth',85),pop:()=>o(300,t,.12,.2,'sine',800),
   win:()=>[587,740,880,1175].forEach((f,i)=>o(f,t+i*.07,.2,.12)),boom:()=>{n(t,.5,.55,900,'lowpass',90);o(140,t,.4,.4,'sine',40)},jump:()=>o(260,t,.16,.08,'square',620),whip:()=>n(t,.13,.22,900,'bandpass',3200),
   whis:()=>{o(2100,t,.16,.06,'sine',2350);n(t,.14,.04,2300)},splash:()=>n(t,.6,.4,1800,'lowpass',250),bump:()=>{o(170,t,.12,.3,'sine',70);n(t,.06,.15,600)},fall:()=>o(900,t,.7,.12,'triangle',120),hm:()=>o(170,t,.3,.17,'triangle',250),
+  pand:()=>{n(t,.12,.4,420,'bandpass');n(t,.16,.13,7500,'highpass')},
   go:()=>o(1175,t,.25,.15),tic:()=>o(587,t,.12,.15),rul:()=>o(440+Math.random()*300,t,.05,.07)})[k]?.()},
  note(f,d){if(this.c){const t=this.c.currentTime;this.osc(f,t,d,.2,'triangle');this.osc(f*2,t,d*.6,.05,'square')}},
  /* cinco pezas de oito compases; n = pasos por compás, v = velocidade relativa, b/a = pasos de baixo e acorde */
@@ -21,6 +22,9 @@ const AU={on:true,mus:null,
    bas:[41,41,36,36,46,41,36,41],aco:[[60,65,69],[60,65,69],[60,64,70],[60,64,70],[62,65,70],[60,65,69],[60,64,70],[60,65,69]]},
   {nome:'pasodobre',n:8,v:.9,b:[0,4],a:[2,3,6],mel:[71,0,76,0,77,76,74,0, 72,0,77,0,79,77,76,0, 76,74,72,71,68,0,71,0, 64,68,71,74,76,0,0,0, 72,0,76,0,81,0,79,77, 79,77,76,74,71,0,74,0, 77,76,74,72,69,0,72,0, 71,72,71,68,64,0,0,0],
    bas:[40,41,40,40,45,43,41,40],aco:[[59,64,68],[60,65,69],[59,64,68],[59,64,68],[60,64,69],[59,62,67],[60,65,69],[59,64,68]]}],
+ /* un paso dunha peza nun instante exacto do reloxo de audio; lead: nota que toca golpear */
+ paso(S,k,at,d,lead){const b=(k/S.n|0)%8,e=k%S.n,f=m=>440*2**((m-69)/12),m=S.mel[k%(S.n*8)],bi=S.b.indexOf(e);if(lead){this.osc(f(lead),at,d*1.5,.075,'square');this.osc(f(lead+12),at,d*.8,.03,'triangle')}else if(m)this.osc(f(m),at,d*.8,.012,'square');
+  if(bi>=0){this.osc(f(S.bas[b]+(bi?7:0)),at,d*2,.17,'triangle');this.noi(at,.09,.3,150,'lowpass')}if(S.a.includes(e))for(const q of S.aco[b])this.osc(f(q),at,d*.8,.024,'square');this.noi(at,.03,S.a.includes(e)?.07:.025,6500,'highpass')},
  tn:0,tune(i){if(i==this.tn)return;this.tn=i;this.k=0},
  play(sp){if(!this.c)return;if(this.mus==sp)return;this.mus=sp;if(!sp){clearInterval(this.iv);return}if(!this.nt||this.nt<this.c.currentTime){this.nt=this.c.currentTime+.08;this.k=0}clearInterval(this.iv);
   this.iv=setInterval(()=>{const c=this.c;if(this.nt<c.currentTime-.5)this.nt=c.currentTime+.05;while(this.nt<c.currentTime+.16){const S=this.TUN[this.tn],N=S.n*8,k=this.k%N,b=k/S.n|0,e=k%S.n,d=1/(this.mus*S.v),f=m=>440*2**((m-69)/12),ro=(this.k/N|0)%4,m=S.mel[k];
