@@ -19,6 +19,7 @@ function _bind(ctl,kind){const b=ctl.b,n=b.length,K=(...a)=>a.map(s=>s.split(' '
  const sy=dp=>{const f=b.map(z=>SYM[z.ic]),L=['N','S','W','E'].filter(q=>!f.includes(q));return b.map((z,i)=>[f[i]||L.shift(),...dp[i]])};
  if(n==2)return pd?(ps&&SYM[b[0].ic]?sy([['l','L'],['r','R']]):P('W l L','E r R')):kind=='k1'?K('A','D'):K('<','>');
  if(n==3)return pd?(ps&&SYM[b[0].ic]?sy([['l'],['u','d'],['r']]):P('W l','N u d S','E r')):kind=='k1'?K('A','S W','D'):K('<','^ v','>');
+ if(ctl.dir)return pd?P('r E','l W','u N','d S'):kind=='k1'?K('D','A','W','S'):K('>','<','^','v');
  if(n==4)return pd?P('E r','W l','N u','S d'):kind=='k1'?K('A','S','D','F'):K('<','^','v','>');
  if(n==5)return pd?P('L','W','N S','E','R'):kind=='k1'?K('A','S','D','F','G'):K('H','J','K','L',';');
  return pd?(ps?P('E','W','N','S','R L','u l d r'):P('l','u','r','W','N S','E')):kind=='k1'?K('Q','W','E','A','S','D'):K('I','O','P','K','L',';')}

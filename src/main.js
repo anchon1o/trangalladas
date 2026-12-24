@@ -18,7 +18,7 @@ function home(){clean();AU.play(0);app.className='home';let stop=0;clean=()=>{st
   app.innerHTML='<canvas class="bgc"></canvas><main><h1>Trangalladas</h1><p></p><nav></nav></main>';app.querySelector('p').textContent=L('lema');B.forEach(([i,t,f],k)=>{const b=$(`<button class="hb h${k}">${IC[i]}<span>${t}</span></button>`);b.onclick=()=>{AU.go();f()};app.querySelector('nav').append(b)});app.append(flags());
   const cv=app.firstChild,c=cv.getContext('2d'),h=app.querySelector('h1');h.innerHTML=[...'Trangalladas'].map((q,i)=>`<span style="--i:${i}">${q}</span>`).join('');h.setAttribute('aria-label','Trangalladas');
   const f=()=>{if(stop||!cv.isConnected)return;requestAnimationFrame(f);const r=min(2,devicePixelRatio||1),w=cv.clientWidth,H2=cv.clientHeight;if(cv.width!=w*r|0||cv.height!=H2*r|0){cv.width=w*r;cv.height=H2*r}c.setTransform(r,0,0,r,0,0);const t=now();c.fillStyle='#ffc62b';c.fillRect(0,0,w,H2);Host.prototype.rays.call(0,c,w/2,H2*.62,'#ffd24f',t);const n=w<560?5:8,s=min(w/n/104,H2/560),y=H2-16*s;c.fillStyle='#eaa81c';c.fillRect(0,H2-40*s,w,60*s);
-   for(let i=0;i<n;i++){const u=(t*.9+i*.37)%5,a=u<.6?70*s*4*(u/.6)*(1-u/.6):0;chr(c,(i*3)%8,w*(i+.5)/n,y,s,{air:a,mood:a?'win':'ok',arms:a?'up':undefined})}};f()};
+   for(let i=0;i<n;i++){const u=(t*.9+i*.37)%5,a=u<.6?70*s*4*(u/.6)*(1-u/.6):0;chr(c,(i*3)%16,w*(i+.5)/n,y,s,{air:a,mood:a?'win':'ok',arms:a?'up':undefined})}};f()};
  redo=d;d()}
 const REST=(q,o={})=>fetch(SUPA_URL+'/rest/v1/'+q,{...o,headers:{apikey:SUPA_KEY,'Content-Type':'application/json',Prefer:'return=minimal',...o.headers}});
 const vota=x=>REST('tra_votos',{method:'POST',body:JSON.stringify(x)}).catch(()=>{});

@@ -46,6 +46,8 @@ const T={
  gustou:['Gustouche este xogo?','T’ha agradat aquest joc?','Gustatu zaizu joko hau?','¿Te ha gustado este juego?'],grazas:['Grazas! Por que?','Gràcies! Per què?','Eskerrik asko! Zergatik?','¡Gracias! ¿Por qué?'],m_longo:['Longo','Llarg','Luzea','Largo'],m_curto:['Curto','Curt','Laburra','Corto'],m_dificil:['Difícil','Difícil','Zaila','Difícil'],m_facil:['Fácil','Fàcil','Erraza','Fácil'],m_lioso:['Non se entende','No s’entén','Ez da ulertzen','No se entiende'],m_rapido:['Moi rápido','Massa ràpid','Azkarregia','Muy rápido'],
  valora:['Valoracións dos xogos','Valoracions dels jocs','Jokoen balorazioak','Valoraciones de los juegos'],senvotos:['Aínda non hai votos','Encara no hi ha vots','Oraindik ez dago botorik','Todavía no hay votos'],
  move:['Move','Mou','Mugitu','Mueve'],
+ maisp:['O máis pesado?','El més pesat?','Astunena?','¿El más pesado?'],menosp:['O máis lixeiro?','El més lleuger?','Arinena?','¿El más ligero?'],
+ sitio:['No seu sitio','Al seu lloc','Bere lekuan','En su sitio'],corsi:['Está, noutro sitio','Hi és, en un altre lloc','Badago, beste leku batean','Está, en otro sitio'],nonesta:['Non está','No hi és','Ez dago','No está'],
  mandoq:['Mando ou teclado? Preme un botón','Comandament o teclat? Prem un botó','Agintea edo teklatua? Sakatu botoi bat','¿Mando o teclado? Pulsa un botón'],
  menul:['← → personaxe    ↑ robot    ↓ rondas    Start ou Enter: comezar','← → personatge    ↑ robot    ↓ rondes    Start o Enter: comença','← → pertsonaia    ↑ robota    ↓ txandak    Start edo Enter: hasi','← → personaje    ↑ robot    ↓ rondas    Start o Enter: empezar'],
  menur:['Comeza a partida cos botóns de abaixo','Comença la partida amb els botons de sota','Hasi partida beheko botoiekin','Empieza la partida con los botones de abajo'],
