@@ -10,6 +10,7 @@ const _bd=new WeakMap;
 function BIND(ctl,kind){let m=_bd.get(ctl);if(!m)_bd.set(ctl,m={});return m[kind]||(m[kind]=_bind(ctl,kind))}
 function _bind(ctl,kind){const b=ctl.b,n=b.length,K=(...a)=>a.map(s=>s.split(' ').filter(Boolean).map(q=>/^[A-Z;]$/.test(q)?q==';'?'Semicolon':'Key'+q:/^[<>^v]$/.test(q)?{'<':'ArrowLeft','>':'ArrowRight','^':'ArrowUp',v:'ArrowDown'}[q]:q)),pd=kind=='pad'||kind=='ps',ps=kind=='ps';
  const P=(...a)=>a.map(s=>s.split(' '));
+ if(ctl.k=='duo'){const A=pd?(n==2?['S','E','W','N','R','L']:['S','N']):kind=='k1'?['Space']:['Enter','NumpadEnter'],B=pd?['W','E','R','L']:kind=='k1'?['KeyF','KeyG','KeyE']:['KeyK','KeyL','KeyJ'];return[[],A,B].slice(0,n)}
  if(kind=='mouse')return b.map((_,i)=>[i]);
  if(n==1)return pd?P('S E W N L R'):kind=='k1'?K('Space W A S D'):K('Enter ^ < > v');
  if(ctl.k=='num')return pd?P('S N u','E d'):kind=='k1'?K('W Space','S'):K('^ Enter','v');
@@ -26,7 +27,7 @@ function _bind(ctl,kind){const b=ctl.b,n=b.length,K=(...a)=>a.map(s=>s.split(' '
 
 /* s é o Pad do móbil ou un Loc da tele: gardan n, v, lz, held e saben emit() */
 function inDn(s,kind,code){const c=s.ctl;if(!c||!s.live)return;const i=BIND(c,kind).findIndex(q=>q.includes(code)),k=c.k;
- if(k=='swipe'){const v=DIR[kind]?.[code];if(v)s.emit({v},1);return}if(k=='stick'||k=='slide'||i<0)return;s.pulse?.(i);
+ if(k=='swipe'){const v=DIR[kind]?.[code];if(v)s.emit({v},1);return}if(k=='stick'||k=='slide'||i<0)return;s.pulse?.(i);if(k=='duo')return s.emit({b:c.b[i].k},1);
  if(k=='mash'){const t=now();if(t-(s.lt||0)<.06)return;s.lt=t;s.n=(s.n||0)+1;s.emit({n:s.n},1)}
  if(k=='alt'&&i!==s.lz){s.lz=i;s.n=(s.n||0)+1;s.emit({n:s.n},1)}
  if(k=='tap')s.emit({v:c.b[i].k},1);
@@ -35,7 +36,7 @@ function inDn(s,kind,code){const c=s.ctl;if(!c||!s.live)return;const i=BIND(c,ki
 function inUp(s,kind,code){if(!s.hs?.delete(kind+code)||s.hs.size)return;s.held=0;s.zs?.children[0]?.classList.remove('on');if(s.live)s.emit({d:0},1)}
 /* panca: en «stick» vai tal cal; en «slide» move o punto, ou empurra se o xogo é de forza (ctl.f) */
 function inAx(s,x,y,dt){const c=s.ctl;if(!c||!s.live){s.ax='';return}const k=c.k;
- if(k=='stick'){const q=x.toFixed(2)+' '+y.toFixed(2);if(q==(s.ax||'0.00 0.00'))return;s.ax=q;s.emit({x:+x.toFixed(2),y:+y.toFixed(2)},!x&&!y)}
+ if(k=='stick'||k=='duo'){const q=x.toFixed(2)+' '+y.toFixed(2);if(q==(s.ax||'0.00 0.00'))return;s.ax=q;s.emit({x:+x.toFixed(2),y:+y.toFixed(2)},!x&&!y)}
  if(k=='slide'){if(c.f){const q=x.toFixed(2);if(q==(s.ax||'0.00'))return;s.ax=q;s.v=.5+x/2;s.emit({v:+s.v.toFixed(3)},!x)}else if(x){s.v=clamp((s.v??.5)+x*dt*(s.m.g=='recta'?.55:1.15));s.emit({v:+s.v.toFixed(3)})}if(s.kn&&(x||c.f)){s.kn(null,0,(.1+s.v*.8)*s.zs.clientWidth,s.zs.clientHeight*.76)}}}
 
 /* le os aparellos: h.dn/up(dev,kind,code) · h.ax(dev,kind,x,y,dt) · h.gone(dev) */
@@ -116,7 +117,7 @@ function devcard(c,kind,x,y,w,h,ctl,t){const cap=min(44,h*.13),H2=h-cap-8,X=x-w/
   else{ell(c,x,cy-H2*.05,q*.34,q*.34,'rgba(36,22,61,.45)');ell(c,x+dx*q*.15,cy-H2*.05+dy*q*.15,q*.23,q*.23,INK);ell(c,x+dx*q*.15,cy-H2*.05+dy*q*.15,q*.17,q*.17,'#fff')}
   txt(c,['arr','desl'].includes(z0.lab)?L('move'):LB(z0.lab),x,Y+H2-min(26,H2*.09),min(30,H2*.11),z0.ink,{max:w*.9})}
  else{const nk=ctl.b.filter(z=>z.k!==-1||ctl.k=='num').length,k=(t*1.6)%nk|0,on=(t*1.6)%1<.35;ctl.b.forEach((z,i)=>{const a=X+z.x*w,b=Y+z.y*H2,W2=z.w*w,H3=z.h*H2;c.fillStyle=z.col;c.fillRect(a,b,W2,H3);if(on&&i==k){c.fillStyle='rgba(255,255,255,.35)';c.fillRect(a,b,W2,H3)}if(z.x){c.fillStyle=INK;c.fillRect(a-3,b,6,H3)}if(z.y){c.fillStyle=INK;c.fillRect(a,b-3,W2,6)}
-   const mx=a+W2/2,my=b+H3/2,q=min(W2,H3),lb=LB(z.lab),B=Bd[i];if(kind=='mouse'){z.ic?ico(c,z.ic,mx,my,q*.5,z.ink):txt(c,lb,mx,my,q*.42,z.ink,{max:W2*.86});return}if(!B?.length)return;
+   const mx=a+W2/2,my=b+H3/2,q=min(W2,H3),lb=LB(z.lab),B=Bd[i];if(kind=='mouse'){z.ic?ico(c,z.ic,mx,my,q*.5,z.ink):txt(c,lb,mx,my,q*.42,z.ink,{max:W2*.86});return}if(ctl.k=='duo'&&!i){ico(c,'all',mx,my-q*.06,q*.44,z.ink);txt(c,L('move'),mx,b+H3-22,24,z.ink,{max:W2*.9});return}if(!B?.length)return;
    if(ctl.b.length==1){const G2=kind[0]=='k'?B.slice(0,1):['S'],s=q*(kind[0]=='k'?.34:.5);kind[0]=='k'?gly(c,kind,G2[0],mx,my-q*.06,s*(on?.92:1)):devic(c,kind,mx,my-q*.06,q*.72,'#fff');if(kind[0]!='k'&&on)for(const[u,v]of[[0,-1],[1,0],[0,1],[-1,0]])ell(c,mx+q*.72*(.26+u*.075),my-q*.06+q*.72*(v*.075-.08),q*.034,q*.034,'#e8382f');txt(c,lb,mx,b+H3-min(26,H3*.09),min(30,q*.12),z.ink,{max:W2*.9});return}
    const wd=W2>H3*1.25,s=min(wd?min(q*.62,W2*.34):q*.46,110);if(!z.ic){txt(c,lb,mx,my-q*.2,q*.3,z.ink,{max:W2*.86});gly(c,kind,B[0],mx,my+q*.24,s*.8)}else if(wd){ico(c,z.ic,mx-W2*.22,my,s*.9,z.ink);gly(c,kind,B[0],mx+W2*.22,my,s)}else{const lg=H3>W2*1.2;ico(c,z.ic,mx,my-(lg?q*.42:q*.24),q*(lg?.42:.36),z.ink);gly(c,kind,B[0],mx,my+(lg?q*.24:q*.22),s*(lg?1:.85))}})}
  c.restore();txt(c,L('d_'+(kind=='ps'?'pad':kind)),x,Y+H2+cap*.62+8,cap*.72,'#fff',{sh:INK,shd:3,max:w})}

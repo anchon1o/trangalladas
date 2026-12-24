@@ -137,6 +137,8 @@ sardinas(){for(const j of[-22,2,26])sard(-6,j,1,j==2?'#ffb52e':s);L(-44,42,44,42
 codigo(){R(-40,-10,80,48,8,y);A(0,-10,20,PI,TAU,9,s);[r,b,g].forEach((c,i)=>Q((i-1)*24,14,9,c))},
 tesouro(){R(-36,-8,72,42,5,m);C.beginPath();C.ellipse(0,-8,36,24,0,PI,TAU);C.fillStyle='#a5522f';C.fill();R(-36,-10,72,7,0,y);R(-9,-14,18,20,4,y);Q(0,-5,3.5,k)},
 muino(){P(n,[-16,44],[16,44],[11,-8],[-11,-8]);P(r,[-15,-8],[15,-8],[0,-26]);for(let i=0;i<4;i++){const q=i*PI/2+.5;L(0,-8,cos(q)*38,-8+sin(q)*38,8,m)}Q(0,-8,6,y)},
+pelexa(){R(-44,18,88,12,6,g);P(m,[-40,30],[40,30],[0,48]);R(-40,-14,30,8,4,y);pers(-14,8,.75,b);pers(20,-14,.75,r);est(4,-10,15,w)},
+petardos(){R(-44,-44,26,26,5,m);R(18,-44,26,26,5,m);R(-44,18,26,26,5,m);R(18,18,26,26,5,m);R(-10,-44,20,88,8,o);R(-44,-10,88,20,8,o);Q(0,2,19,k);E(-6,-4,5,4,'#6b658c');L(10,-12,18,-24,4,n,3);est(19,-26,8,y)},
 patas(){R(-48,-48,96,12,0,s);R(-48,36,96,12,0,s);C.save();C.translate(-10,-10);C.scale(1,-1);pers(0,4,.9,y);C.restore();P(r,[14,36],[24,14],[34,36]);P(r,[28,36],[38,20],[48,36])},
 curling(){E(0,26,44,12,'#d2e8f5');E(0,16,32,16,'#c98a12');E(0,8,32,16,y);Q(-12,8,4,'#e2952a');Q(10,12,3,'#e2952a');L(-14,-8,-14,-24,6,r);L(-14,-24,12,-24,8,r)}};
  let G_BG='#4fa8e0';
@@ -148,8 +150,8 @@ const TIPOS={};for(const[t,q]of Object.entries({
 rap:'gaita carreira pinchos muxe tira manivela lata talar empacho caramelos letras telefono bocadillo canas pratos sardinas piano',
 ref:'pementos garda xa ladrons toupas karate boxeo canas saida cores furna carril',
 pun:'crono cunca martelo torre acantilado recta diana canastra arco bolos porterias canon doce tortilla grua curling paracaidas chourizo caixaforte retrato traca globo aterra ra afiador xusto tarta pesca fogos',
-mov:'cesta sumo labirinto gaivota equilibrio pinta cadeiras xabaris serpe ovos xeo coroa foco bomba numeros cinta tomates galinas neve eslalon tesouro estatuas cristais carril cruza',
-sal:'corda avoa voa valos pataca muino patas xeo gaivota equilibrio xabaris tomates furna cruza bomba',
+mov:'cesta sumo labirinto gaivota equilibrio pinta cadeiras xabaris serpe ovos xeo coroa foco bomba numeros cinta tomates galinas neve eslalon tesouro estatuas cristais carril cruza pelexa',
+sal:'corda avoa voa valos pataca muino patas xeo gaivota equilibrio xabaris tomates furna cruza bomba petardos pelexa',
 cab:'memoria ponte orde comanda codigo segue volta dictado conta balanza casa libros falta escaleira coreo reloxos calcetin caixaforte',
 oll:'vacas trileiro mais sombra intruso maior cables pares pequeno falta xirado calcetin chaves cores garda dados retrato ladrons',
 oid:'ritmo sobe acorde cantasnotas dictado piano fogos coreo memoria cadeiras estatuas',

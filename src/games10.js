@@ -158,4 +158,3 @@ Object.assign(TG,{
  curling:[['Curling de queixos','Mantén para coller forza e solta. Podes empuxar os demais!'],['Cúrling de formatges','Mantén per agafar força i deixa anar. Pots empènyer els altres!'],['Gazta curlinga','Eutsi indarra hartzeko eta askatu. Besteak bultza ditzakezu!'],['Curling de quesos','Mantén para coger fuerza y suelta. ¡Puedes empujar a los demás!']],
 });
 Object.assign(TB,{xiraben:['Xira','Gira','Biratu','Gira'],solta1:['Solta!','Deixa anar!','Askatu!','¡Suelta!'],abaixo:['Abaixo','Avall','Behera','Abajo'],salta:['Salta!','Salta!','Salto!','¡Salta!'],xiraria:['Cambia!','Canvia!','Aldatu!','¡Cambia!']});
-const GK=Object.keys(G);

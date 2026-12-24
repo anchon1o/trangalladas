@@ -46,7 +46,13 @@ const ease=t=>1-Math.pow(1-clamp(t),3), back=t=>{t=clamp(t)-1;return 1+2.7*t*t*t
 function limb(c,x0,y0,x1,y1,bend,w,col){const mx=(x0+x1)/2,my=(y0+y1)/2,dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1;
  c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(mx-dy/l*bend,my+dx/l*bend,x1,y1);c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.stroke()}
 /* o: walk(fase|null) arms idle|up|push|hold|cover, mood ok|win|sad|wow|hot|zzz, face -1..1, rot, sx, sy, air */
-function chr(c,i,x,y,s=1,o={}){
+/* en teles con pouca forza (LOW) cada pose do personaxe debúxase unha vez e gárdase como imaxe */
+let LOW=0;const SPR=new Map;
+function chr(c,i,x,y,s=1,o={}){if(!LOW||o.air||o.rot||o.face||o.t!=null||!(s>.05))return chr0(c,i,x,y,s,o);
+ const w=o.walk,m=c.getTransform(),z=Math.ceil(s*Math.hypot(m.a,m.b)*8)/8,f=w!=null?((Math.round(w/TAU*14)%14)+14)%14:Math.floor(performance.now()/1000%4.833*9),K=i+'|'+(w!=null?'w':'')+f+'|'+(o.mood||'')+(o.arms||'')+(o.dir||1)+(o.shadow===0?'n':'')+'|'+z;let q=SPR.get(K);
+ if(!q){if(SPR.size>520){let n=0;for(const k of SPR.keys()){SPR.delete(k);if(++n>130)break}}q=document.createElement('canvas');q.width=Math.ceil(210*z);q.height=Math.ceil(215*z);const d=q.getContext('2d');chr0(d,i,105*z,195*z,z,{...o,sx:1,sy:1,walk:w!=null?f/14*TAU:null,t:w!=null?0:f/9});SPR.set(K,q)}
+ const a=s*(o.sx||1),b=s*(o.sy||1);c.drawImage(q,x-105*a,y-195*b,210*a,215*b)}
+function chr0(c,i,x,y,s=1,o={}){
  if(!(s>.001))return;
  const k=CH[i%CH.length],t=(o.t??performance.now()/1000)+i*1.37,p=BODY[k.id],w=o.walk,face=o.face||0;
  c.save();c.translate(x,y);
