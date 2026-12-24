@@ -26,4 +26,3 @@ Object.assign(TG,{
  bomba:[['Pasa a bomba','Se a tes, corre e toca a alguén. Se non, foxe!'],['Passa la bomba','Si la tens, corre i toca algú. Si no, fuig!'],['Pasatu bonba','Zuk baduzu, korrika egin eta ukitu norbait. Bestela, ihes egin!'],['Pasa la bomba','Si la tienes, corre y toca a alguien. Si no, ¡huye!']],
  talar:[['Fóra, árbore!','Dálle co machado e cambia de lado para que non che caian as pólas'],['Arbre va!','Dona-li amb la destral i canvia de costat perquè no et caiguin les branques'],['Zuhaitza lurrera!','Jo aizkoraz eta aldatu aldez adarrak gainera eror ez dakizkizun'],['¡Árbol va!','Dale con el hacha y cambia de lado para que no te caigan las ramas']],
 });
-const GK=Object.keys(G);

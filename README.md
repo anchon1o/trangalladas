@@ -1,6 +1,6 @@
 # Trangalladas
 
-72 minixogos absurdos para a tele, co móbil de mando. De 2 a 8 xogadores. *by ancho*
+100 minixogos absurdos para a tele, co móbil de mando. De 2 a 8 xogadores. *by ancho*
 
 - **Tele:** abre a web, «Esta é a tele», e saen o código e o QR.
 - **Móbiles:** escanean o QR ou escriben o código.
@@ -13,7 +13,7 @@ A web é un único `index.html` (Vercel publícao tal cal, sen compilar). O cód
 | Ficheiro | Que ten |
 |---|---|
 | `art.js` | personaxes, iconas e ficha de estilo |
-| `games.js`, `games2.js`, `games3.js`, `games4.js`, `games5.js` | os minixogos |
+| `games.js`, `games2.js`, `games3.js`, `games4.js`, `games5.js`, `games6.js`, `games7.js` | os minixogos |
 | `host.js` | a tele: ruleta, roldas, quendas, puntos |
 | `pad.js` | o mando |
 | `net.js` | conexión: Supabase Realtime (proxecto `xogos`, sen táboas) e WebRTC |
