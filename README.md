@@ -35,3 +35,9 @@ Ademais dos móbiles, no aparello da tele pódese xogar con:
 
 Quen use un ordenador, tableta ou consola con navegador como mando (polo código da sala) tamén pode usar o seu teclado ou mando.
 O reparto de botóns está en `src/ctl.js` (función `BIND`), e as lendas da tele debúxanse a partir del.
+
+## Modos e extras
+
+- `extras.js`: complementos, coroa, xestos ao gañar e voces dos personaxes.
+- `extras2.js`: modos (rápida, eliminatoria, equipos, tema, sorpresas, elixe a última posición), premios, comentarista, repetición, foto, récords e historial.
+- `?historial` abre o historial e os récords desa pantalla. `?f=…` abre a foto dunha partida (vai enteira no enderezo).
