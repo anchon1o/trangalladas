@@ -76,7 +76,7 @@ G.voa={rep:2,bg:'#4fb3dc',T:36,noclock:1,ctl:{o:'v',k:'tap',b:[Z(0,0,0,1,1,'#2f6
   for(const o of g.o){const x=o.x-s;if(x<-120||x>W+120)continue;for(const[a,b,e]of[[-10,o.y-o.h,o.y-o.h],[o.y+o.h,850,o.y+o.h]]){rr(c,x-56,a,112,b-a,8,'#b3a58f');c.fillStyle='#cfc3ad';c.fillRect(x-48,a,60,b-a);c.fillStyle='#96876f';for(let y=a+30;y<b;y+=56)c.fillRect(x-56,y,112,5);rr(c,x-72,e-(e==a?0:26),144,26,8,'#e07a45')}}
   g.P.forEach(p=>{const f=g.t-p.fl<.16;c.save();for(const d of[-1,1])ell(c,p.x+d*46,p.y-46+(f?14:-6),30,13,'#fff',d*(f?.5:-.5));c.restore();chr(c,p.ch,p.x,p.y,.68,{shadow:0,rot:p.out?g.t*8:clamp(p.vy/1500,-.3,.4),mood:p.out?'wow':p.mood||'ok',arms:'idle'});if(!p.out)tag(c,p,p.x,p.y+18,18,86)})}};
 
-G.equilibrio={rep:2,bg:'#e86a92',T:30,noclock:1,ctl:{o:'h',k:'slide',b:[Z(0,0,0,1,1,'#9156d8','lr','dll')]},
+G.equilibrio={rep:2,bg:'#e86a92',T:30,noclock:1,ctl:{o:'h',f:1,k:'slide',b:[Z(0,0,0,1,1,'#9156d8','lr','dll')]},
  init(g){g.P.forEach(p=>{p.a=rnd(-.08,.08);p.v=0;p.u=0;p.f=rnd(9)})},
  input(g,p,m){p.u=clamp(((+m.v||0)-.5)*2,-1,1)},
  upd(g,dt){for(const p of alive(g)){const w=sin(g.t*1.7+p.f)*.9+sin(g.t*3.1+p.f*2)*.6;p.v+=((3+g.t*.36)*p.a+w*(.5+g.t*.05)+p.u*8.5)*dt;p.v*=Math.exp(-1.1*dt);p.a+=p.v*dt;if(abs(p.a)>1.05)kill(g,p,'splash')}last(g)},

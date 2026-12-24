@@ -24,3 +24,14 @@ Cada partida pregunta se gustou o xogo; os votos van á táboa `tra_votos` (Supa
 Para volver montar `index.html`: `cd src && npm install && python3 build.py`
 
 Para probar un xogo concreto: `?tele&force=toupas` ou `?so&force=toupas`.
+
+## Mandos, teclado e rato
+
+Ademais dos móbiles, no aparello da tele pódese xogar con:
+
+- **Mandos** (PlayStation, Xbox, Switch…) por USB ou Bluetooth: preme un botón na sala para entrar. Chrome e Edge só ven 4 á vez.
+- **Teclado**, ata dúas persoas: letras (WASD) e frechas (+ Enter).
+- **Rato**: botón «+ Rato» na sala. Apunta á zona e fai clic.
+
+Quen use un ordenador, tableta ou consola con navegador como mando (polo código da sala) tamén pode usar o seu teclado ou mando.
+O reparto de botóns está en `src/ctl.js` (función `BIND`), e as lendas da tele debúxanse a partir del.
