@@ -1,10 +1,10 @@
 /* ===== NOVENA TANDA ===== */
 /* mini porterías: as de lonxe valen máis; a vaca rebota os balóns */
 G.porterias={bg:'#3aa04a',T:28,ctl:{o:'v',k:'tap',b:Z1('#2f66e0','up','chuta')},R:[[225,100,3,190],[345,134,2,-150],[475,172,1,115]],V:960,
- init(g){g.P.forEach(p=>{p.pts=0;p.cd=0;p.fa=rnd(9);p.b=null});g.fa=rnd(99);g.sg=pick([-1,1]);g.vt=rnd(3,5);g.gl=[]},
+ init(g){g.P.forEach(p=>{p.pts=0;p.cd=0;p.fa=rnd(9);p.b=null});g.fa=rnd(99);g.sg=pick([-1,1]);g.vt=rnd(8,10);g.gl=[]},
  gx(g,r,i,t){const s=1600+260,u=((g.fa*97+i*s/2+r*330+g.sg*this.R[r][3]*(1+t*.02)*t)%s+s)%s;return u-130},
  vx(g,t){const u=t-g.vt;return u<0?-300:-200+(u%13)*165},
- an(g,p,t){return Math.atan2((800-colx(g,p.i))*.55,430)+.62*sin(t*2.5+p.fa)},
+ an(g,p,t){return Math.atan2((800-colx(g,p.i))*.55,430)+.62*sin(t*1.8+p.fa)},
  input(g,p,m){if(p.b||g.t<p.cd)return;const a=this.an(g,p,m.ti);p.b={x:colx(g,p.i),y:676,vx:sin(a)*this.V,vy:-cos(a)*this.V,t:g.t,r:2};p.ki=g.t;g.sfx('bump')},
  upd(g,dt){for(const p of g.P){const b=p.b;if(p.mood&&g.t>p.mt+.7)p.mood=0;if(b){const y0=b.y;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.in){if(g.t>b.in+.3)p.b=null;b.vx*=.86;b.vy*=.86}else{const V=this.vx(g,g.t);if(!b.v&&b.vy<0&&y0>408&&b.y<=408&&abs(b.x-V)<72){b.v=1;b.vy*=-.75;b.vx=(b.x-V)*7;g.mu=g.t;p.fx={s:'Muuu!',t:g.t,c:'#fff'};g.sfx('hm')}
     for(let r=0;r<3&&!b.in&&b.vy<0;r++){const[y,w,v]=this.R[r];if(y0>y&&b.y<=y)for(let i=0;i<2;i++){const d=abs(b.x-this.gx(g,r,i,g.t));if(d<w/2-6){b.in=g.t;b.vy*=.25;b.vx=0;p.pts+=v;p.mood='win';p.mt=g.t;p.fx={s:'+'+v,t:g.t,c:v>2?'#ffe14a':'#fff'};g.gl.push({r,i,t:g.t});g.sfx(v>2?'win':'ok')}else if(d<w/2+13){b.vy*=-.6;b.vx+=(b.x-this.gx(g,r,i,g.t))*3;g.sfx('tic');p.mood='wow';p.mt=g.t}}}

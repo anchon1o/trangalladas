@@ -38,9 +38,9 @@ G.labirinto={bg:'#3f7d2c',T:55,ctl:{o:'h',k:'stick',b:[Z(0,0,0,1,1,'#3f7d2c','al
   const sp=1360/g.n;g.P.forEach((p,i)=>tag(c,p,90+sp*(i+.5),58,28,sp-14))}};
 
 G.gaivota={rep:2,bg:'#5cb8e6',T:45,noclock:1,ctl:{o:'h',k:'slide',b:[Z(0,0,0,1,1,'#2f66e0','lr','dll')]},
- init(g){g.P.forEach((p,i)=>p.x=p.tx=(i+1)/(g.n+1));g.d=[];g.b=[0,1,2,3].map(i=>({x:rnd(1600),d:i%2?1:-1,y:90+i*42,v:rnd(170,320)}));g.nx=.9},
+ init(g){g.P.forEach((p,i)=>p.x=p.tx=(i+1)/(g.n+1));g.P.forEach(p=>g.pad(p,{v0:+p.x.toFixed(3)}));g.d=[];g.b=[0,1,2,3].map(i=>({x:rnd(1600),d:i%2?1:-1,y:90+i*42,v:rnd(170,320)}));g.nx=.9},
  input(g,p,m){p.tx=clamp(+m.v||0)},
- upd(g,dt){for(const b of g.b){b.x+=b.d*b.v*dt;if(b.x>1680)b.x=-80;if(b.x<-80)b.x=1680}for(const p of g.P)if(!p.out){const o=p.x;p.x+=clamp(p.tx-p.x,-1.15*dt,1.15*dt);p.vx=(p.x-o)/max(dt,.001);p.w=(p.w||0)+abs(p.x-o)*42}
+ upd(g,dt){for(const b of g.b){b.x+=b.d*b.v*dt;if(b.x>1680)b.x=-80;if(b.x<-80)b.x=1680}for(const p of g.P)if(!p.out){const o=p.x;p.x+=clamp(p.tx-p.x,-1.7*dt,1.7*dt);p.vx=(p.x-o)/max(dt,.001);p.w=(p.w||0)+abs(p.x-o)*42}
   if(g.t>g.nx&&!g.fe){g.nx=g.t+max(.13,.75-g.t*.022)*rnd(.6,1.3);const b=pick(g.b);g.d.push({x:Math.random()<.35?120+pick(alive(g)).x*1360:clamp(b.x,60,1540),y:b.y+20,v:220});g.sfx('hm')}
   for(const d of g.d){d.v+=640*dt;d.y+=d.v*dt;if(d.y>690&&d.y<800&&!d.h)for(const p of alive(g))if(abs(120+p.x*1360-d.x)<48){d.h=1;kill(g,p,'splash')}if(d.y>815&&!d.s)d.s=g.t}g.d=g.d.filter(d=>!d.h&&(!d.s||g.t-d.s<1.2));last(g)},
  bot(g,p){if(p.out||g.t<(p.bt||0))return;p.bt=g.t+.12/p.sk;const X=120+p.x*1360;let f=0;for(const d of g.d)if(d.y>260&&d.y<720){const q=X-d.x;if(abs(q)<110)f+=(q>=0?1:-1)*(1.2-abs(q)/110)}if(f&&Math.random()<.86)p.tx=clamp(p.x+(f>0?.1:-.1)+(p.x<.06?.15:p.x>.94?-.15:0))},
@@ -79,7 +79,7 @@ G.voa={rep:2,bg:'#4fb3dc',T:36,noclock:1,ctl:{o:'v',k:'tap',b:[Z(0,0,0,1,1,'#2f6
 G.equilibrio={rep:2,bg:'#e86a92',T:30,noclock:1,ctl:{o:'h',f:1,k:'slide',b:[Z(0,0,0,1,1,'#9156d8','lr','dll')]},
  init(g){g.P.forEach(p=>{p.a=rnd(-.08,.08);p.v=0;p.u=0;p.f=rnd(9)})},
  input(g,p,m){p.u=clamp(((+m.v||0)-.5)*2,-1,1)},
- upd(g,dt){for(const p of alive(g)){const w=sin(g.t*1.7+p.f)*.9+sin(g.t*3.1+p.f*2)*.6;p.v+=((3+g.t*.36)*p.a+w*(.5+g.t*.05)+p.u*8.5)*dt;p.v*=Math.exp(-1.1*dt);p.a+=p.v*dt;if(abs(p.a)>1.05)kill(g,p,'splash')}last(g)},
+ upd(g,dt){for(const p of alive(g)){const w=sin(g.t*1.7+p.f)*.9+sin(g.t*3.1+p.f*2)*.6;p.v+=((1.7+g.t*.5)*p.a+w*(.4+g.t*.075)+p.u*8.5)*dt;p.v*=Math.exp(-1.1*dt);p.a+=p.v*dt;if(abs(p.a)>1.05)kill(g,p,'splash')}last(g)},
  bot(g,p){if(p.out||g.t<(p.bt||0))return;p.bt=g.t+rnd(.09,.2)/p.sk;p.u=clamp(-(p.a*2.1+p.v*.75)+rnd(-.32,.32)*(1+g.t*.045),-1,1)},
  draw(c,g){c.fillStyle='#f08aa9';for(let i=0;i<8;i++)poly(c,[[i*220-100,0],[i*220+10,0],[800,520]],'#f08aa9');c.fillStyle='#2f86c4';c.fillRect(0,690,W,220);for(let i=0;i<14;i++)rr(c,(i*137+40*sin(g.t+i))%1600,720+(i%4)*42,80,8,4,'#5cb0e6');limb(c,0,600,1600,600,-10,12,'#fff3d6');
   g.P.forEach(p=>{const x=colx(g,p.i),s=min(1.15,7/g.n);if(p.out){const f=g.t-p.out,y=600+f*f*900;if(y<760)chr(c,p.ch,x+Math.sign(p.a)*f*170,y,s,{rot:p.a+f*4*Math.sign(p.a),mood:'wow',shadow:0});else{const k=clamp((f-.42)*2);c.globalAlpha=1-k;for(let i=-2;i<3;i++)ell(c,x+i*30*(1+k),720-60*sin(k*PI)-abs(2-abs(i))*14,12,16,'#fff');c.globalAlpha=1}tag(c,p,x,866,24);return}
@@ -201,7 +201,7 @@ Object.assign(TG,{
  cruza:[['Tractorada','Cruza cantas veces poidas. Se vén un tractor, podes recuar!'],['Tractorada','Creua tantes vegades com puguis. Si ve un tractor, pots recular!'],['Traktoreak!','Gurutzatu ahal beste aldiz. Traktorea badator, atzera egin dezakezu!'],['Tractorada','Cruza cuantas veces puedas. Si viene un tractor, ¡puedes retroceder!']],
  toupas:[['Toupas na horta','Toca o burato da toupa. As flores, non!'],['Talps a l’hort','Toca el forat del talp. Les flors, no!'],['Satorrak baratzean','Ukitu satorraren zuloa. Loreak, ez!'],['Topos en la huerta','Toca el agujero del topo. ¡Las flores, no!']],
  voa:[['Voa, ho!','Toca para bater as ás e pasa entre os muros'],['Vola, va!','Toca per batre les ales i passa entre els murs'],['Egin hegan!','Ukitu hegoak astintzeko eta pasatu hormen artetik'],['¡Vuela, venga!','Toca para batir las alas y pasa entre los muros']],
- equilibrio:[['Corda frouxa','Móvete ao lado contrario ao que caes'],['Corda fluixa','Mou-te cap al costat contrari d’on caus'],['Soka gainean','Mugitu erortzen zaren kontrako aldera'],['Cuerda floja','Muévete al lado contrario al que te caes']],
+ equilibrio:[['Corda frouxa','Se caes á dereita, leva o dedo á esquerda. Ao soltar, volve ao centro'],['Corda fluixa','Si caus a la dreta, porta el dit a l’esquerra. En deixar anar, torna al centre'],['Soka gainean','Eskuinera erortzen bazara, eraman hatza ezkerrera. Askatzean, erdira itzultzen da'],['Cuerda floja','Si te caes a la derecha, lleva el dedo a la izquierda. Al soltar, vuelve al centro']],
  trileiro:[['O trileiro','Segue a cunca do chícharo e tócaa'],['El triler','Segueix el bol del pèsol i toca’l'],['Trileroa','Jarraitu ilarraren katilua eta ukitu'],['El trilero','Sigue el cuenco del guisante y tócalo']],
  mais:[['Onde hai máis?','Toca o prato que teña máis mexillóns'],['On n’hi ha més?','Toca el plat que tingui més musclos'],['Non daude gehiago?','Ukitu muskuilu gehien dituen platera'],['¿Dónde hay más?','Toca el plato que tenga más mejillones']],
  sombra:[['De quen é a sombra?','Busca o personaxe e toca a súa cor'],['De qui és l’ombra?','Busca el personatge i toca el seu color'],['Norena da itzala?','Bilatu pertsonaia eta ukitu haren kolorea'],['¿De quién es la sombra?','Busca el personaje y toca su color']],
