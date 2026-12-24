@@ -9,8 +9,10 @@ class Host{
  live(){return this.list().filter(p=>p.bot||p.conn)}
  set(st){this.st=st;this.tt=now();this.push()}
  lead(){return this.list().find(p=>!p.bot&&p.conn)}
- add(pid,name,ch,bot){const used=new Set(this.list().map(p=>p.ch));if(this.P.size>=8)return null;if(!(ch>=0&&ch<CH.length)||used.has(ch))ch=shuffle(CH.map((_,i)=>i)).filter(i=>!used.has(i))[bot?rint(0,7-used.size):0];
+ add(pid,name,ch,bot){const used=new Set(this.list().map(p=>p.ch));if(this.P.size>=8)return null;if(!(ch>=0&&ch<CH.length)||used.has(ch))ch=this.libre(used);
   const p={pid,name:String(name||'?').replace(/[\u0000-\u001f]/g,'').slice(0,12)||'?',ch,bot,conn:1,seen:now(),score:0,ord:this.ord=(this.ord||0)+1,sk:rnd(.82,1.08),f:{},old:0,born:now()};this.P.set(pid,p);AU.fx('pop');this.push();return p}
+ /* un personaxe libre que non se confunda coas cores que xa hai */
+ libre(used){const f=i=>[1,3,5].map(j=>parseInt(CH[i].col.slice(j,j+2),16)),D=(a,b)=>{const x=f(a),y=f(b),m=(x[0]+y[0])/2,[r,g,z]=x.map((v,i)=>v-y[i]);return Math.sqrt((2+m/256)*r*r+4*g*g+(2+(255-m)/256)*z*z)},C=shuffle(CH.map((_,i)=>i)).filter(i=>!used.has(i)).map(i=>[i,min(999,...[...used].map(u=>D(i,u)))]).sort((a,b)=>b[1]-a[1]);return(C.find((c,k)=>Math.random()<.4&&c[1]>150)||C[0])[0]}
  addBot(){const p=this.add('b'+Math.random().toString(36).slice(2,7),'',-1,true);if(p)p.name=NCH[p.ch][LG];return p}
  on(pid,m){if(!m||typeof m!='object')return;let p=this.P.get(pid);
   if(m.a=='hi'){if(!p){if(this.P.size>=8){const b=this.st=='lobby'&&this.list().reverse().find(q=>q.bot);if(b)this.P.delete(b.pid);else return this.to(pid,{a:'full'})}p=this.add(pid,m.n,m.c)}if(!p)return;p.conn=1;p.seen=now();p.sent=-1;if(m.n)p.name=String(m.n).slice(0,12);this.push();return}
