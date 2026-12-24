@@ -4,7 +4,7 @@ G.arco={bg:'#6cc152',T:32,A:5,ctl:{o:'v',k:'hold',b:Z1('#a5522f','up','tensa')},
  init(g){g.P.forEach(p=>{p.pts=0;p.a=0;p.h=null;p.f=[];p.fa=rnd(9)})},
  at(p,t){const h=max(0,t-p.h),A=h<1.1?lerp(1.25,.42,ease(h/1.1)):.42+(h-1.1)*.5;return[A*sin(t*2.7+p.fa),A*sin(t*3.9+p.fa*2)]},
  input(g,p,m){if(p.a>=this.A)return;if(m.d){if(p.h==null&&g.t>(p.cd||0)){p.h=m.ti;g.sfx('hm')}}else if(p.h!=null)this.sol(g,p,max(p.h,m.ti))},
- sol(g,p,t){const[x,y]=this.at(p,t),v=max(0,Math.ceil((1-Math.hypot(x,y))*10));p.h=null;p.a++;p.cd=g.t+.55;p.f.push({x,y,t:g.t,v});g.sfx('whip')},
+ sol(g,p,t){t=mellor(t,t=>Math.hypot(...this.at(p,t)));const[x,y]=this.at(p,t),v=max(0,Math.ceil((1-Math.hypot(x,y))*10));p.h=null;p.a++;p.cd=g.t+.55;p.f.push({x,y,t:g.t,v});g.sfx('whip')},
  upd(g){for(const p of g.P){if(p.h!=null&&g.t-p.h>3.4)this.sol(g,p,g.t);for(const f of p.f)if(!f.d&&g.t>f.t+.25){f.d=1;p.pts+=f.v;p.fx={s:f.v?'+'+f.v:'×',t:g.t,c:f.v>8?'#7dff9b':'#fff'};p.mood=f.v>7?'win':f.v?'ok':'sad';g.sfx(f.v>7?'ok':f.v?'bump':'bad')}p.score=p.pts}if(g.P.every(p=>p.a>=this.A)&&!g.fe)g.fe=g.t;if(g.fe&&g.t>g.fe+1.5)g.end()},
  bot(g,p){if(p.a>=this.A)return;if(p.h==null){if(g.t>(p.cd||0)+(p.bp||.4)){p.bp=rnd(.1,.7);p.br=rnd(.12,.5)/p.sk;this.input(g,p,{d:1,ti:g.t})}}else if(g.t-p.h>.7){const[x,y]=this.at(p,g.t);if(Math.hypot(x,y)<p.br||g.t-p.h>2.6)this.input(g,p,{d:0,ti:g.t})}},
  draw(c,g){c.fillStyle='#8fdcf2';c.fillRect(0,0,W,300);nube(c,300,70,1,'#fff');nube(c,1240,56,1.2,'#fff');ell(c,340,470,560,250,'#4aa04a');ell(c,1230,480,620,260,'#58b050');c.fillStyle='#6cc152';c.fillRect(0,400,W,510);c.fillStyle='#7fd062';for(let i=0;i<4;i++)c.fillRect(0,440+i*120,W,60);

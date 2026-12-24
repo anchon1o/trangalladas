@@ -56,7 +56,7 @@ class Pad{
  /* desprazar: o dedo move dende onde está (sen saltos ao tocar) e, se chega ao tope, cambiar de sentido responde ao momento */
  sv(){this.emit({v:+this.v.toFixed(3)});this.kn(null,0,(.1+this.v*.8)*this.zs.clientWidth,this.zs.clientHeight*.76)}
  /* fregar: a pantalla do móbil é o cadro enteiro */
- fr(p){this.emit({X:+clamp(p.x/p.W).toFixed(3),Y:+clamp(p.y/p.H).toFixed(3)});this.kn(null,0,p.x,p.y)}
+ fr(p){this.emit({X:+clamp(p.x/p.W).toFixed(3),Y:+clamp(p.y/p.H).toFixed(3),q:+(p.W/p.H).toFixed(3)});this.kn(null,0,p.x,p.y)}
  /* xirar: contan as voltas ao redor do centro da pantalla, teña o círculo o tamaño que teña */
  gi(p,s){const x=p.x-p.W/2,y=p.y-p.H/2;this.kn(null,0,p.x,p.y);if(Math.hypot(x,y)<18)return;const a=Math.atan2(y,x);if(!s&&this.ga!=null)this.tu+=angd(a,this.ga)/TAU;this.ga=a;this.emit({x:+cos(a).toFixed(2),y:+sin(a).toFixed(2),r:+this.tu.toFixed(3)})}
  mv(e){const s=this.pt.get(e.pointerId),c=this.ctl;if(!s||!c)return;const p=this.xy(e),dx=p.x-s.x0,dy=p.y-s.y0;

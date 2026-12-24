@@ -82,4 +82,4 @@ Object.assign(TB,{batea:['Batea!','Bateja!','Jo!','¡Batea!'],corre:['Corre','Co
 Object.assign(T,{fstrike:['Fallo','Error','Huts','Fallo'],fhr:['Fóra!','Fora!','Kanpora!','¡Fuera!'],fboa:['Boa!','Bona!','Ona!','¡Buena!'],ftoca:['Raspada','Fregada','Ukituta','Rozada'],follo:['Bo ollo','Bon ull','Begi ona','Buen ojo'],fauga:['Á auga!','A l’aigua!','Uretara!','¡Al agua!'],fdentro:['Dentro!','A dins!','Barrura!','¡Dentro!'],flonxe:['Lonxe','Lluny','Urrun','Lejos'],fau:['Au!','Ai!','Ai!','¡Au!'],fcrac:['Crac!','Crac!','Krak!','¡Crac!'],fcurta:['Curta','Curta','Laburra','Corta']});
 /* retirado do sorteo: non convencía a quen non le música */
 delete G.dictado;
-const GK=Object.keys(G);
+

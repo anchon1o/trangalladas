@@ -81,7 +81,7 @@ function chr0(c,i,x,y,s=1,o={}){
   if(A=='back'){hx=-(o.dir||1)*(44+d*3);hy=-60+d*6;b=5}
   return[hx,hy,b]};
  const arm=d=>{const[hx,hy,b]=hand(d);limb(c,d*32,-56,hx,hy,b,7,k.dk);if(k.id=='centola'){c.save();c.translate(hx,hy);c.rotate(Math.atan2(hy+56,hx-d*32)+PI/2);ell(c,0,1,10,9,k.dk);ell(c,-1,0,8.5,8,k.col);for(const e of[-1,1]){c.fillStyle=e>0?k.dk:k.col;c.beginPath();c.moveTo(e*9,1);c.quadraticCurveTo(e*17,-13,e*2.5,-23);c.quadraticCurveTo(e*7,-12,e*1.5,-5);c.closePath();c.fill()}c.restore();return}c.fillStyle='#fff';c.beginPath();c.arc(hx,hy,8.5,0,TAU);c.fill();c.fillStyle='#d9cfe6';c.beginPath();c.arc(hx,hy,8.5,.5,2.2);c.fill()};
- if(A!='cover')for(const d of[-1,1])arm(d);
+ if(A!='cover'&&A!='none')for(const d of[-1,1])arm(d);
  c.save();c.translate(0,-16);c.scale(1+(1-br)*.6,br);c.translate(0,16);
  // adornos por detrás
  if(k.id=='pemento'){c.strokeStyle='#5d7f2b';c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(0,-102);c.quadraticCurveTo(-2,-118,11,-124);c.stroke()}
@@ -137,6 +137,7 @@ function chr0(c,i,x,y,s=1,o={}){
 /* iconas compartidas polo mando e pola tele, caixa 24x24 */
 const ICO={
  cad4:'M3 3H10.500V10.500H3ZM13.500 3H21V10.500H13.500ZM3 13.500H10.500V21H3ZM13.500 13.500H21V21H13.500Z',
+ rota:'M12 3.500a8.500 8.500 0 1 0 8.300 10.300L16.900 13.100A5 5 0 1 1 12 7V10.500L19 5.200 12 0Z',
  tap:'M9 11V4.5a1.75 1.75 0 0 1 3.5 0V10l5.2 1.1c1.5.3 2.4 1.7 2.1 3.2l-.9 4.6A3 3 0 0 1 16 21.5h-4.4a3 3 0 0 1-2.3-1.1L4.6 15a1.6 1.6 0 0 1 2.3-2.2L9 14.5Z',
  circ:'M12 3a9 9 0 1 0 .01 0Z', tri:'M12 3 22 20.5H2Z', cad:'M4 4H20V20H4Z', rom:'M12 1.5 22 12 12 22.5 2 12Z',
  up:'M12 2 21 12H15.5V22H8.5V12H3Z', dn:'M12 22 3 12H8.5V2H15.5V12H21Z', lf:'M2 12 12 3V8.5H22V15.5H12V21Z', rt:'M22 12 12 21V15.5H2V8.5H12V3Z',
