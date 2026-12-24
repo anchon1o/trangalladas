@@ -22,9 +22,9 @@ G.gaita={bg:'#ff6f4d',T:16,ctl:{o:'v',k:'mash',b:[Z(0,0,0,1,1,'#e8382f','tap','i
   for(const p of g.P){const x=colx(g,p.i),k=p.v/this.goal,s=min(1.15,8.6/g.n)*.95+.05,j=p.fin?0:k*5*sin(g.t*30+p.i);
    chr(c,p.ch,x,820,1.25*min(1,7/g.n+.12),{arms:p.fin?'up':'hold',mood:p.fin?'win':k>.75?'wow':'ok',sy:1+.03*sin(p.n*2)});
    if(!p.fin){const r=(50+k*78)*min(1,8.6/g.n*.62+.3),y=640-r*.75+30*(1-k)-30+j*.3;c.save();c.translate(x+j,y);
-    c.lineCap='round';for(const[a,l]of[[-.5,1.2],[.05,1.55],[.55,1.1]]){const q=a-PI/2;limb(c,cos(q)*r*.6,sin(q)*r*.6,cos(q)*r*(1+l),sin(q)*r*(1+l),0,r*.15,'#5a2b1c');limb(c,cos(q)*r*(1+l*.86),sin(q)*r*(1+l*.86),cos(q)*r*(1+l),sin(q)*r*(1+l),0,r*.2,'#f4d58a')}
+    poly(c,[[-r*.16,r*1.2],[0,r*.88],[r*.16,r*1.2]],CH[p.ch].dk);
     ell(c,4,6,r*1.16,r,CH[p.ch].dk);ell(c,-2,-2,r*1.12,r*.96,p.col);ell(c,-r*.45,-r*.4,r*.16,r*.27,CH[p.ch].lt,.6);
-    c.strokeStyle='#fff';c.globalAlpha=.85;c.lineWidth=r*.07;c.setLineDash([r*.1,r*.13]);c.beginPath();c.ellipse(0,r*.12,r*1.02,r*.55,0,.25,PI-.25);c.stroke();c.restore()}
+    ell(c,-r*.18,-r*.66,r*.09,r*.07,CH[p.ch].lt);c.restore()}
    else if(g.t-p.fin<.25)txt(c,'BUM!',x,380,110,'#fff',{sh:INK,rot:-.1});
    tag(c,p,x,866,28,170)}}};
 

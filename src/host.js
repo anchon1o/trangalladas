@@ -11,7 +11,7 @@ class Host{
  lead(){return this.list().find(p=>!p.bot&&p.conn)}
  add(pid,name,ch,bot){const used=new Set(this.list().map(p=>p.ch));if(this.P.size>=8)return null;if(!(ch>=0&&ch<CH.length)||used.has(ch))ch=shuffle(CH.map((_,i)=>i)).filter(i=>!used.has(i))[bot?rint(0,7-used.size):0];
   const p={pid,name:String(name||'?').replace(/[\u0000-\u001f]/g,'').slice(0,12)||'?',ch,bot,conn:1,seen:now(),score:0,ord:this.ord=(this.ord||0)+1,sk:rnd(.82,1.08),f:{},old:0,born:now()};this.P.set(pid,p);AU.fx('pop');this.push();return p}
- addBot(){const N=shuffle(['Toxo','Fento','Breixo','Uxía','Roi','Iria','Brais','Antía','Lois','Sabela']).find(n=>!this.list().some(p=>p.name==n));return this.add('b'+Math.random().toString(36).slice(2,7),N,-1,true)}
+ addBot(){const N=shuffle(['Bip','Bop','Chip','Pixel','Turbo','Clic','Zas','Nano','Robi','Bit']).find(n=>!this.list().some(p=>p.name==n));return this.add('b'+Math.random().toString(36).slice(2,7),N,-1,true)}
  on(pid,m){if(!m||typeof m!='object')return;let p=this.P.get(pid);
   if(m.a=='hi'){if(!p){if(this.P.size>=8){const b=this.st=='lobby'&&this.list().reverse().find(q=>q.bot);if(b)this.P.delete(b.pid);else return this.to(pid,{a:'full'})}p=this.add(pid,m.n,m.c)}if(!p)return;p.conn=1;p.seen=now();p.sent=-1;if(m.n)p.name=String(m.n).slice(0,12);this.push();return}
   if(!p){if(m.a=='ping')this.net.to(pid,{a:'who'});return}
