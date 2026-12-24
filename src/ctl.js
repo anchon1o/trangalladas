@@ -83,10 +83,10 @@ class Locals{
  dn(dev,kind,code){const h=this.h;AU.go();if(kind=='kx'){const k=[...this.M.values()].reverse().find(l=>l.kind=='k1'||l.kind=='k2');if(k&&h.st=='lobby')this.leave(k.dev);return}
   const l=this.M.get(dev),p=l&&h.P.get(l.pid);if(!p){if(h.st=='lobby'||h.st=='final'){this.M.delete(dev);if(!(h.st=='final'&&now()-h.tt<3))this.join(dev,kind)}return}
   const u=now()-h.tt,D=DIR[kind]?.[code],go=code=='st'||code=='Enter';
-  if(h.st=='lobby'){if(now()-l.t0<.4)return;const pd=kind=='pad'||kind=='ps',d=pd?({u:'up',d:'dn',l:'lf',r:'rt'})[code]:D;if(d=='lf'||d=='rt')h.on(l.pid,{a:'ch'});else if(d=='up')h.cmd('bot');else if(d=='dn')h.cmd('nr',{5:10,10:20,20:5}[h.nr]);else if(code=='se')this.leave(dev);else if(go&&now()-l.t0>1)h.cmd('start')}
+  if(h.st=='lobby'){if(now()-l.t0<.4)return;const pd=kind=='pad'||kind=='ps',d=pd?({u:'up',d:'dn',l:'lf',r:'rt'})[code]:D;if(d=='lf'||d=='rt')h.on(l.pid,{a:'ch'});else if(d=='up')h.cmd('bot');else if(d=='dn')h.cmd('nr',{5:10,10:20,20:5}[h.nr]||10);else if(code=='se')this.leave(dev);else if(go&&now()-l.t0>1)h.cmd('start')}
   else if(h.st=='cal')h.on(l.pid,{a:'cal',t:now()});
   else if(h.st=='rul'){if(u>.5)h.on(l.pid,{a:'rdy'})}
-  else if(h.st=='intro'){if(code=='se')h.cmd('skip');else if(u>.7&&h.grp.includes(p)&&!p.rdy)h.on(l.pid,{a:'rdy',b:h.bet&&(kind=='mouse'?this.my<.5:(D||({u:'up',N:0})[code])=='up'&&code!='N')?1:0})}
+  else if(h.st=='intro'){if(code=='se')h.cmd('skip');else if(u>.7&&h.grp.includes(p)&&!p.rdy)h.on(l.pid,{a:'rdy'})}
   else if(h.st=='board'){if(u>.6&&(D=='up'||D=='dn')){h.on(l.pid,{a:'vt',v:D=='up'?1:-1});AU.fx('tap')}}
   else if(h.st=='final'){if(u>2.5&&(go||code=='S'||code=='Space'))h.cmd('start')}
   else inDn(l,kind,code)}
