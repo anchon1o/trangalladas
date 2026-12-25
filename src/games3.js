@@ -1,10 +1,10 @@
 /* ===== TERCEIRA TANDA ===== */
 const Z1=(col,ic,lab,ink)=>[Z(0,0,0,1,1,col,ic,lab,ink)];
 /* fábrica «todos elixen en segredo e logo resólvese» */
-const CHO=o=>({T:70,noclock:1,bg:o.bg,ctl:o.ctl,
+const CHO=o=>({o,T:70,noclock:1,bg:o.bg,ctl:o.ctl,
  init(g){g.P.forEach(p=>p.pts=0);g.r=-1;this.nx(g)},nx(g){g.r++;g.rt=g.t;g.rv=0;g.d=o.make(g,g.r);g.sfx('pop');g.P.forEach(p=>{p.el=null;p.mood=0;g.pad(p,{done:0})})},
  input(g,p,m){if(g.rv||p.el!=null||!o.ctl.b.some(z=>z.k===m.v))return;p.el=m.v;g.sfx('tap');g.pad(p,{done:1})},
- upd(g){if(!g.rv&&(g.P.every(p=>p.el!=null)&&g.t-g.rt>1.2||g.t-g.rt>o.w)){g.rv=g.t;g.so=0}if(g.rv&&!g.so&&g.t>=g.rv+(o.dl||0)){g.so=1;o.solve(g).forEach((v,i)=>{const p=g.P[i];p.pts+=v;p.mood=v>0?'win':'sad';p.fx={s:v>0?'+'+v:'0',t:g.t,c:v>0?'#fff':'#ffe14a'}});g.sfx('ok')}if(g.rv&&g.t>g.rv+(o.dl||0)+2.3){if(g.r>=o.N-1)g.end();else this.nx(g)}g.P.forEach(p=>p.score=p.pts)},
+ upd(g){if(!g.rv&&(g.P.every(p=>p.el!=null)&&g.t-g.rt>1.2||g.t-g.rt>o.w)){g.rv=g.t;g.so=0;g.dl=typeof o.dl=='function'?o.dl(g):o.dl||0}if(g.rv&&!g.so&&g.t>=g.rv+g.dl){g.so=1;o.solve(g).forEach((v,i)=>{const p=g.P[i];p.pts+=v;p.mood=v>0?'win':'sad';p.fx={s:v>0?'+'+v:'0',t:g.t,c:v>0?'#fff':'#ffe14a'}});g.sfx('ok')}if(g.rv&&g.t>g.rv+g.dl+2.3){if(g.r>=o.N-1)g.end();else this.nx(g)}g.P.forEach(p=>p.score=p.pts)},
  bot(g,p){if(g.rv||p.el!=null)return;if(p.br!==g.r){p.br=g.r;p.bt=g.t+rnd(.7,2.2)}if(g.t>p.bt)this.input(g,p,{v:o.bot(g,p)})},
  draw(c,g){o.draw(c,g,g.rv?g.t-g.rv:-1);row(c,g,{s:.95});if(!g.rv)g.P.forEach(p=>{if(p.el!=null){const x=colx(g,p.i);ell(c,x,660,26,26,'#fff');txt(c,'?',x,661,34,INK)}})}});
 
