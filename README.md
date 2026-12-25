@@ -1,6 +1,6 @@
 # Trangalladas
 
-222 minixogos absurdos para a tele, co móbil de mando. De 2 a 8 xogadores. *by ancho*
+223 minixogos absurdos para a tele, co móbil de mando. De 2 a 8 xogadores. *by ancho*
 
 - **Tele:** abre a web, «Esta é a tele», e saen o código e o QR.
 - **Móbiles:** escanean o QR ou escriben o código.
