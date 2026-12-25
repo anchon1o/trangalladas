@@ -8,7 +8,9 @@ const AU={on:true,mus:null,
   win:()=>[587,740,880,1175].forEach((f,i)=>o(f,t+i*.07,.2,.12)),boom:()=>{n(t,.5,.55,900,'lowpass',90);o(140,t,.4,.4,'sine',40)},jump:()=>o(260,t,.16,.08,'square',620),whip:()=>n(t,.13,.22,900,'bandpass',3200),
   whis:()=>{o(2100,t,.16,.06,'sine',2350);n(t,.14,.04,2300)},splash:()=>n(t,.6,.4,1800,'lowpass',250),bump:()=>{o(170,t,.12,.3,'sine',70);n(t,.06,.15,600)},fall:()=>o(900,t,.7,.12,'triangle',120),hm:()=>o(170,t,.3,.17,'triangle',250),
   pand:()=>{n(t,.12,.4,420,'bandpass');n(t,.16,.13,7500,'highpass')},
-  pum:()=>{o(150,t,.2,.5,'sine',62);n(t,.05,.3,500,'lowpass')},chin:()=>{n(t,.13,.26,7800,'highpass');o(5200,t,.09,.035,'square')},
+  /* pandeireta: pum, a palma no coiro (seco e con corpo, non un bombo); chin, varias ferreñas que baten case á vez */
+  pum:()=>{o(232,t,.17,.34,'triangle',176);o(395,t,.08,.12,'sine',330);n(t,.035,.34,1250);n(t+.014,.1,.05,8200,'highpass')},
+  chin:()=>{[0,.016,.039,.066].forEach((q,i)=>n(t+q,.075+.02*i,[.17,.13,.12,.09][i],6600+i*900,'highpass'));[5150,6480,7930].forEach((f,i)=>o(f,t+i*.013,.16,.016,'sine'))},
   go:()=>o(1175,t,.25,.15),tic:()=>o(587,t,.12,.15),rul:()=>o(440+Math.random()*300,t,.05,.07)})[k]?.()},
  note(f,d){if(this.c){const t=this.c.currentTime;this.osc(f,t,d,.2,'triangle');this.osc(f*2,t,d*.6,.05,'square')}},
  /* cinco pezas de oito compases; n = pasos por compás, v = velocidade relativa, b/a = pasos de baixo e acorde */
