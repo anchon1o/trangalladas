@@ -62,7 +62,7 @@ function chr0(c,i,x,y,s=1,o={}){
  const br=1+.018*sin(t*2.6),bob=w!=null?-abs(sin(w))*7:0;
  // pernas
  for(const d of[-1,1]){let fx=d*13,fy=-3,kb=d*3;
-  if(w!=null){const f=w+(d>0?PI:0);fx=cos(f)*20*(o.dir||1);fy=-3-max(0,sin(f))*17;kb=-7*(o.dir||1);if(B){fx=d*12;fy=-3-max(0,sin(f))*24;kb=d*5}}
+  if(w!=null){const f=w+(d>0?PI:0);/* o pé vai polo aire cara a diante e apoiado cara a atrás */fx=-cos(f)*20*(o.dir||1);fy=-3-max(0,sin(f))*17;kb=-7*(o.dir||1);if(B){fx=d*12;fy=-3-max(0,sin(f))*24;kb=d*5}}
   if(o.air){fx=d*17;fy=-9;kb=d*9}
   limb(c,d*9,-24+bob,fx,fy-3,kb,7,k.dk);
   c.fillStyle=INK;c.beginPath();const dd=w!=null?(o.dir||1):d;if(B){const q=clamp((-3-fy)/16);c.ellipse(fx,fy,9.5,6+5*q,0,0,TAU);c.fill();if(q>.3)ell(c,fx,fy+1,5.5,6.5*q,'#8d82a3')}else{c.ellipse(fx+dd*5,fy,11,6,0,0,TAU);c.fill()}}
@@ -74,7 +74,7 @@ function chr0(c,i,x,y,s=1,o={}){
   if(A=='push'){hx=(o.dir||1)*(56+d*3);hy=-56+d*7;b=6}
   if(A=='hold'){hx=d*30;hy=-118;b=d*-16}
   if(A=='cover'){hx=d*17;hy=-66;b=d*20}
-  if(A=='run'){const f=(w||0)+(d>0?0:PI);hx=d*30+cos(f)*22*(o.dir||1);hy=-46-6*sin(f);b=d*9;if(B){hx=d*(49-5*cos(f));hy=-52-20*cos(f);b=d*13}}
+  if(A=='run'){const f=(w||0)+(d>0?0:PI);hx=d*30-cos(f)*22*(o.dir||1);hy=-46-6*sin(f);b=d*9;if(B){hx=d*(49-5*cos(f));hy=-52-20*cos(f);b=d*13}}
   if(A=='dan'){hx=d*50;hy=-70+34*sin(t*14+(d>0?0:PI));b=d*-9}
   if(A=='fle'){hx=d*46;hy=-92-5*max(0,sin(t*10));b=d*24}
   if(A=='rev'){hx=d>0?20:-46;hy=d>0?-36:-64;b=d*14}

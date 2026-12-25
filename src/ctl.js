@@ -11,6 +11,7 @@ function BIND(ctl,kind){let m=_bd.get(ctl);if(!m)_bd.set(ctl,m={});return m[kind
 function _bind(ctl,kind){const b=ctl.b,n=b.length,K=(...a)=>a.map(s=>s.split(' ').filter(Boolean).map(q=>/^[A-Z;]$/.test(q)?q==';'?'Semicolon':'Key'+q:/^[<>^v]$/.test(q)?{'<':'ArrowLeft','>':'ArrowRight','^':'ArrowUp',v:'ArrowDown'}[q]:q)),pd=kind=='pad'||kind=='ps',ps=kind=='ps';
  const P=(...a)=>a.map(s=>s.split(' '));
  if(ctl.k=='duo'){const A=pd?(n==2?['S','E','W','N','R','L']:['S','N']):kind=='k1'?['Space']:['Enter','NumpadEnter'],B=pd?['W','E','R','L']:kind=='k1'?['KeyF','KeyG','KeyE']:['KeyK','KeyL','KeyJ'];return[[],A,B].slice(0,n)}
+ if(ctl.j&&kind!='mouse')return[pd?['S','E','W','N']:kind=='k1'?['Space','KeyW']:['Enter','ArrowUp']];
  if(kind=='mouse')return b.map((_,i)=>[i]);
  if(n==1)return pd?P('S E W N L R'):kind=='k1'?K('Space W A S D'):K('Enter ^ < > v');
  if(ctl.k=='num')return pd?P('S N u','E d'):kind=='k1'?K('W Space','S'):K('^ Enter','v');
@@ -25,12 +26,16 @@ function _bind(ctl,kind){const b=ctl.b,n=b.length,K=(...a)=>a.map(s=>s.split(' '
  if(n==5)return pd?P('L','W','N S','E','R'):kind=='k1'?K('A','S','D','F','G'):K('H','J','K','L',';');
  return pd?(ps?P('E','W','N','S','R L','u l d r'):P('l','u','r','W','N S','E')):kind=='k1'?K('Q','W','E','A','S','D'):K('I','O','P','K','L',';')}
 
+/* cada quen escoita no seu mando a nota que toca. Con f.sq (a secuencia), o móbil xa sabe se acertou */
+function soa(s,v,i){const son=G[s.m.g]?.son,q=s.m.f?.sq;if(!son||!s.live)return;AU.go();const mu=s.zs&&ls('tg-sm')=='0',nota=()=>{const f=son(v);if(f&&!mu)AU.note(f,.26)},S=s.sr==s.m.f?.r+s.m.g?s:Object.assign(s,{sr:s.m.f?.r+s.m.g,si:0,sx:0});
+ if(q===undefined)return nota();if(!q||S.sx||S.si>=q.length)return;
+ if(v===q[S.si]){S.si++;nota();if(s.zs)navigator.vibrate?.(25);if(S.si==q.length&&!mu)setTimeout(()=>AU.fx('ok'),240)}else{S.sx=1;if(!mu)AU.fx('bad');const z=s.zs?.children[i];if(z){z.classList.add('mal');setTimeout(()=>z.classList.remove('mal'),700)}}s.prog?.()}
 /* s é o Pad do móbil ou un Loc da tele: gardan n, v, lz, held e saben emit() */
 function inDn(s,kind,code){const c=s.ctl;if(!c||!s.live)return;const i=BIND(c,kind).findIndex(q=>q.includes(code)),k=c.k;
- if(k=='swipe'){const v=DIR[kind]?.[code];if(v)s.emit({v},1);return}if(k=='stick'||k=='slide'||i<0)return;s.pulse?.(i);if(k=='duo')return s.emit({b:c.b[i].k},1);
+ if(k=='swipe'){const v=DIR[kind]?.[code];if(v)s.emit({v},1);return}if(k=='slide'&&c.j&&i>=0){s.pulse?.(0);return s.emit({b:'A'},1)}if(k=='stick'||k=='slide'||i<0)return;s.pulse?.(i);if(k=='duo')return s.emit({b:c.b[i].k},1);
  if(k=='mash'){const t=now();if(t-(s.lt||0)<.06)return;s.lt=t;s.n=(s.n||0)+1;s.emit({n:s.n},1)}
  if(k=='alt'&&i!==s.lz){s.lz=i;s.n=(s.n||0)+1;s.emit({n:s.n},1)}
- if(k=='tap')s.emit({v:c.b[i].k},1);
+ if(k=='tap'){soa(s,c.b[i].k,i);s.emit({v:c.b[i].k},1)}
  if(k=='num'){s.v=clamp((s.v||0)+c.b[i].k,0,99);s.lab?.();s.emit({v:s.v},1)}
  if(k=='hold'){(s.hs||(s.hs=new Set)).add(kind+code);s.held=1;s.emit({d:1},1)}}
 function inUp(s,kind,code){if(!s.hs?.delete(kind+code)||s.hs.size)return;s.held=0;s.zs?.children[0]?.classList.remove('on');if(s.live)s.emit({d:0},1)}

@@ -1,8 +1,8 @@
 /* ===== SEXTA TANDA (homenaxe ás recreativas de tres botóns) ===== */
 /* fábrica: completar unha secuencia antes ca os demais */
-const SEQ=o=>({T:75,noclock:1,bg:o.bg,ctl:o.ctl,quiet:o.quiet,
+const SEQ=o=>({T:75,noclock:1,bg:o.bg,ctl:o.ctl,quiet:o.quiet,son:o.son,
  init(g){g.P.forEach(p=>p.pts=0);g.r=-1;this.nx(g)},nx(g){g.r++;g.rt=g.t;g.rv=0;Object.assign(g,o.make(g,g.r));g.P.forEach(p=>{p.k=0;p.dn=0;p.mood=0;p.st=0});g.sfx('pop')},
- input(g,p,m){if(g.rv||p.dn||g.t<p.st||m.v===-1)return;if(m.v===g.s[p.k]){p.k++;p.hi=g.t;o.hit?o.hit(g,p,m.v):g.sfx('tap');if(p.k==g.s.length){p.dn=m.ti;p.mood='win';const q=g.P.filter(x=>x.dn).length,v=max(1,6-q);p.pts+=v;p.fx={s:'+'+v,t:g.t,c:'#fff'};g.sfx('ok')}}else if(o.ctl.k!='swipe'||m.v){if(!o.keep)p.k=0;p.st=g.t+.55;p.mood='sad';g.sfx('bad');g.buzz(p)}},
+ input(g,p,m){if(g.rv||p.dn||g.t<p.st||m.v===-1)return;if(m.v===g.s[p.k]){p.k++;p.hi=g.t;if(!o.son)g.sfx('tap');if(p.k==g.s.length){p.dn=m.ti;p.mood='win';const q=g.P.filter(x=>x.dn).length,v=max(1,6-q);p.pts+=v;p.fx={s:'+'+v,t:g.t,c:'#fff'};if(!o.son)g.sfx('ok')}}else if(o.ctl.k!='swipe'||m.v){if(!o.keep)p.k=0;p.st=g.t+.55;p.mood='sad';if(!o.son)g.sfx('bad');g.buzz(p)}},
  upd(g){for(const p of g.P)if(p.mood=='sad'&&g.t>p.st)p.mood=0;if(!g.rv&&(g.P.every(p=>p.dn)||g.t-g.rt>(o.w||10)||g.P.filter(p=>p.dn).length>=min(5,g.n-1)&&g.n>2&&g.t-g.rt>(o.w||10)*.6))g.rv=g.t;if(g.rv&&g.t>g.rv+1.2){if(g.r>=o.N-1)g.end();else this.nx(g)}g.P.forEach(p=>p.score=p.pts)},
  bot(g,p){if(g.rv||p.dn||g.t<p.st)return;if(p.br!==g.r){p.br=g.r;p.bt=g.t+rnd(.8,1.5)/p.sk}if(g.t>p.bt){p.bt=g.t+rnd(...(o.bt||[.32,.7]))/p.sk;const ok=Math.random()<.95;this.input(g,p,{v:ok?g.s[p.k]:pick(o.alt||o.ctl.b.map(z=>z.k)),ti:g.t})}},
  draw(c,g){o.draw(c,g,g.t-g.rt);g.P.forEach(p=>{const x=colx(g,p.i),n=g.s.length,w=min(150,1300/g.n);chr(c,p.ch,x,800,min(.95,6.6/g.n),{mood:p.mood||'ok',arms:p.dn?'up':undefined});tag(c,p,x,836,25);txt(c,p.pts,x,874,28,'#fff');rr(c,x-w/2,640,w,16,8,'rgba(36,22,61,.45)');if(p.k)rr(c,x-w/2,640,max(16,w*p.k/n),16,8,p.dn?'#7dff9b':'#fff');fxd(c,g,p,x,630)})}});
