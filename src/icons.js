@@ -238,7 +238,10 @@ curling(){E(0,26,44,12,'#d2e8f5');E(0,16,32,16,'#c98a12');E(0,8,32,16,y);Q(-12,8
  let G_BG='#4fa8e0';
  return{N,go(c,q,x,y0,z){if(!N[q])return;C=c;c.save();c.translate(x,y0);c.scale(z/100,z/100);N[q]();c.restore()}}})();
 /* ficha dun xogo: a súa cor e o seu debuxo */
-const icona=(c,q,x,y,z)=>{rr(c,x-z/2,y-z/2,z,z,z*.24,G[q].bg);c.save();c.beginPath();c.roundRect(x-z/2,y-z/2,z,z,z*.24);c.clip();ICN.go(c,q,x,y,z*.86);c.restore()};
+/* a miniatura (escena real do xogo) enche o cadro; mentres non carga, ou sen rede, queda o debuxo de liñas de ICN */
+const MINI={im:null,ok:0,pr:null,carga(){return this.pr||(this.pr=new Promise(r=>{const i=new Image;i.onload=()=>{this.im=i;this.ok=1;r(1)};i.onerror=()=>r(0);i.src='iconas.webp?v='+MINK.length+'b'}))},
+ pon(c,k,x,y,w,h,r){const i=MINK.indexOf(k);if(!this.ok){this.carga();return 0}if(i<0)return 0;const Z=MINZ,q=w>h?h/w:1,p=h>w?w/h:1,sw=(Z-2)*p,sh=(Z-2)*q;c.save();c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,r);c.clip();c.imageSmoothingQuality='high';c.drawImage(this.im,i%MINN*Z+(Z-sw)/2,(i/MINN|0)*Z+(Z-sh)/2,sw,sh,x-w/2,y-h/2,w,h);c.restore();return 1}};
+const icona=(c,q,x,y,z)=>{if(MINI.pon(c,q,x,y,z,z,z*.2))return;rr(c,x-z/2,y-z/2,z,z,z*.24,G[q].bg);c.save();c.beginPath();c.roundRect(x-z/2,y-z/2,z,z,z*.24);c.clip();ICN.go(c,q,x,y,z*.86);c.restore()};
 /* tipos de xogo (o primeiro é o principal) */
 const TIPOS={};for(const[t,q]of Object.entries({
 rap:'gaita carreira pinchos muxe tira manivela lata talar empacho caramelos papel atchis letras telefono bocadillo canas pratos sardinas piano natacion halteras abreo vestiario lume momia videoclub equipaxes foto rosca',

@@ -39,5 +39,6 @@ O reparto de botóns está en `src/ctl.js` (función `BIND`), e as lendas da tel
 ## Modos e extras
 
 - `extras.js`: complementos, coroa, xestos ao gañar e voces dos personaxes.
+- `minis.js` + `iconas.webp` (na raíz): miniaturas dos xogos, sacadas de partidas simuladas. Se faltan, úsanse os debuxos de `icons.js`.
 - `extras2.js`: modos (rápida, eliminatoria, equipos, tema, elixe a última posición), premios, comentarista, repetición, foto, récords e historial.
 - `?historial` abre o historial e os récords desa pantalla. `?f=…` abre a foto dunha partida (vai enteira no enderezo).

@@ -19,6 +19,6 @@ h=f'''<!DOCTYPE html>
 <script>
 {{
 '''
-h+='\n'.join(r(f+'.js') for f in['art','i18n','extras','games','games2','games3','games4','games5','games6','games7','games8','games9','games10','games11','games12','games13','games14','games15','games16','games17','games18','games19','games20','games21','games22','games23','games24','games25','games26','icons','extras2','net','audio','ctl','host','pad','sens','main'])
+h+='\n'.join(r(f+'.js') for f in['art','i18n','extras','games','games2','games3','games4','games5','games6','games7','games8','games9','games10','games11','games12','games13','games14','games15','games16','games17','games18','games19','games20','games21','games22','games23','games24','games25','games26','icons','minis','extras2','net','audio','ctl','host','pad','sens','main'])
 h+='\n}\n</script></body></html>\n'
 open('../index.html','w').write(h);print(len(h))
