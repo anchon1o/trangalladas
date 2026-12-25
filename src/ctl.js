@@ -10,6 +10,7 @@ const _bd=new WeakMap;
 function BIND(ctl,kind){let m=_bd.get(ctl);if(!m)_bd.set(ctl,m={});return m[kind]||(m[kind]=_bind(ctl,kind))}
 function _bind(ctl,kind){const b=ctl.b,n=b.length,K=(...a)=>a.map(s=>s.split(' ').filter(Boolean).map(q=>/^[A-Z;]$/.test(q)?q==';'?'Semicolon':'Key'+q:/^[<>^v]$/.test(q)?{'<':'ArrowLeft','>':'ArrowRight','^':'ArrowUp',v:'ArrowDown'}[q]:q)),pd=kind=='pad'||kind=='ps',ps=kind=='ps';
  const P=(...a)=>a.map(s=>s.split(' '));
+ if(ctl.k=='duo'&&kind=='mouse')return n==2?[[],[0,1]]:[[],[0,1],[2]];/* o rato leva a panca coa posición e o botón co clic */
  if(ctl.k=='duo'){const A=pd?(n==2?['S','E','W','N','R','L']:['S','N']):kind=='k1'?['Space']:['Enter','NumpadEnter'],B=pd?['W','E','R','L']:kind=='k1'?['KeyF','KeyG','KeyE']:['KeyK','KeyL','KeyJ'];return[[],A,B].slice(0,n)}
  if((ctl.j||ctl.g)&&kind!='mouse')return[pd?['S','E','W','N']:kind=='k1'?['Space','KeyW']:['Enter','ArrowUp']];
  if(kind=='mouse')return b.map((_,i)=>[i]);
@@ -85,7 +86,7 @@ class Locals{
  gone(dev){const l=this.M.get(dev);if(!l)return;if(this.h.st=='lobby')return this.leave(dev);const p=this.h.P.get(l.pid);if(p){p.conn=0;this.h.push()}}
  back(dev){const l=this.M.get(dev),p=l&&this.h.P.get(l.pid);if(p){p.conn=1;this.h.push()}}
  up(dev,kind,code){const l=this.M.get(dev);if(l)inUp(l,kind,code)}
- ax(dev,kind,x,y,dt){const l=this.M.get(dev);if(l)inAx(l,x,y,dt);const m=dev=='k1'&&this.M.get('mouse');if(m&&this.mx!==undefined&&m.ctl){if(m.ctl.k=='slide'&&m.live){const v=clamp((this.mx-.1)/.8);if(v!==m.v){m.v=v;m.emit({v:+v.toFixed(3)})}}if(m.ctl.k=='stick'){let X=(this.mx-.5)*this.asp/.26,Y=(this.my-.5)/.26,q=Math.hypot(X,Y);if(q<.15)X=Y=0;else if(q>1){X/=q;Y/=q}inAx(m,X,Y,dt)}}}
+ ax(dev,kind,x,y,dt){const l=this.M.get(dev);if(l)inAx(l,x,y,dt);const m=dev=='k1'&&this.M.get('mouse');if(m&&this.mx!==undefined&&m.ctl){if(m.ctl.k=='slide'&&m.live){const v=clamp((this.mx-.1)/.8);if(v!==m.v){m.v=v;m.emit({v:+v.toFixed(3)})}}if(m.ctl.k=='stick'||m.ctl.k=='duo'){let X=(this.mx-.5)*this.asp/.26,Y=(this.my-.5)/.26,q=Math.hypot(X,Y);if(q<.15)X=Y=0;else if(q>1){X/=q;Y/=q}inAx(m,X,Y,dt)}}}
  dn(dev,kind,code){const h=this.h;AU.go();if(kind=='kx'){const k=[...this.M.values()].reverse().find(l=>l.kind=='k1'||l.kind=='k2');if(k&&h.st=='lobby')this.leave(k.dev);return}
   const l=this.M.get(dev),p=l&&h.P.get(l.pid);if(!p){if(h.st=='lobby'||h.st=='final'){this.M.delete(dev);if(!(h.st=='final'&&now()-h.tt<3))this.join(dev,kind)}return}
   const u=now()-h.tt,D=DIR[kind]?.[code],go=code=='st'||code=='Enter';

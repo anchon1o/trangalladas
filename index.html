@@ -5020,6 +5020,7 @@ const _bd=new WeakMap;
 function BIND(ctl,kind){let m=_bd.get(ctl);if(!m)_bd.set(ctl,m={});return m[kind]||(m[kind]=_bind(ctl,kind))}
 function _bind(ctl,kind){const b=ctl.b,n=b.length,K=(...a)=>a.map(s=>s.split(' ').filter(Boolean).map(q=>/^[A-Z;]$/.test(q)?q==';'?'Semicolon':'Key'+q:/^[<>^v]$/.test(q)?{'<':'ArrowLeft','>':'ArrowRight','^':'ArrowUp',v:'ArrowDown'}[q]:q)),pd=kind=='pad'||kind=='ps',ps=kind=='ps';
  const P=(...a)=>a.map(s=>s.split(' '));
+ if(ctl.k=='duo'&&kind=='mouse')return n==2?[[],[0,1]]:[[],[0,1],[2]];/* o rato leva a panca coa posición e o botón co clic */
  if(ctl.k=='duo'){const A=pd?(n==2?['S','E','W','N','R','L']:['S','N']):kind=='k1'?['Space']:['Enter','NumpadEnter'],B=pd?['W','E','R','L']:kind=='k1'?['KeyF','KeyG','KeyE']:['KeyK','KeyL','KeyJ'];return[[],A,B].slice(0,n)}
  if((ctl.j||ctl.g)&&kind!='mouse')return[pd?['S','E','W','N']:kind=='k1'?['Space','KeyW']:['Enter','ArrowUp']];
  if(kind=='mouse')return b.map((_,i)=>[i]);
@@ -5095,7 +5096,7 @@ class Locals{
  gone(dev){const l=this.M.get(dev);if(!l)return;if(this.h.st=='lobby')return this.leave(dev);const p=this.h.P.get(l.pid);if(p){p.conn=0;this.h.push()}}
  back(dev){const l=this.M.get(dev),p=l&&this.h.P.get(l.pid);if(p){p.conn=1;this.h.push()}}
  up(dev,kind,code){const l=this.M.get(dev);if(l)inUp(l,kind,code)}
- ax(dev,kind,x,y,dt){const l=this.M.get(dev);if(l)inAx(l,x,y,dt);const m=dev=='k1'&&this.M.get('mouse');if(m&&this.mx!==undefined&&m.ctl){if(m.ctl.k=='slide'&&m.live){const v=clamp((this.mx-.1)/.8);if(v!==m.v){m.v=v;m.emit({v:+v.toFixed(3)})}}if(m.ctl.k=='stick'){let X=(this.mx-.5)*this.asp/.26,Y=(this.my-.5)/.26,q=Math.hypot(X,Y);if(q<.15)X=Y=0;else if(q>1){X/=q;Y/=q}inAx(m,X,Y,dt)}}}
+ ax(dev,kind,x,y,dt){const l=this.M.get(dev);if(l)inAx(l,x,y,dt);const m=dev=='k1'&&this.M.get('mouse');if(m&&this.mx!==undefined&&m.ctl){if(m.ctl.k=='slide'&&m.live){const v=clamp((this.mx-.1)/.8);if(v!==m.v){m.v=v;m.emit({v:+v.toFixed(3)})}}if(m.ctl.k=='stick'||m.ctl.k=='duo'){let X=(this.mx-.5)*this.asp/.26,Y=(this.my-.5)/.26,q=Math.hypot(X,Y);if(q<.15)X=Y=0;else if(q>1){X/=q;Y/=q}inAx(m,X,Y,dt)}}}
  dn(dev,kind,code){const h=this.h;AU.go();if(kind=='kx'){const k=[...this.M.values()].reverse().find(l=>l.kind=='k1'||l.kind=='k2');if(k&&h.st=='lobby')this.leave(k.dev);return}
   const l=this.M.get(dev),p=l&&h.P.get(l.pid);if(!p){if(h.st=='lobby'||h.st=='final'){this.M.delete(dev);if(!(h.st=='final'&&now()-h.tt<3))this.join(dev,kind)}return}
   const u=now()-h.tt,D=DIR[kind]?.[code],go=code=='st'||code=='Enter';
@@ -5204,7 +5205,7 @@ class Host{
  /* probar un xogo sen puntuar e volver á sala */
  proba(k){const m=G[k],ne=max(2,m.min||2);while(this.live().length<ne||m.even&&this.live().length%2){if(!this.addBot())break}if(!this.fits(k,this.live().length)&&!m.max)return;this.pra=1;this.elim=this.tm_=false;this.list().forEach(p=>{p.el=0;p.tm=null;p.e=p.e||VACIA()});this.sor=null;this.vel=1;this.pon(k,1);this.heats=this.heats.slice(0,1);this.nh=1;this.heat()}
  fpra(){this.pra=0;this.g=null;this.heats=[];this.vk=null;this.set('lobby')}
- fits(k,n){const m=G[k];return!(this.elim&&(m.even||(m.max||8)<n))&&n>=(m.min||2)&&(!m.even||n%2==0)&&!(m.ctl.k=='duo'&&this.list().some(p=>p.loc=='mouse'))&&!(k=='telefono'&&this.list().some(p=>p.loc&&p.loc!='k1'&&p.loc!='mouse'))&&!(k=='circulo'&&this.list().some(p=>p.loc))}
+ fits(k,n){const m=G[k];return!(this.elim&&(m.even||(m.max||8)<n))&&n>=(m.min||2)&&(!m.even||n%2==0)&&!(m.ctl.k=='duo'&&m.ctl.b.length>2&&this.list().some(p=>p.loc=='mouse'))&&!(k=='telefono'&&this.list().some(p=>p.loc&&p.loc!='k1'&&p.loc!='mouse'))&&!(k=='circulo'&&this.list().some(p=>p.loc))}
  next(){this.votes();const n=this.xog().length;if(n<2)return this.elim&&this.rd?this.fin():this.set('lobby');if(!this.elim&&this.rd>=this.tot)return this.fin();this.rd++;if(this.elim)this.tot=max(this.tot,this.rd);
   const M=this.md,F=[k=>(M.m!='r'||CURTO.has(k))&&(!M.te||TIPOS[k].includes(M.te)),k=>!M.te||TIPOS[k].includes(M.te),k=>M.m!='r'||CURTO.has(k),()=>1].find(f=>GK.filter(k=>f(k)&&this.fits(k,n)).length>2);
   let mn=0;while(this.qe.length&&!mn){const k=this.qe.shift();if(this.fits(k,n))mn=k}const ok=k=>F(k)&&this.fits(k,n)&&!this.qe.includes(k);const hs=this.hs_||(this.hs_=[]);if(this.bag.filter(ok).length<50){const B=new Set(this.bag),R=new Set(hs.slice(-60));this.bag=[...this.bag,...shuffle(GK).filter(k=>!B.has(k)&&!R.has(k))]}if(!this.bag.some(ok)){const V=GK.filter(ok),R=new Set(hs.slice(-Math.floor(V.length*.7)));this.bag=[...this.bag,...shuffle(V).filter(k=>!R.has(k))]}if(!this.bag.some(ok))this.bag=shuffle(GK).filter(k=>k!=this.gk);if(mn)this.bag=this.bag.filter(k=>k!=mn);/* reparto: primeiro os tipos que menos saíron, sen repetir control seguido e con poucos de aporrear */
