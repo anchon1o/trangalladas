@@ -1,17 +1,15 @@
 /* ===== MODOS, SORPRESAS, PREMIOS, COMENTARISTA, RÉCORDS E FOTO ===== */
 /* xogos que duran 25 s ou menos, medidos con 2, 5 e 8 xogadores: os da partida rápida */
-const CURTO=new Set('gaita carreira pementos pinchos garda crono cunca memoria avoa toupas mais sombra xa martelo muxe cores unica penalti acantilado sobe intruso maior pares pequeno acorde ppt ponte lata canon doce karate manivela boxeo telefono empacho paracaidas arco bolos traca tortilla codigo golf vallas tira trainera'.split(' '));
-const SOR=['volta','escuro','rapido','mini'];
+const CURTO=new Set('gaita carreira pementos pinchos garda crono cunca memoria avoa toupas mais sombra xa martelo muxe cores unica penalti acantilado sobe intruso maior pares pequeno radar ppt ponte lata canon doce karate manivela boxeo telefono empacho paracaidas arco bolos traca tortilla codigo golf vallas tira trainera'.split(' '));
+const AZAR=new Set('moeda ppt maioria unica apostas crocodilo'.split(' '));
 Object.assign(T,{
  modo:['Modo','Mode','Modua','Modo'],md_n:['Normal','Normal','Arrunta','Normal'],md_r:['Rápida','Ràpida','Azkarra','Rápida'],md_e:['Eliminatoria','Eliminatòria','Kanporaketa','Eliminatoria'],
  mx_n:['Todos xogan todo e gañan os puntos','Tothom juga a tot i guanyen els punts','Denek dena jokatzen dute; puntuek irabazten dute','Todos juegan a todo y ganan los puntos'],
  mx_r:['Dez xogos curtos, uns cinco minutos','Deu jocs curts, uns cinc minuts','Hamar joko labur, bost minutu inguru','Diez juegos cortos, unos cinco minutos'],
  mx_e:['En cada xogo cae a persoa que queda última','A cada joc cau qui queda últim','Joko bakoitzean azkena kanpora','En cada juego cae quien quede en último lugar'],
  equipos:['Por equipos','Per equips','Taldeka','Por equipos'],eq_x:['Desde 4 xogadores','A partir de 4 jugadors','4 jokalaritik gora','Desde 4 jugadores'],
- sorp:['Roldas con sorpresa','Rondes amb sorpresa','Ezusteko txandak','Rondas con sorpresa'],so_x:['Do revés, ás escuras, en pequeno…','De cap per avall, a les fosques…','Buruz behera, ilunpetan…','Del revés, a oscuras, en pequeño…'],
  uelx:['Elixe quen vai na última posición','Tria qui va en última posició','Azkenak aukeratzen du','Elige quien va en última posición'],ue_x:['Entre tres xogos, en vez do sorteo','Entre tres jocs, en lloc del sorteig','Hiru jokoren artean, zozketaren ordez','Entre tres juegos, en vez del sorteo'],
  tema:['Tema','Tema','Gaia','Tema'],todoo:['De todo','De tot','Denetarik','De todo'],
- s_volta:['Do revés!','De cap per avall!','Buruz behera!','¡Del revés!'],s_escuro:['Ás escuras!','A les fosques!','Ilunpetan!','¡A oscuras!'],s_rapido:['A toda velocidade!','A tota velocitat!','Abiadura bizian!','¡A toda velocidad!'],s_mini:['En pequeno!','En petit!','Txikian!','¡En pequeño!'],
  elixe:['Elixe o seguinte xogo','Tria el joc següent','Aukeratu hurrengo jokoa','Elige el siguiente juego'],elixeq:['Elixe o xogo:','Tria el joc:','Jokoa aukeratzen:','Elige el juego:'],
  repe:['Repetición','Repetició','Errepikapena','Repetición'],por:['Por','Per','Aldea:','Por'],
  cae1:['Fóra!','Fora!','Kanpora!','¡Fuera!'],quedan:['Quedan','Queden','Geratzen dira','Quedan'],animar:['Quedaches fóra. Toca animar!','Has quedat fora. A animar!','Kanpoan zaude. Animatu besteak!','Te has quedado fuera. ¡A animar!'],
@@ -62,7 +60,7 @@ function fotopax(q){let R,d,e;try{[R,d,e]=JSON.parse(des64(q));R=R.slice(0,8).ma
 /* escoller o modo de partida: igual no móbil ca na tele */
 function modos(md,np,send){document.querySelector('.esco')?.remove();const M={...md},d=$(`<div class="esco mds" role="dialog" aria-label="${L('modo')}"><header><b>${L('modo')}</b><button class="ib x" aria-label="${L('volver')}">${IC.x}</button></header><div class="mm"></div><p class="mx"></p><div class="mo"></div><footer><button class="big ok">${L('feito')}</button></footer></div>`),TT=['',...['rap','ref','pun','mov','sal','cab','oll','oid','sor','equ','dep','fes','mob']];
  const r=()=>{const a=d.querySelector('.mm'),o=d.querySelector('.mo');a.innerHTML=['n','r','e'].map(k=>`<button data-m="${k}" class="${M.m==k?'sel':''}" aria-pressed="${M.m==k}">${L('md_'+k)}</button>`).join('');d.querySelector('.mx').textContent=L('mx_'+M.m);a.querySelectorAll('button').forEach(b=>b.onclick=()=>{M.m=b.dataset.m;up()});o.innerHTML='';
-  for(const[k,t,x]of[['eq','equipos','eq_x'],['so','sorp','so_x'],['ue','uelx','ue_x']]){const no=k=='eq'&&(M.m=='e'||np<4),b=$(`<button class="tg ${M[k]&&!no?'on':''}" role="switch" aria-checked="${!!M[k]&&!no}" ${no?'disabled':''}><span>${L(t)}<small>${L(x)}</small></span><i></i></button>`);b.onclick=()=>{M[k]=M[k]?0:1;up()};o.append(b)}
+  for(const[k,t,x]of[['eq','equipos','eq_x'],['ue','uelx','ue_x']]){const no=k=='eq'&&(M.m=='e'||np<4),b=$(`<button class="tg ${M[k]&&!no?'on':''}" role="switch" aria-checked="${!!M[k]&&!no}" ${no?'disabled':''}><span>${L(t)}<small>${L(x)}</small></span><i></i></button>`);b.onclick=()=>{M[k]=M[k]?0:1;up()};o.append(b)}
   const t=$(`<div class="tg te"><span>${L('tema')}</span><button aria-label="−">${svgI('lf')}</button><b>${M.te?L('t2_'+M.te):L('todoo')}</b><button aria-label="+">${svgI('rt')}</button></div>`),i=TT.indexOf(M.te);t.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{M.te=TT[(i+(j?1:-1)+TT.length)%TT.length];up()});o.append(t)},up=()=>{AU.fx?.('tap');send({...M});r()};
  const z=()=>d.remove();d.querySelector('.ok').onclick=d.querySelector('.x').onclick=z;d.addEventListener('keydown',e=>{if(e.key=='Escape')z()});r();app.append(d);d.querySelector('.ok').focus({preventScroll:true})}
 

@@ -12,9 +12,11 @@ const RX=o=>({T:60,noclock:1,bg:o.bg,ctl:o.ctl,quiet:o.quiet,
  init(g){g.P.forEach(p=>p.pts=0);g.k=0;g.next=.7;o.init?.(g)},
  upd(g){const r=g.rx;if(!r&&g.t>g.next){if(g.k>=o.N)return g.end();g.rx={lead:0,w:3,...o.make(g,g.k),t0:g.t,a:new Map};g.P.forEach(p=>p.mood=0);g.k++;g.sfx(o.snd||'pop')}
   if(r&&o.tick)o.tick(g,r,g.t-r.t0);if(r&&!r.done&&(g.t-r.t0>r.lead+r.w||r.a.size==g.n)){rxClose(g,o.bad??1);r.tc=g.t}if(r&&r.done&&g.t-r.tc>(o.hold||.9)){g.rx=null;g.next=g.t+rnd(.15,o.gap||.4)}g.P.forEach(p=>p.score=p.pts)},
- input(g,p,m){const r=g.rx;if(!r||r.done)return;if(g.t<r.t0+r.lead||r.fs&&m.ti<r.t0+r.lead){if(r.fs&&g.t>r.t0+.5&&rxAdd(g,p,false,m.ti)){p.mood='hot';g.sfx('bad');g.buzz(p)}return}if(rxAdd(g,p,m.v===r.v,m.ti)){p.mood='wow';if(o.snd!='none')g.sfx('tap')}},
+ input(g,p,m){const r=g.rx;if(!r||r.done)return;if(g.t<r.t0+r.lead||r.fs&&m.ti<r.t0+r.lead){if(r.fs&&g.t>r.t0+.5&&rxAdd(g,p,false,m.ti)){p.mood='hot';g.sfx('bad');g.buzz(p)}return}if(rxAdd(g,p,m.v===r.v,m.ti)){p.mood='wow';p.ev=m.v;if(o.snd!='none')g.sfx('tap')}},
  bot(g,p){const r=g.rx;if(!r||r.done||r.a.has(p.i)||g.t<r.t0+r.lead)return;if(p.br!==r){p.br=r;p.bt=r.t0+r.lead+rnd(...(o.bt||[.5,1.3]))/p.sk;p.bg=Math.random()<(r.v===null?.13:o.ac||.88)}if(g.t>p.bt){if(r.v===null){if(p.bg)this.input(g,p,{v:0,ti:g.t})}else this.input(g,p,{v:p.bg?r.v:pick(o.ctl.b).k,ti:g.t})}},
- draw(c,g){o.draw(c,g,g.rx,g.rx?g.t-g.rx.t0:0);row(c,g,{s:1})}});
+ draw(c,g){o.draw(c,g,g.rx,g.rx?g.t-g.rx.t0:0);row(c,g,{s:1});quen(c,g,g.rx,o.ctl.b)}});
+/* quen respondeu xa leva un sinal á beira da cabeza; ao resolver, vese que escolleu */
+const quen=(c,g,r,b)=>{if(!r||b.length<2)return;const s=min(1,7/g.n);g.P.forEach(p=>{const a=r.a.get(p.i);if(!a)return;const x=colx(g,p.i)+66*s,y=810-118*s,z=r.done&&b.find(q=>q.k===p.ev);p.eq_===r||(p.eq_=r,p.et_=g.t);const k=max(.02,back(clamp((g.t-p.et_)/.18)));c.save();c.translate(x,y);c.scale(k*s,k*s);ell(c,0,3,29,29,INK);ell(c,0,0,25,25,z?z.col:'#fff');if(z&&z.ic)ico(c,z.ic,0,0,30,z.ink||'#fff');else if(z)txt(c,'✓',0,1,28,z.ink||'#fff');else txt(c,'✓',0,1,28,INK);c.restore()})};
 /* a mesma disposición ca na tele: QH, catro en fila; QV, unhas enriba doutras */
 const QH=()=>Q4().map((z,i)=>({...z,x:i/4,y:0,w:.2505,h:1})),QV=n=>Q4().slice(0,n).map((z,i)=>({...z,x:0,y:i/n,w:1,h:1/n+.0005}));
 const bub=(c,x,y,r,z,on)=>{ell(c,x,y+6,r,r,'rgba(36,22,61,.35)');ell(c,x,y,r,r,on===0?'#8d82a3':z.col);ico(c,z.ic,x,y,r*1.05,z.ink)};

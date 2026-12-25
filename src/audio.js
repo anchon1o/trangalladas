@@ -12,7 +12,7 @@ const AU={on:true,mus:null,
   pum:()=>{o(232,t,.17,.34,'triangle',176);o(395,t,.08,.12,'sine',330);n(t,.035,.34,1250);n(t+.014,.1,.05,8200,'highpass')},
   chin:()=>{[0,.016,.039,.066].forEach((q,i)=>n(t+q,.075+.02*i,[.17,.13,.12,.09][i],6600+i*900,'highpass'));[5150,6480,7930].forEach((f,i)=>o(f,t+i*.013,.16,.016,'sine'))},
   go:()=>o(1175,t,.25,.15),tic:()=>o(587,t,.12,.15),rul:()=>o(440+Math.random()*300,t,.05,.07)})[k]?.()},
- note(f,d){if(this.c){const t=this.c.currentTime;this.osc(f,t,d,.2,'triangle');this.osc(f*2,t,d*.6,.05,'square')}},
+ note(f,d){if(this.c){const t=this.c.currentTime;/* case un ton puro: con tantos harmónicos custaba saber cal era a nota */this.osc(f,t,d,.3,'sine');this.osc(f*2,t,d*.5,.03,'sine')}},
  /* cinco pezas de oito compases; n = pasos por compás, v = velocidade relativa, b/a = pasos de baixo e acorde */
  TUN:[
   {nome:'muiñeira',n:6,v:1,b:[0,3],a:[2,5],mel:[69,66,69,74,73,71, 69,66,62,66,67,69, 73,71,69,64,66,67, 69,67,64,61,64,67, 66,62,66,69,66,69, 71,67,71,74,71,74, 73,71,69,67,64,61, 62,66,69,74,0,0],
