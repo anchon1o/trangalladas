@@ -35,10 +35,10 @@ function inDn(s,kind,code){const c=s.ctl;if(!c||!s.live)return;const i=BIND(c,ki
  if(k=='swipe'){const v=DIR[kind]?.[code];if(v)s.emit({v},1);return}if(k=='slide'&&c.j&&i>=0){s.pulse?.(0);return s.emit({b:'A'},1)}if(k=='stick'||k=='slide'||i<0)return;s.pulse?.(i);if(k=='duo')return s.emit({b:c.b[i].k},1);
  if(k=='mash'){const t=now();if(t-(s.lt||0)<.06)return;s.lt=t;s.n=(s.n||0)+1;s.emit({n:s.n},1)}
  if(k=='alt'&&i!==s.lz){s.lz=i;s.n=(s.n||0)+1;s.emit({n:s.n},1)}
- if(k=='tap'){soa(s,c.b[i].k,i);s.emit({v:c.b[i].k},1)}
+ if(k=='tap'){soa(s,c.b[i].k,i);if(c.h)(s.hz||(s.hz=new Map)).set(kind+code,c.b[i].k);s.emit(c.h?{v:c.b[i].k,d:1}:{v:c.b[i].k},1)}
  if(k=='num'){s.v=clamp((s.v||0)+c.b[i].k,0,99);s.lab?.();s.emit({v:s.v},1)}
  if(k=='hold'){(s.hs||(s.hs=new Set)).add(kind+code);s.held=1;s.emit({d:1},1)}}
-function inUp(s,kind,code){if(!s.hs?.delete(kind+code)||s.hs.size)return;s.held=0;s.zs?.children[0]?.classList.remove('on');if(s.live)s.emit({d:0},1)}
+function inUp(s,kind,code){if(s.hz?.has(kind+code)){const v=s.hz.get(kind+code);s.hz.delete(kind+code);if(s.live&&s.ctl?.h)s.emit({v,d:0},1);return}if(!s.hs?.delete(kind+code)||s.hs.size)return;s.held=0;s.zs?.children[0]?.classList.remove('on');if(s.live)s.emit({d:0},1)}
 /* panca: en «stick» vai tal cal; en «slide» move o punto, ou empurra se o xogo é de forza (ctl.f) */
 function inAx(s,x,y,dt){const c=s.ctl;if(!c||!s.live){s.ax='';return}const k=c.k;
  if(k=='stick'||k=='duo'){const q=x.toFixed(2)+' '+y.toFixed(2);if(q==(s.ax||'0.00 0.00'))return;s.ax=q;s.emit({x:+x.toFixed(2),y:+y.toFixed(2)},!x&&!y)}
