@@ -1,5 +1,5 @@
 # Xunta todo nun só index.html:  cd src && npm install && python3 build.py
-import base64,os
+import base64,os,hashlib
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 b=lambda p:base64.b64encode(open(p,'rb').read()).decode()
 r=lambda f:open(f).read()
@@ -21,4 +21,5 @@ h=f'''<!DOCTYPE html>
 '''
 h+='\n'.join(r(f+'.js') for f in['art','i18n','extras','games','games2','games3','games4','games5','games6','games7','games8','games9','games10','games11','games12','games13','games14','games15','games16','games17','games18','games19','games20','games21','games22','games23','games24','games25','games26','icons','minis','extras2','net','audio','ctl','host','pad','sens','main'])
 h+='\n}\n</script></body></html>\n'
+v=hashlib.md5(h.encode()).hexdigest()[:10];h=h.replace('@VERSION@',v);open('../version.txt','w').write(v)
 open('../index.html','w').write(h);print(len(h))

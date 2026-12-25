@@ -3,6 +3,7 @@
 const CURTO=new Set('gaita carreira pementos pinchos garda crono cunca memoria avoa toupas mais sombra xa martelo muxe cores unica penalti acantilado sobe intruso maior pares pequeno radar ppt ponte lata canon doce karate manivela boxeo telefono empacho paracaidas arco bolos traca tortilla codigo golf vallas tira trainera'.split(' '));
 const AZAR=new Set('moeda ppt maioria unica apostas crocodilo'.split(' '));
 Object.assign(T,{
+ nova_x:['Hai unha versión nova: actualiza esta pantalla','Hi ha una versió nova: actualitza aquesta pantalla','Bertsio berria dago: eguneratu pantaila hau','Hay una versión nueva: actualiza esta pantalla'],nova_b:['Actualizar','Actualitza','Eguneratu','Actualizar'],
  modo:['Modo','Mode','Modua','Modo'],md_n:['Normal','Normal','Arrunta','Normal'],md_r:['Rápida','Ràpida','Azkarra','Rápida'],md_e:['Eliminatoria','Eliminatòria','Kanporaketa','Eliminatoria'],
  mx_n:['Todos xogan todo e gañan os puntos','Tothom juga a tot i guanyen els punts','Denek dena jokatzen dute; puntuek irabazten dute','Todos juegan a todo y ganan los puntos'],
  mx_r:['Dez xogos curtos, uns cinco minutos','Deu jocs curts, uns cinc minuts','Hamar joko labur, bost minutu inguru','Diez juegos cortos, unos cinco minutos'],
