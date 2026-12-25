@@ -27,7 +27,7 @@ function _bind(ctl,kind){const b=ctl.b,n=b.length,K=(...a)=>a.map(s=>s.split(' '
  return pd?(ps?P('E','W','N','S','R L','u l d r'):P('l','u','r','W','N S','E')):kind=='k1'?K('Q','W','E','A','S','D'):K('I','O','P','K','L',';')}
 
 /* cada quen escoita no seu mando a nota que toca. Con f.sq (a secuencia), o móbil xa sabe se acertou */
-function soa(s,v,i){const son=G[s.m.g]?.son,q=s.m.f?.sq;if(!son||!s.live)return;AU.go();const mu=s.zs&&ls('tg-sm')=='0',nota=()=>{const f=son(v);if(f&&!mu)AU.note(f,.26)},S=s.sr==s.m.f?.r+s.m.g?s:Object.assign(s,{sr:s.m.f?.r+s.m.g,si:0,sx:0});
+function soa(s,v,i){const son=G[s.m.g]?.son,q=s.m.f?.sq;if(!son||!s.live)return;AU.go();const mu=s.zs&&ls('tg-sm')=='0',nota=()=>{const f=son(v);if(f&&!mu)typeof f=='string'?AU.fx(f):AU.note(f,.26)},S=s.sr==s.m.f?.r+s.m.g?s:Object.assign(s,{sr:s.m.f?.r+s.m.g,si:0,sx:0});
  if(q===undefined)return nota();if(!q||S.sx||S.si>=q.length)return;
  if(v===q[S.si]){S.si++;nota();if(s.zs)navigator.vibrate?.(25);if(S.si==q.length&&!mu)setTimeout(()=>AU.fx('ok'),240)}else{S.sx=1;if(!mu)AU.fx('bad');const z=s.zs?.children[i];if(z){z.classList.add('mal');setTimeout(()=>z.classList.remove('mal'),700)}}s.prog?.()}
 /* s é o Pad do móbil ou un Loc da tele: gardan n, v, lz, held e saben emit() */
