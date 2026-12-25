@@ -20,34 +20,29 @@ const QH=()=>Q4().map((z,i)=>({...z,x:i/4,y:0,w:.2505,h:1})),QV=n=>Q4().slice(0,
 const bub=(c,x,y,r,z,on)=>{ell(c,x,y+6,r,r,'rgba(36,22,61,.35)');ell(c,x,y,r,r,on===0?'#8d82a3':z.col);ico(c,z.ic,x,y,r*1.05,z.ink)};
 const Q4=()=>[Z(0,0,0,.5,.5,CO.v,'circ','v'),Z(1,.5,0,.5,.5,CO.a,'cad','a'),Z(2,0,.5,.5,.5,CO.m,'tri','m',INK),Z(3,.5,.5,.5,.5,CO.e,'rom','e')],Q3=()=>[0,1,2].map(i=>Z(i,i/3,0,1/3+.0005,1,[CO.v,CO.a,CO.m][i],['circ','cad','tri'][i],['v','a','m'][i],i==2?INK:'#fff'));
 
-/* tres labirintos, sempre novos: buscar a saída, coller antes a chave propia e de noite cun farol.
-   Cada quen sae dun sitio distinto, todos á mesma distancia do centro: non vale seguir ao de diante */
+/* tres labirintos, sempre novos: pequeno, grande e de noite cun farol. Todos saen xuntos arriba á esquerda e a diana está abaixo á dereita */
 G.labirinto={bg:'#3f7d2c',T:100,noclock:1,ctl:{o:'h',k:'stick',b:[Z(0,0,0,1,1,'#3f7d2c','all','arr')]},N4:[[1,0],[-1,0],[0,1],[0,-1]],
- F:[{w:16,h:8,S:90,v:4,L:24,x:8,d:16},{w:22,h:11,S:66,v:5.2,L:32,x:24,d:15,k:1},{w:22,h:11,S:66,v:5.2,L:30,x:22,d:20,n:1}],
+ F:[{w:16,h:8,S:90,v:4.2,L:28,x:9,d:28},{w:21,h:10,S:72,v:5.2,L:40,x:16,d:42},{w:18,h:9,S:80,v:4.7,L:40,x:12,d:32,n:1}],
  init(g){g.P.forEach(p=>p.pts=0);g.r=-1;this.nx(g)},
  dist(g,c){const{w,h}=g.F,D=Array(w*h).fill(999),q=[c];D[c]=0;while(q.length){const i=q.shift(),x=i%w,y=i/w|0;for(const[a,b]of this.N4)if(g.open(x,y,a,b)){const j=i+a+b*w;if(D[j]>D[i]+1){D[j]=D[i]+1;q.push(j)}}}return D},
- /* fai varios labirintos e queda co primeiro no que hai sitio para saír todos á mesma distancia */
+ /* fai varios labirintos e queda co que ten o camiño da lonxitude buscada: nin un paseo nin eterno */
  xera(g){const F=g.F,{w,h}=F,M=Array.from({length:w*h},()=>[0,0]),s0=rint(0,w*h-1),seen=new Set([s0]),st=[s0];/* M[i]=[aberto á dereita, aberto abaixo] */
   while(st.length){const i=st[st.length-1],x=i%w,y=i/w|0,o=this.N4.filter(([a,b])=>x+a>=0&&x+a<w&&y+b>=0&&y+b<h&&!seen.has(i+a+b*w));if(!o.length){st.pop();continue}const[a,b]=pick(o),j=i+a+b*w;if(a)M[min(i,j)][0]=1;else M[min(i,j)][1]=1;seen.add(j);st.push(j)}
   for(let k=0;k<F.x;k++)M[rint(0,w-2)+rint(0,h-2)*w][rint(0,1)]=1;
   g.M=M;g.open=(x,y,a,b)=>{if(x+a<0||x+a>=w||y+b<0||y+b>=h)return 0;return a>0?M[x+y*w][0]:a<0?M[x-1+y*w][0]:b>0?M[x+y*w][1]:M[x+(y-1)*w][1]};
-  g.ex=(w>>1)+(h>>1)*w;const D=g.D=this.dist(g,g.ex),X=D.map((d,i)=>i),eu=(a,b)=>Math.hypot(a%w-b%w,(a/w|0)-(b/w|0));let C,q=0;do C=X.filter(i=>i!=g.ex&&abs(D[i]-F.d)<=q);while(C.length<g.n&&q++<40);
-  const S=[pick(C)];let mi=99;while(S.length<g.n){let b=C[0],m=-1;for(const i of C){const d=min(...S.map(j=>eu(i,j)));if(d>m){m=d;b=i}}S.push(b);mi=min(mi,m)}return{S,e:q*3-min(mi,4)*1.5}},
- nx(g){g.r++;const F=g.F=this.F[g.r],{w,h}=F;let B=null;for(let k=0;k<30&&!(B&&B.e<-4);k++){const q=this.xera(g);if(!B||q.e<B.e)B={...q,M:g.M,D:g.D,op:g.open}}const S=B.S,D=g.D=B.D;g.M=B.M;g.open=B.op;
-  const us=new Set([...S,g.ex]);shuffle(S.map((_,i)=>i)).forEach((si,i)=>{const p=g.P[i],c=S[si];Object.assign(p,{cx:c%w,cy:c/w|0,u:1,jx:0,jy:0,fin:0,mood:0,ky:null,DK:null,d0:D[c],pv:-1,bc:-1,vi:new Map});p.fx0=p.cx;p.fy0=p.cy;
-   if(F.k){const A=this.dist(g,c);let b=-1,m=1e9;for(let k=0;k<w*h;k++){if(us.has(k))continue;const e=abs(A[k]+D[k]-26)*1.5+abs(A[k]-13)*.7+rnd(0,1.5);if(e<m){m=e;b=k}}us.add(b);p.ky=b;p.DK=this.dist(g,b);p.d0=A[b]+D[b]}
-   g.pad(p,{done:0,k:'lb'+g.r})});g.rt=g.t+1.7;g.rv=0;g.fe=0;g.nf=0;g.im=null;if(g.r)g.sfx('pop')},
+  g.ex=w*h-1;g.D=this.dist(g,g.ex);return abs(g.D[0]-F.d)},
+ nx(g){g.r++;g.F=this.F[g.r];let B=null;for(let k=0;k<30&&!(B&&B.e<3);k++){const e=this.xera(g);if(!B||e<B.e)B={e,M:g.M,D:g.D,op:g.open}}g.M=B.M;g.D=B.D;g.open=B.op;
+  g.P.forEach(p=>{Object.assign(p,{cx:0,cy:0,fx0:0,fy0:0,u:1,jx:0,jy:0,fin:0,mood:0,d0:g.D[0],pv:-1,bc:-1,vi:new Map});g.pad(p,{done:0,k:'lb'+g.r})});g.rt=g.t+1.7;g.rv=0;g.fe=0;g.nf=0;g.im=null;if(g.r)g.sfx('pop')},
  input(g,p,m){joy(p,m)},
- falta(g,p){const i=p.cx+p.cy*g.F.w;return p.ky!=null?p.DK[i]+g.D[p.ky]:g.D[i]},
+ falta(g,p){return g.D[p.cx+p.cy*g.F.w]},
  upd(g,dt){const{w,v,L:lim}=g.F;if(g.t>g.rt&&!g.rv)for(const p of g.P){if(p.fin)continue;p.u=min(1,p.u+dt*v);p.mv=p.u<1;p.w=(p.w||0)+(p.mv?dt*16:0);if(p.u>=1){p.fx0=p.cx;p.fy0=p.cy;const i=p.cx+p.cy*w;
-    if(p.ky===i){p.ky=null;p.vi.clear();p.pv=-1;p.bc=-1;p.kt=g.t;g.sfx('ok');p.fx={s:L('chavon'),t:g.t,c:'#7dff9b'};g.pad(p,{k:'lbs'})}
-    if(p.ky==null&&i==g.ex){p.fin=g.t;p.mv=0;const V=[10,8,6,5,4,3,2,1][g.nf++];p.pts+=V;p.mood='win';p.fx={s:'+'+V,t:g.t,c:'#7dff9b'};g.sfx('win');const O=this.og(g);g.conf(O.x+(g.ex%w+.5)*O.S,O.y+((g.ex/w|0)+.5)*O.S,p.col,30);g.pad(p,{done:1});continue}
+    if(i==g.ex){p.fin=g.t;p.mv=0;const V=[10,8,6,5,4,3,2,1][g.nf++];p.pts+=V;p.mood='win';p.fx={s:'+'+V,t:g.t,c:'#7dff9b'};g.sfx('win');const O=this.og(g);g.conf(O.x+(g.ex%w+.5)*O.S,O.y+((g.ex/w|0)+.5)*O.S,p.col,30);g.pad(p,{done:1});continue}
     const x=p.jx,y=p.jy;if(Math.hypot(x,y)>.3){const A=[[Math.sign(x),0],[0,Math.sign(y)]];if(abs(y)>abs(x))A.reverse();for(const[a,b]of A)if((a||b)&&abs(a?x:y)>.25&&g.open(p.cx,p.cy,a,b)){p.cx+=a;p.cy+=b;p.u=0;if(a)p.dr=a;break}}}}
   if(!g.fe&&g.nf>=max(1,Math.ceil(g.n/2)))g.fe=g.t;if(!g.rv&&(g.nf==g.n||g.fe&&g.t>g.fe+4||g.t>g.rt+lim)){g.rv=g.t;g.P.forEach(p=>{p.mv=0;if(!p.fin){p.mood='sad';const a=2*clamp(1-this.falta(g,p)/p.d0);p.pts+=Math.round(a*10)/10}})}
   if(g.rv&&g.t>g.rv+1.6){if(g.r>=2)g.end();else this.nx(g)}g.P.forEach(p=>p.score=p.pts)},
  /* os bots exploran de verdade: seguen o corredor, dubidan nos cruces e só dan a volta se non hai saída ou se decatan */
  bot(g,p){if(p.fin||g.rv||g.t<g.rt)return;if(p.u<1){p.jx=p.jy=0;/* senón seguiría de largo no cruce */return}const w=g.F.w,i=p.cx+p.cy*w;if(p.bw>g.t){p.jx=p.jy=0;return}if(p.bc===i&&p.bo&&g.open(p.cx,p.cy,...p.bo)){[p.jx,p.jy]=p.bo;return}
-  const D=p.ky!=null?p.DK:g.D,nb=o=>i+o[0]+o[1]*w,O=this.N4.filter(([a,b])=>g.open(p.cx,p.cy,a,b)).sort((a,b)=>D[nb(a)]-D[nb(b)]),F=O.filter(o=>nb(o)!==p.pv);let o;
+  const D=g.D,nb=o=>i+o[0]+o[1]*w,O=this.N4.filter(([a,b])=>g.open(p.cx,p.cy,a,b)).sort((a,b)=>D[nb(a)]-D[nb(b)]),F=O.filter(o=>nb(o)!==p.pv);let o;
   if(p.bc!==i)p.vi.set(i,(p.vi.get(i)||0)+1);if(!F.length)o=O[0];else if(F.length==1&&O.length<3)o=F[0];else{const nv=F.filter(o=>!p.vi.has(nb(o)));o=Math.random()<.84*p.sk&&!(nb(O[0])===p.pv&&(p.vi.get(p.pv)||0)>1&&nv.length)?O[0]:pick(nv.length?nv:F);if(Math.random()<.4)p.bw=g.t+rnd(.08,.4)/p.sk}
   p.pv=i;p.bc=i;p.bo=o;if(p.bw>g.t){p.jx=p.jy=0;return}p.jx=o[0];p.jy=o[1]},
  og(g){const{w,h,S}=g.F;return{S,x:(W-w*S)/2,y:138+(730-h*S)/2}},
@@ -55,14 +50,12 @@ G.labirinto={bg:'#3f7d2c',T:100,noclock:1,ctl:{o:'h',k:'stick',b:[Z(0,0,0,1,1,'#
  base(g){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),{w,h}=g.F,{S,x:ox,y:oy}=this.og(g),z=S/90;c.fillStyle='#3f7d2c';c.fillRect(0,0,W,H);c.fillStyle='#2f6622';for(let i=0;i<27;i++)c.fillRect(i*62,0,26,H);rr(c,ox-14,oy-14,w*S+28,h*S+28,18,'#e8c98a');c.fillStyle='#dcb974';for(let y=0;y<h;y++)for(let x=0;x<w;x++)if((x+y)%2)c.fillRect(ox+x*S,oy+y*S,S,S);
   const ln=(x0,y0,x1,y1,q)=>{c.lineCap='round';c.strokeStyle=q?'#4fa33a':'#22551c';c.lineWidth=(q?15:20)*z;const d=q?0:5*z;c.beginPath();c.moveTo(x0,y0+d);c.lineTo(x1,y1+d);c.stroke();if(q)ell(c,(x0+x1)/2,(y0+y1)/2-6*z,6*z,11*z,'#ffd23d',.3)},A=[];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const X=ox+x*S,Y=oy+y*S,m=g.M[x+y*w];if(!m[0]||x==w-1)A.push([X+S,Y,X+S,Y+S]);if(!m[1]||y==h-1)A.push([X,Y+S,X+S,Y+S]);if(!x)A.push([X,Y,X,Y+S]);if(!y)A.push([X,Y,X+S,Y])}for(const q of[0,1])A.forEach(a=>ln(...a,q));return cv},
- chave(c,x,y,s,col){c.save();c.translate(x,y);c.scale(s,s);for(const[q,l]of[[INK,9],[col,0]]){c.strokeStyle=q;c.lineWidth=9+l;c.lineCap='round';c.beginPath();c.arc(-16,0,12,0,TAU);c.moveTo(-4,0);c.lineTo(28,0);c.moveTo(16,0);c.lineTo(16,12);c.moveTo(28,0);c.lineTo(28,14);c.stroke()}c.restore()},
- draw(c,g){const{w,n:nite,k}=g.F,{S,x:ox,y:oy}=this.og(g),z=S/90;c.drawImage(g.im||(g.im=this.base(g)),0,0);const ex=ox+(g.ex%w+.5)*S,ey=oy+((g.ex/w|0)+.5)*S,pu=1+.09*sin(g.t*5),po=p=>[ox+(lerp(p.fx0,p.cx,p.u)+.5)*S,oy+(lerp(p.fy0,p.cy,p.u)+.5)*S],
+ draw(c,g){const{w,n:nite}=g.F,{S,x:ox,y:oy}=this.og(g),z=S/90;c.drawImage(g.im||(g.im=this.base(g)),0,0);const ex=ox+(g.ex%w+.5)*S,ey=oy+((g.ex/w|0)+.5)*S,pu=1+.09*sin(g.t*5),po=p=>[ox+(lerp(p.fx0,p.cx,p.u)+.5)*S,oy+(lerp(p.fy0,p.cy,p.u)+.5)*S],
    meta=()=>{ell(c,ex,ey,34*z*pu,34*z*pu,'#e8382f');ell(c,ex,ey,21*z*pu,21*z*pu,'#fff');ell(c,ex,ey,9*z*pu,9*z*pu,'#e8382f')};meta();
-  if(k)g.P.forEach(p=>{if(p.ky!=null){const x=ox+(p.ky%w+.5)*S,y=oy+((p.ky/w|0)+.5)*S;ell(c,x,y,25,25,'#fff');this.chave(c,x-3,y-3+2*sin(g.t*4+p.i),.68,p.col)}});
   const ps=g.P.map(p=>({p,q:po(p)})).sort((a,b)=>a.q[1]-b.q[1]),m=new Map;for(const{p,q}of ps){const e=p.cx+p.cy*w,n=m.get(e)||0;m.set(e,n+1);const X=q[0]+(n?(n%2?1:-1)*Math.ceil(n/2)*11*z:0),Y=q[1]+26*z;ell(c,X,Y,30*z,12*z,p.col);chr(c,p.ch,X,Y,.62*z,{walk:p.mv?p.w:null,dir:p.dr||1,mood:p.mood||'ok',arms:p.fin?'up':undefined})}
   if(nite){const N=g.nc||(g.nc=document.createElement('canvas'));N.width=400;N.height=225;const n=N.getContext('2d'),a=clamp((g.t-g.rt+.5)/.8)*(g.rv?1-clamp((g.t-g.rv)/.5):1);n.fillStyle='#0d1030';n.fillRect(0,0,400,225);n.globalCompositeOperation='destination-out';for(const{q}of ps){const X=q[0]/4,Y=q[1]/4,R=S*2.7/4*(1+.02*sin(g.t*9+X)),G2=n.createRadialGradient(X,Y,R*.45,X,Y,R);G2.addColorStop(0,'#000');G2.addColorStop(1,'transparent');n.fillStyle=G2;n.beginPath();n.arc(X,Y,R,0,TAU);n.fill()}c.globalAlpha=.95*a;c.drawImage(N,0,0,W,H);c.globalAlpha=1;meta()}
-  if(g.t<g.rt+2.2)for(const{p,q}of ps)tag(c,p,q[0],q[1]-52*z,20,150);for(const{p,q}of ps)fxd(c,g,p,q[0],q[1]-60*z);
-  const sp=1220/g.n;g.P.forEach((p,i)=>{const x=60+sp*(i+.5);tag(c,p,x,44,25,sp-14);txt(c,Math.round(p.pts*10)/10,x,88,34,'#fff',{sh:INK});if(k&&p.ky==null&&!p.fin)this.chave(c,x+44,86,.6,p.col)});for(let i=0;i<3;i++)ell(c,1340+i*40,44,13,13,i<=g.r?'#ffc62b':'#22551c');
+  for(const{p,q}of ps)fxd(c,g,p,q[0],q[1]-60*z);
+  const sp=1220/g.n;g.P.forEach((p,i)=>{const x=60+sp*(i+.5);tag(c,p,x,44,25,sp-14);txt(c,Math.round(p.pts*10)/10,x,88,34,'#fff',{sh:INK});});for(let i=0;i<3;i++)ell(c,1340+i*40,44,13,13,i<=g.r?'#ffc62b':'#22551c');
   const re=clamp(1-(g.t-g.rt)/g.F.L);rr(c,1320,78,230,22,11,'#22551c');rr(c,1320,78,max(22,230*re),22,11,re<.25?'#e8382f':'#ffc62b');
   const u=g.t-g.rt+1.7,kk=back(clamp(u/.3))*clamp((1.65-u)/.2);if(kk>0&&!g.demo){c.save();c.translate(800,470);c.scale(kk,kk);rr(c,-470,-70,940,160,56,INK);rr(c,-470,-80,940,160,56,'#e8382f');txt(c,L('lb'+g.r),0,2,72,'#fff',{max:860});c.restore()}}};
 
@@ -286,7 +279,7 @@ G.pataca={bg:'#2a1b4d',T:130,noclock:1,ctl:{o:'v',k:'tap',b:[Z(0,0,0,1,1,'#ff7a2
   else if(g.bo&&g.t-g.bo<.5){const[x,y]=this.pos(g,g.h);txt(c,'BUM!',x,y-120,120,'#ffc62b',{sh:'#e8382f',rot:-.1})}}};
 
 Object.assign(TG,{
- labirinto:[['Perdidos no millo','Chega á diana. Primeiro á vista, despois coa túa chave e ao final de noite!'],['Perduts al blat de moro','Arriba a la diana. Primer a la vista, després amb la teva clau i al final de nit!'],['Artasoan galduta','Iritsi dianara. Lehenik argitan, gero zure giltzarekin eta azkenik gauez!'],['Perdidos en el maíz','Llega a la diana. Primero a la vista, luego con tu llave y al final ¡de noche!']],
+ labirinto:[['Perdidos no millo','Da esquina de arriba á diana de abaixo. O último labirinto, de noite!'],['Perduts al blat de moro','Del racó de dalt a la diana de baix. L’últim laberint, de nit!'],['Artasoan galduta','Goiko izkinatik beheko dianara. Azken labirintoa, gauez!'],['Perdidos en el maíz','De la esquina de arriba a la diana de abajo. El último laberinto, ¡de noche!']],
  gaivota:[['Agasallo do ceo','Esquiva o que tiran as gaivotas'],['Regal del cel','Esquiva el que tiren les gavines'],['Zeruko oparia','Saihestu kaioek botatzen dutena'],['Regalo del cielo','Esquiva lo que tiran las gaviotas']],
  cruza:[['Tractorada','Cruza cantas veces poidas. Se vén un tractor, podes recuar!'],['Tractorada','Creua tantes vegades com puguis. Si ve un tractor, pots recular!'],['Traktoreak!','Gurutzatu ahal beste aldiz. Traktorea badator, atzera egin dezakezu!'],['Tractorada','Cruza cuantas veces puedas. Si viene un tractor, ¡puedes retroceder!']],
  toupas:[['Toupas na horta','Toca o burato da toupa. As flores, non!'],['Talps a l’hort','Toca el forat del talp. Les flors, no!'],['Satorrak baratzean','Ukitu satorraren zuloa. Loreak, ez!'],['Topos en la huerta','Toca el agujero del topo. ¡Las flores, no!']],
