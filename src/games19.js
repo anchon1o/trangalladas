@@ -37,4 +37,3 @@ G.regata={bg:'#1f86b8',T:90,noclock:1,V:190,N:4,/* dúas voltas: subir á boia, 
 Object.assign(TG,{regata:[['A regata','Sube en zigzag contra o vento, rodea a boia e volve á liña. Leva a vela ao verde!'],['La regata','Puja en ziga-zaga contra el vent, envolta la boia i torna a la línia. Porta la vela al verd!'],['Estropada','Igo sigi-sagan haizearen kontra, inguratu buia eta itzuli lerrora. Eraman bela berdera!'],['La regata','Sube en zigzag contra el viento, rodea la boya y vuelve a la línea. ¡Lleva la vela al verde!']]});
 Object.assign(TB,{temon:['Temón e vela','Timó i vela','Lema eta bela','Timón y vela']});
 Object.assign(T,{rg_temon:['Temón','Timó','Lema','Timón'],rg_vela:['Vela','Vela','Bela','Vela'],rg_contra:['Contra o vento: xira!','Contra el vent: gira!','Haizearen kontra: biratu!','Contra el viento: ¡gira!'],rg_vento:['Vento','Vent','Haizea','Viento']});
-const GK=Object.keys(G);

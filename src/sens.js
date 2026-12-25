@@ -1,12 +1,12 @@
 /* ===== SENSORES DO MÓBIL =====
  Inclinación, axitar e micro. Pídense ao tocar «Estou listo» nos xogos que os usan (G[x].sen).
  Se o móbil non os dá, cada xogo déixase levar co dedo. O son do micro non sae do móbil: só viaxa a altura da nota */
-const SE={gx:0,gy:0,gz:-1,e:0,t:-9,te:-9,mi:null,
- get ok(){return now()-this.t<1.2},get mov(){return now()-this.te<1.2},
+const SE={al:0,el:0,ta:-9,gx:0,gy:0,gz:-1,e:0,t:-9,te:-9,mi:null,
+ get ok(){return now()-this.t<1.2},get apu(){return now()-this.ta<1.2},get mov(){return now()-this.te<1.2},
  async pide(q){try{if(q=='mov'){const A=[window.DeviceOrientationEvent,window.DeviceMotionEvent].filter(E=>E?.requestPermission).map(E=>E.requestPermission().catch(()=>0));this.escoita();await Promise.all(A)}if(q=='mic')await this.micro()}catch{}},
  escoita(){if(this.on)return;this.on=1;const R=PI/180;
   /* vector da gravidade no plano da pantalla: x á dereita, y cara arriba. Igual en iPhone ca en Android */
-  addEventListener('deviceorientation',e=>{if(e.beta==null||e.gamma==null)return;const b=e.beta*R,g=e.gamma*R;this.gx=cos(b)*sin(g);this.gy=-sin(b);this.gz=-cos(b)*cos(g);this.t=now()});
+  addEventListener('deviceorientation',e=>{if(e.beta==null||e.gamma==null)return;const b=e.beta*R,g=e.gamma*R;this.gx=cos(b)*sin(g);this.gy=-sin(b);this.gz=-cos(b)*cos(g);this.t=now();/* cara a onde apunta o canto de arriba do móbil: xiro e altura */if(e.alpha!=null){const l=e.alpha*R,q=cos(b);this.al=Math.atan2(sin(l)*q,cos(l)*q);this.el=Math.asin(clamp(sin(b),-1,1));this.ta=now()}});
   addEventListener('devicemotion',e=>{const a=e.acceleration;if(a?.x==null)return;const v=Math.hypot(a.x,a.y,a.z);this.e=max(v,this.e*.86);this.te=now()})},
  async micro(){if(this.mi||this.mp)return;this.mp=1;try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});AU.go();const A=AU.c,n=A.createMediaStreamSource(s),a=A.createAnalyser();a.fftSize=2048;n.connect(a);this.mi={s,n,a,b:new Float32Array(2048),k:Math.max(1,Math.round(A.sampleRate/16000)),r:A.sampleRate}}catch{this.no=1}this.mp=0},
  cala(){if(!this.mi)return;this.mi.n.disconnect();this.mi.s.getTracks().forEach(t=>t.stop());this.mi=null},
