@@ -12,6 +12,7 @@ function _bind(ctl,kind){const b=ctl.b,n=b.length,K=(...a)=>a.map(s=>s.split(' '
  const P=(...a)=>a.map(s=>s.split(' '));
  if(ctl.k=='duo'&&kind=='mouse')return n==2?[[],[0,1]]:[[],[0,1],[2]];/* o rato leva a panca coa posición e o botón co clic */
  if(ctl.k=='duo'){const A=pd?(n==2?['S','E','W','N','R','L']:['S','N']):kind=='k1'?['Space']:['Enter','NumpadEnter'],B=pd?['W','E','R','L']:kind=='k1'?['KeyF','KeyG','KeyE']:['KeyK','KeyL','KeyJ'];return[[],A,B].slice(0,n)}
+ if(ctl.tp&&kind!='mouse')return[pd?['S','E','W','N','R','L']:kind=='k1'?['Space']:['Enter','NumpadEnter']];
  if((ctl.j||ctl.g)&&kind!='mouse')return[pd?['S','E','W','N']:kind=='k1'?['Space','KeyW']:['Enter','ArrowUp']];
  if(kind=='mouse')return b.map((_,i)=>[i]);
  if(n==1)return pd?P('S E W N L R'):kind=='k1'?K('Space W A S D'):K('Enter ^ < > v');
@@ -33,7 +34,7 @@ function soa(s,v,i){const son=G[s.m.g]?.son,q=s.m.f?.sq;if(!son||!s.live)return;
  if(v===q[S.si]){S.si++;nota();if(s.zs)navigator.vibrate?.(25);if(S.si==q.length&&!mu)setTimeout(()=>AU.fx('ok'),240)}else{S.sx=1;if(!mu)AU.fx('bad');const z=s.zs?.children[i];if(z){z.classList.add('mal');setTimeout(()=>z.classList.remove('mal'),700)}}s.prog?.()}
 /* s é o Pad do móbil ou un Loc da tele: gardan n, v, lz, held e saben emit() */
 function inDn(s,kind,code){const c=s.ctl;if(!c||!s.live)return;const i=BIND(c,kind).findIndex(q=>q.includes(code)),k=c.k;
- if(k=='swipe'){const v=DIR[kind]?.[code];if(v)s.emit({v},1);return}if(k=='slide'&&c.g&&i>=0){s.pulse?.(0);(s.hg||(s.hg=new Set)).add(kind+code);return s.emit({d:1},1)}if(k=='slide'&&c.j&&i>=0){s.pulse?.(0);return s.emit({b:'A'},1)}if(k=='stick'||k=='slide'||i<0)return;s.pulse?.(i);if(k=='duo')return s.emit({b:c.b[i].k},1);
+ if(k=='swipe'){const v=DIR[kind]?.[code];if(v)s.emit({v},1);return}if(c.tp){if(i>=0){s.pulse?.(0);s.emit({X:s.X,Y:s.Y,d:0},1)}return}if(k=='slide'&&c.g&&i>=0){s.pulse?.(0);(s.hg||(s.hg=new Set)).add(kind+code);return s.emit({d:1},1)}if(k=='slide'&&c.j&&i>=0){s.pulse?.(0);return s.emit({b:'A'},1)}if(k=='stick'||k=='slide'||i<0)return;s.pulse?.(i);if(k=='duo')return s.emit({b:c.b[i].k},1);
  if(k=='mash'){const t=now();if(t-(s.lt||0)<.06)return;s.lt=t;s.n=(s.n||0)+1;s.emit({n:s.n},1)}
  if(k=='alt'&&i!==s.lz){s.lz=i;s.n=(s.n||0)+1;s.emit({n:s.n},1)}
  if(k=='tap'){soa(s,c.b[i].k,i);if(c.h)(s.hz||(s.hz=new Map)).set(kind+code,c.b[i].k);s.emit(c.h?{v:c.b[i].k,d:1}:{v:c.b[i].k},1)}
@@ -42,6 +43,7 @@ function inDn(s,kind,code){const c=s.ctl;if(!c||!s.live)return;const i=BIND(c,ki
 function inUp(s,kind,code){if(s.hg?.delete(kind+code)){if(s.live)s.emit({d:0},1);return}if(s.hz?.has(kind+code)){const v=s.hz.get(kind+code);s.hz.delete(kind+code);if(s.live&&s.ctl?.h)s.emit({v,d:0},1);return}if(!s.hs?.delete(kind+code)||s.hs.size)return;s.held=0;s.zs?.children[0]?.classList.remove('on');if(s.live)s.emit({d:0},1)}
 /* panca: en «stick» vai tal cal; en «slide» move o punto, ou empurra se o xogo é de forza (ctl.f) */
 function inAx(s,x,y,dt){const c=s.ctl;if(!c||!s.live){s.ax='';return}const k=c.k;
+ if(c.tp){if(x||y){s.X=clamp(s.X+x*dt*.62);s.Y=clamp(s.Y+y*dt*1.1);s.emit({X:+s.X.toFixed(4),Y:+s.Y.toFixed(4),d:1})}return}
  if(k=='stick'||k=='duo'){const q=x.toFixed(2)+' '+y.toFixed(2);if(q==(s.ax||'0.00 0.00'))return;s.ax=q;s.emit({x:+x.toFixed(2),y:+y.toFixed(2)},!x&&!y)}
  if(k=='slide'){if(c.f){const q=x.toFixed(2);if(q==(s.ax||'0.00'))return;s.ax=q;s.v=.5+x/2;s.emit({v:+s.v.toFixed(3)},!x)}else if(x){s.v=clamp((s.v??.5)+x*dt*(s.m.g=='recta'?.55:1.15));s.emit({v:+s.v.toFixed(3)})}if(s.kn&&(x||c.f)){s.kn(null,0,(.1+s.v*.8)*s.zs.clientWidth,s.zs.clientHeight*.76)}}}
 
@@ -70,7 +72,7 @@ class Loc{constructor(R,dev,kind){this.R=R;this.dev=dev;this.kind=kind;this.pid=
  get ctl(){return this.m.g&&G[this.m.g]?.ctl}
  get live(){return this.m.inG&&this.m.st=='play'&&!this.m.f?.done&&!this.m.f?.out&&!this.m.over}
  emit(d){this.R.h.on(this.pid,{a:'in',...d})}
- zero(){this.n=0;this.lz=-1;this.held=0;this.hs?.clear();this.ax='';const p=this.R.h.g?.P.find(p=>p.pl.pid==this.pid);this.v=this.ctl?.k=='slide'?p?.tx??.5:0}
+ zero(){this.n=0;this.lz=-1;this.held=0;this.hs?.clear();this.ax='';const p=this.R.h.g?.P.find(p=>p.pl.pid==this.pid);this.v=this.ctl?.k=='slide'?p?.tx??.5:0;[this.X,this.Y]=this.m.f?.p0||[.5,.5]}
  on(m){if(m.a=='bz')return this.R.D.rumble(this.dev);if(m.a!='p')return;const o=this.m;this.m=m;if(m.st=='play'&&(o.st!='play'||m.f?.r!==o.f?.r||(o.f?.done&&!m.f?.done)))this.zero()}}
 class Locals{
  constructor(h,stage){this.h=h;this.M=new Map;this.D=new Devs(this);this.stage=stage;const at=e=>{const b=stage.getBoundingClientRect();this.mx=clamp((e.clientX-b.left)/b.width,0,.999);this.my=clamp((e.clientY-b.top)/b.height,0,.999);this.asp=b.width/b.height};
@@ -86,7 +88,7 @@ class Locals{
  gone(dev){const l=this.M.get(dev);if(!l)return;if(this.h.st=='lobby')return this.leave(dev);const p=this.h.P.get(l.pid);if(p){p.conn=0;this.h.push()}}
  back(dev){const l=this.M.get(dev),p=l&&this.h.P.get(l.pid);if(p){p.conn=1;this.h.push()}}
  up(dev,kind,code){const l=this.M.get(dev);if(l)inUp(l,kind,code)}
- ax(dev,kind,x,y,dt){const l=this.M.get(dev);if(l)inAx(l,x,y,dt);const m=dev=='k1'&&this.M.get('mouse');if(m&&this.mx!==undefined&&m.ctl){if(m.ctl.k=='slide'&&m.live){const v=clamp((this.mx-.1)/.8);if(v!==m.v){m.v=v;m.emit({v:+v.toFixed(3)})}}if(m.ctl.k=='stick'||m.ctl.k=='duo'){let X=(this.mx-.5)*this.asp/.26,Y=(this.my-.5)/.26,q=Math.hypot(X,Y);if(q<.15)X=Y=0;else if(q>1){X/=q;Y/=q}inAx(m,X,Y,dt)}}}
+ ax(dev,kind,x,y,dt){const l=this.M.get(dev);if(l)inAx(l,x,y,dt);const m=dev=='k1'&&this.M.get('mouse');if(m&&this.mx!==undefined&&m.ctl){if(m.ctl.k=='slide'&&m.live){const v=clamp((this.mx-.1)/.8);if(v!==m.v){m.v=v;m.emit({v:+v.toFixed(3)})}}if(m.ctl.tp){if(m.live&&(abs(m.X-this.mx)>.001||abs(m.Y-this.my)>.001)){m.X=this.mx;m.Y=this.my;m.emit({X:+m.X.toFixed(4),Y:+m.Y.toFixed(4),d:1})}}else if(m.ctl.k=='stick'||m.ctl.k=='duo'){let X=(this.mx-.5)*this.asp/.26,Y=(this.my-.5)/.26,q=Math.hypot(X,Y);if(q<.15)X=Y=0;else if(q>1){X/=q;Y/=q}inAx(m,X,Y,dt)}}}
  dn(dev,kind,code){const h=this.h;AU.go();if(kind=='kx'){const k=[...this.M.values()].reverse().find(l=>l.kind=='k1'||l.kind=='k2');if(k&&h.st=='lobby')this.leave(k.dev);return}
   const l=this.M.get(dev),p=l&&h.P.get(l.pid);if(!p){if(h.st=='lobby'||h.st=='final'){this.M.delete(dev);if(!(h.st=='final'&&now()-h.tt<3))this.join(dev,kind)}return}
   const u=now()-h.tt,D=DIR[kind]?.[code],go=code=='st'||code=='Enter';
