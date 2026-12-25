@@ -11,7 +11,7 @@ const man=(c,g,p,s,o={})=>{chr(c,p.ch,p.x,p.y,s,{walk:p.mv?p.w:null,dir:p.dr||1,
 const RX=o=>({T:60,noclock:1,bg:o.bg,ctl:o.ctl,quiet:o.quiet,
  init(g){g.P.forEach(p=>p.pts=0);g.k=0;g.next=.7;o.init?.(g)},
  upd(g){const r=g.rx;if(!r&&g.t>g.next){if(g.k>=o.N)return g.end();g.rx={lead:0,w:3,...o.make(g,g.k),t0:g.t,a:new Map};g.P.forEach(p=>p.mood=0);g.k++;g.sfx(o.snd||'pop')}
-  if(r&&o.tick)o.tick(g,r,g.t-r.t0);if(r&&!r.done&&(g.t-r.t0>r.lead+r.w||r.a.size==g.n)){rxClose(g,o.bad??1);r.tc=g.t}if(r&&r.done&&g.t-r.tc>(o.hold||.9)){g.rx=null;g.next=g.t+rnd(.15,o.gap||.4)}g.P.forEach(p=>p.score=p.pts)},
+  if(r&&o.tick)o.tick(g,r,g.t-r.t0);if(r&&!r.done&&(g.t-r.t0>r.lead+r.w||r.a.size==g.n)){/* con o.an, primeiro vese a animación e despois os puntos */if(o.an){r.done=1;r.pe=1}else rxClose(g,o.bad??1);r.tc=g.t}if(r&&r.pe&&g.t-r.tc>=o.an){r.pe=0;rxClose(g,o.bad??1)}if(r&&r.done&&!r.pe&&g.t-r.tc>(o.hold||.9)){g.rx=null;g.next=g.t+rnd(.15,o.gap||.4)}g.P.forEach(p=>p.score=p.pts)},
  input(g,p,m){const r=g.rx;if(!r||r.done)return;if(g.t<r.t0+r.lead||r.fs&&m.ti<r.t0+r.lead){if(r.fs&&g.t>r.t0+.5&&rxAdd(g,p,false,m.ti)){p.mood='hot';g.sfx('bad');g.buzz(p)}return}if(rxAdd(g,p,m.v===r.v,m.ti)){p.mood='wow';p.ev=m.v;if(o.snd!='none')g.sfx('tap')}},
  bot(g,p){const r=g.rx;if(!r||r.done||r.a.has(p.i)||g.t<r.t0+r.lead)return;if(p.br!==r){p.br=r;p.bt=r.t0+r.lead+rnd(...(o.bt||[.5,1.3]))/p.sk;p.bg=Math.random()<(r.v===null?.13:o.ac||.88)}if(g.t>p.bt){if(r.v===null){if(p.bg)this.input(g,p,{v:0,ti:g.t})}else this.input(g,p,{v:p.bg?r.v:pick(o.ctl.b).k,ti:g.t})}},
  draw(c,g){o.draw(c,g,g.rx,g.rx?g.t-g.rx.t0:0);row(c,g,{s:1});quen(c,g,g.rx,o.ctl.b)}});
