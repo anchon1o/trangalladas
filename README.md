@@ -1,6 +1,6 @@
 # Trangalladas
 
-252 minixogos absurdos para a tele, co móbil de mando. De 2 a 8 xogadores (e ata 16 nun día de moita xente: 225 probas admiten 12 á vez e 134, 16). *by ancho*
+253 minixogos absurdos para a tele, co móbil de mando. De 2 a 8 xogadores (e ata 16 nun día de moita xente: 226 probas admiten 12 á vez e 134, 16). *by ancho*
 
 - **Tele:** abre a web, «Esta é a tele», e saen o código e o QR.
 - **Móbiles:** escanean o QR ou escriben o código.
