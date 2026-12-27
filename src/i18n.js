@@ -37,7 +37,7 @@ const T={
  pts:['puntos','punts','puntu','puntos'],
  conecta:['Conectando…','Connectant…','Konektatzen…','Conectando…'],
  nonsala:['Non atopo esa sala. Está a tele acesa?','No trobo aquesta sala. És oberta la tele?','Ez dut gela hori aurkitzen. Piztuta al dago telebista?','No encuentro esa sala. ¿Está la tele abierta?'],
- chea:['A sala está chea (8)','La sala és plena (8)','Gela beteta dago (8)','La sala está llena (8)'],
+ chea:['A sala está chea (16)','La sala és plena (16)','Gela beteta dago (16)','La sala está llena (16)'],
  fora:['Fóra!','Fora!','Kanpora!','¡Fuera!'],
  enequipos:['Por equipos','Per equips','Taldeka','Por equipos'],
  todos:['Todos á vez','Tots alhora','Denok batera','Todos a la vez'],

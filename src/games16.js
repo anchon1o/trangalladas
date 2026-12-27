@@ -1,6 +1,6 @@
 /* ===== DÉCIMO SEXTA TANDA: festas, pimpón e probas tolas ===== */
 /* ventá de cadaquén, para que todos teñan as mesmas condicións */
-const xan=(g,i)=>{const co=g.n>2?2:1,fi=Math.ceil(g.n/co),w=(W-12*(co+1))/co,h=(900-12*(fi+1))/fi,ex=i==g.n-1&&g.n%co?w/2+6:0;return{x:12+(i%co)*(w+12)+ex,y:12+(i/co|0)*(h+12),w,h,z:min(1,h/300)}};
+const xan=(g,i)=>{const co=g.n>12?4:g.n>8?3:g.n>2?2:1,fi=Math.ceil(g.n/co),w=(W-12*(co+1))/co,h=(900-12*(fi+1))/fi,ex=i==g.n-1&&g.n%co?w/2+6:0;return{x:12+(i%co)*(w+12)+ex,y:12+(i/co|0)*(h+12),w,h,z:min(1,h/300)}};
 const xanD=(c,X,f)=>{c.save();const b=new Path2D;b.roundRect(X.x,X.y,X.w,X.h,22);c.clip(b);f();c.restore()};
 const outro=g=>pick([...CH.keys()].filter(i=>!g.P.some(p=>p.ch==i)));
 

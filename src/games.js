@@ -15,7 +15,8 @@ const rxClose=(g,bad)=>{const r=g.rx;r.done=1;let k=0;[...r.a].filter(e=>e[1].ok
 const fxd=(c,g,p,x,y)=>{const f=p.fx;if(!f||!f.s||g.t-f.t>=1||g.t<f.t)return;const u=g.t-f.t,k=back(u/.18),bad=BAD(f),Y=y-46*ease(u);if(u<.32){c.globalAlpha=1-u/.32;c.strokeStyle=bad?'#ff5a4a':'#7dff9b';c.lineWidth=12*(1-u/.32)+2;c.beginPath();c.arc(x,y+40,40+190*u,0,TAU);c.stroke()}c.globalAlpha=clamp((1-u)*5);c.save();c.translate(x,Y);c.scale(k,k);const s=String(f.s),z=s.length>4?(g.n>5?25:34):46;c.font=z+'px '+F1;const w=c.measureText(s).width+34;rr(c,-w/2,-z*.72+4,w,z*1.44,z*.72,INK);rr(c,-w/2,-z*.72,w,z*1.44,z*.72,bad?'#e8382f':'#2fa553');txt(c,s,0,1,z,'#fff');c.restore();c.globalAlpha=1};
 /* desprazamento lateral suave: segue o dedo sen tiróns aínda que a sinal chegue a saltos */
 const desl=(p,dt,v)=>{const o=p.x;p.x+=clamp((p.tx-p.x)*(1-Math.exp(-15*dt)),-v*dt,v*dt);p.vx=(p.vx||0)+((p.x-o)/max(dt,.001)-(p.vx||0))*(1-Math.exp(-13*dt));p.w=(p.w||0)+abs(p.x-o)*42;if(abs(p.vx)>.07)p.dr=p.vx<0?-1:1};
-const tag=(c,p,x,y,z=30,w=170)=>{z=max(z,23);c.font=z+'px '+F1;const q=min(w,c.measureText(p.pl.name).width+z);rr(c,x-q/2,y-z*.75,q,z*1.5,z*.75,p.col);txt(c,p.pl.name,x,y+1,z*.8,CH[p.ch].ink?INK:'#fff',{max:q-z*.6})};
+let NXG=0;/* xogadores á vez: con máis de 8, os nomes encollen */
+const tag=(c,p,x,y,z=30,w=170)=>{z=max(z,23);if(NXG>8){w=min(w,1560/NXG-6);z=max(17,z*(NXG>12?.7:.82))}c.font=z+'px '+F1;const q=min(w,c.measureText(p.pl.name).width+z);rr(c,x-q/2,y-z*.75,q,z*1.5,z*.75,p.col);txt(c,p.pl.name,x,y+1,z*.8,CH[p.ch].ink?INK:'#fff',{max:q-z*.6})};
 
 G.gaita={bg:'#ff6f4d',T:16,ctl:{o:'v',k:'mash',b:[Z(0,0,0,1,1,'#e8382f','tap','incha')]},goal:75,
  init(g){g.P.forEach(p=>{p.n=0;p.v=0})},
