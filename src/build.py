@@ -11,7 +11,7 @@ h=f'''<!DOCTYPE html>
 <meta name="claude:search" content="Trangalladas: xogo de festa de minixogos absurdos para a tele, co móbil de mando. A party game of 253 very short button-mashing and reaction minigames for 2 to 8 players: one screen shows the game, each phone is a controller. Flat colourful cartoon style with vegetable and seafood characters. Also has a single-screen mode against bots.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffc62b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Minixogos absurdos para a tele, co móbil de mando"><link rel="icon" href="trangalladas.png"><link rel="apple-touch-icon" href="trangalladas.png"><link rel="manifest" href="manifest.json"><meta property="og:title" content="Trangalladas"><meta property="og:description" content="253 minixogos absurdos para a tele, co móbil de mando"><meta property="og:image" content="https://trangalladas.vercel.app/trangalladas.png"><style>
-{r('style.css')}</style></head><body><div id="app"></div>
+{r('style.css')}</style><script async src="https://cagar.vercel.app/carne-xogo.js"></script></head><body><div id="app"></div>
 <style>
 {ff}</style>
 <script>/* qrcode-generator, Kazuhiko Arase, MIT */
