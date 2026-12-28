@@ -6,7 +6,7 @@ const LK={};
 const altoK=i=>{const q=LK[i%CH.length];if(!q)return 0;const A=CAB[CH[i%CH.length].id],h=(GOR[q.k?.[0]]?.h||0);return h||q.cr?max(0,-A[1]+(h+(q.cr?h?28:36:0))*A[2]-118):0};
 const LKK=i=>{const q=LK[i%CH.length];return CH[i%CH.length].cv+'~'+(q?(q.k||[]).join(',')+(q.cr?'c':'')+(q.tm??''):'')};
 /* onde lle queda o gorro: x, y, escala; e a metade do ancho do pescozo para a bufanda */
-const CAB={pemento:[0,-97,.95,24],centola:[0,-91,1.02,38],mexillon:[0,-105,1,27],tetilla:[0,-96,.62,40],polbo:[0,-105,1.05,29],percebe:[0,-104,.95,29],cebola:[0,-90,.95,37],castana:[0,-92,.95,39],cabaza:[0,-93,1.05,45],allo:[0,-92,.85,37],sardina:[4,-87,1,45],pera:[0,-101,.78,42],cogomelo:[0,-108,1.05,29],remolacha:[0,-93,1.05,38],lagostino:[0,-103,.95,28],repolo:[0,-97,1.05,43],vieira:[0,-98,1,44],ourizo:[0,-98,1,39],millo:[0,-107,.9,29],ovo:[0,-92,1,50],chourizo:[0,-103,.95,30],empanada:[0,-96,1,50],navalla:[1,-109,.95,28],amorodo:[0,-96,1,41]};
+const CAB={pemento:[0,-97,.95,24],centola:[0,-91,1.02,38],mexillon:[0,-105,1,27],tetilla:[0,-96,.62,40],polbo:[0,-105,1.05,29],percebe:[0,-104,.95,29],cebola:[0,-90,.95,37],castana:[0,-92,.95,39],cabaza:[0,-93,1.05,45],allo:[0,-92,.85,37],sardina:[4,-87,1,45],pera:[0,-101,.78,42],cogomelo:[0,-108,1.05,29],remolacha:[0,-93,1.05,38],lagostino:[0,-103,.95,28],repolo:[0,-97,1.05,43],vieira:[0,-98,1,44],oliva:[0,-99,1,43],grelos:[0,-99,1,36],sifon:[0,-101,.8,37],regadeira:[0,-93,1,36],xeado:[0,-101,.9,43],vinilo:[0,-104,1,46],botavino:[8,-105,.75,43]};
 /* cada peza: nome en catro idiomas, alto (para poñer a coroa enriba) e condición para gañala (sen condición, libre) */
 const GOR=[
  {n:['Nada','Res','Ezer ez','Nada'],h:0},
