@@ -1,4 +1,4 @@
-/* ata 16 xogadores (un por personaxe). GRANDE, en grande.js: probas nas que caben máis de 8 á vez */
+/* ata 16 xogadores (hai 24 personaxes). GRANDE, en grande.js: probas nas que caben máis de 8 á vez */
 const MXP=16;
 const VT=['lioso','control','retardo','dificil','facil','rapido','longo','curto'];
 /* ===== TELE ===== motor: sala, roldas, quendas, puntos */
@@ -104,8 +104,8 @@ class Host{
  /* estado para cada mando; só se envía se cambia */
  /* que leva posto cada personaxe, e quen leva a coroa */
  viste(){for(const k in LK)delete LK[k];const L1=this.list(),m=max(0,...L1.map(p=>p.old||0)),co=!this.elim&&!this.pra&&m>0&&!['lobby','cal','final','pre'].includes(this.st);for(const p of L1)LK[p.ch]={k:p.lk,cr:co&&(this.st=='board'&&now()-this.tt>2.6?p.score==max(...L1.map(q=>q.score)):p.old==m),tm:this.tm_&&this.st!='lobby'?p.tm:null}}
- push(){for(const p of this.P.values())if(p.bot)p.name=NCH[p.ch][LG];this.viste();if(!this.net)return;const ld=this.lead(),pl=this.live().length,R=this.list().sort((a,b)=>b.score-a.score);
-  for(const p of this.list()){if(p.bot)continue;const inG=this.grp?.includes(p);const m={a:'p',st:this.st,n:p.name,ch:p.ch,ld:p===ld,pts:p.score,np:pl,lk:p.lk};if(LK[p.ch]?.cr)m.cr=1;if(this.tm_)m.tm=p.tm;if(this.pra)m.pra=1;if(this.elim&&p.el)m.el=1;if(this.st=='elx'){m.sn=this.sp.name;if(p===this.sp&&!this.elt)m.cn=this.cnd}if(this.st=='final')m.po=this.fot;
+ push(){this.cc=repartecor(this.list().map(p=>p.ch));for(const p of this.P.values())if(p.bot)p.name=NCH[p.ch][LG];this.viste();if(!this.net)return;const ld=this.lead(),pl=this.live().length,R=this.list().sort((a,b)=>b.score-a.score);
+  for(const p of this.list()){if(p.bot)continue;const inG=this.grp?.includes(p);const m={a:'p',st:this.st,n:p.name,ch:p.ch,ld:p===ld,pts:p.score,np:pl,lk:p.lk};if(p.ch in this.cc)m.cv=this.cc[p.ch];if(LK[p.ch]?.cr)m.cr=1;if(this.tm_)m.tm=p.tm;if(this.pra)m.pra=1;if(this.elim&&p.el)m.el=1;if(this.st=='elx'){m.sn=this.sp.name;if(p===this.sp&&!this.elt)m.cn=this.cnd}if(this.st=='final')m.po=this.fot;
    m.l=LG;if(this.st=='lobby'){m.ve=VER;m.nr=this.nr;m.pl=this.pl;m.md=this.md}if(['intro','count','play','vol'].includes(this.st)){m.g=this.gk;m.inG=!!inG;m.rdy=!!p.rdy;m.f=p.f;m.rn=this.rd+'/'+this.hi;if(this.st=='play'&&this.g?.over)m.over=1}
    if(this.st=='rul'){m.sp=p===this.sp;m.sn=this.sp.name}if(this.vk&&this.o.vote&&(this.st=='res'||this.st=='board'))m.vk=this.vk;if(this.st=='res'){const q=this.rk.find(q=>q.pl===p);if(q){m.pos=q.pos;m.add=q.add;if(q.last)m.la=1}}if(this.st=='rul'||this.st=='board'||this.st=='final')m.pos=this.st=='final'&&this.tm_?(p.tm==this.gt||this.gt==null?1:2):1+R.filter(q=>q.score>p.score).length;if(['res','board'].includes(this.st)&&this.esc().length)m.es=1;
    const s=JSON.stringify(m);if(s!==p.ss||p.sent==-1){p.ss=s;p.sent=0;m.q=p.ls=++this.seq;p.lm=m;this.to(p.pid,m)}}

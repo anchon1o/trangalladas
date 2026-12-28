@@ -4,9 +4,9 @@
 const LK={};
 /* canto sobe o que leva na cabeza, para non tapar os nomes */
 const altoK=i=>{const q=LK[i%CH.length];if(!q)return 0;const A=CAB[CH[i%CH.length].id],h=(GOR[q.k?.[0]]?.h||0);return h||q.cr?max(0,-A[1]+(h+(q.cr?h?28:36:0))*A[2]-118):0};
-const LKK=i=>{const q=LK[i%CH.length];return q?(q.k||[]).join(',')+(q.cr?'c':'')+(q.tm??''):''};
+const LKK=i=>{const q=LK[i%CH.length];return CH[i%CH.length].cv+'~'+(q?(q.k||[]).join(',')+(q.cr?'c':'')+(q.tm??''):'')};
 /* onde lle queda o gorro: x, y, escala; e a metade do ancho do pescozo para a bufanda */
-const CAB={pemento:[0,-97,.95,24],centola:[0,-91,1.02,38],mexillon:[0,-105,1,27],tetilla:[0,-96,.62,40],polbo:[0,-105,1.05,29],percebe:[0,-104,.95,29],cebola:[0,-90,.95,37],castana:[0,-92,.95,39],cabaza:[0,-93,1.05,45],allo:[0,-92,.85,37],sardina:[4,-87,1,45],pera:[0,-101,.78,42],cogomelo:[0,-108,1.05,29],remolacha:[0,-93,1.05,38],lagostino:[0,-103,.95,28],repolo:[0,-97,1.05,43]};
+const CAB={pemento:[0,-97,.95,24],centola:[0,-91,1.02,38],mexillon:[0,-105,1,27],tetilla:[0,-96,.62,40],polbo:[0,-105,1.05,29],percebe:[0,-104,.95,29],cebola:[0,-90,.95,37],castana:[0,-92,.95,39],cabaza:[0,-93,1.05,45],allo:[0,-92,.85,37],sardina:[4,-87,1,45],pera:[0,-101,.78,42],cogomelo:[0,-108,1.05,29],remolacha:[0,-93,1.05,38],lagostino:[0,-103,.95,28],repolo:[0,-97,1.05,43],vieira:[0,-98,1,44],ourizo:[0,-98,1,39],millo:[0,-107,.9,29],ovo:[0,-92,1,50],chourizo:[0,-103,.95,30],empanada:[0,-96,1,50],navalla:[1,-109,.95,28],amorodo:[0,-96,1,41]};
 /* cada peza: nome en catro idiomas, alto (para poñer a coroa enriba) e condición para gañala (sen condición, libre) */
 const GOR=[
  {n:['Nada','Res','Ezer ez','Nada'],h:0},
@@ -71,8 +71,8 @@ const aberta=(p,C=CTA())=>!p.u||C[p.u[0]]>=p.u[1];
 function conta1(f){const C=CTA(),A=CPZ.map(l=>l.map(p=>aberta(p,C)));f(C);ls('tg-cta',JSON.stringify(C));const N=[];CPZ.forEach((l,i)=>l.forEach((p,j)=>{if(!A[i][j]&&aberta(p,C))N.push([i,j])}));return N}
 
 /* ---- voz de cada personaxe: grave ou aguda, redonda ou rachada ---- */
-const VOZ=[['square',330],['sawtooth',165],['triangle',220],['sine',392],['sine',494],['square',147],['triangle',523],['square',262],['triangle',131],['sine',587],['triangle',698],['sine',294],['triangle',196],['square',440],['sawtooth',622],['sine',247]];
+const VOZ=[['square',330],['sawtooth',165],['triangle',220],['sine',392],['sine',494],['square',147],['triangle',523],['square',262],['triangle',131],['sine',587],['triangle',698],['sine',294],['triangle',196],['square',440],['sawtooth',622],['sine',247],['triangle',440],['square',185],['triangle',330],['sine',350],['sawtooth',139],['triangle',175],['square',523],['sine',660]];
 const VZP=[[0,4,7,12],[0,7,5,12],[0,12],[0,2,4,7,9,12],[0,5,0,12],[0,-5,7]];
-function voz(ch,k){if(!AU.c||!AU.on)return;const t=AU.c.currentTime,[ty,f]=VOZ[ch%16],v=ty=='sine'?.2:ty=='triangle'?.18:.085;if(k=='gana')VZP[ch%6].forEach((n,i,a)=>{const q=f*2**(n/12),l=i==a.length-1;AU.osc(q,t+i*.1,l?.34:.12,v,ty,l?q*1.12:q*1.03)});
+function voz(ch,k){if(!AU.c||!AU.on)return;const t=AU.c.currentTime,[ty,f]=VOZ[ch%VOZ.length],v=ty=='sine'?.2:ty=='triangle'?.18:.085;if(k=='gana')VZP[ch%6].forEach((n,i,a)=>{const q=f*2**(n/12),l=i==a.length-1;AU.osc(q,t+i*.1,l?.34:.12,v,ty,l?q*1.12:q*1.03)});
  else if(k=='cae'){if(t-(AU.vz||0)<.22)return;AU.vz=t;AU.osc(f*1.5,t,.13,v*.8,ty,f*1.2);AU.osc(f*1.15,t+.12,.26,v*.8,ty,f*.55)}
  else{AU.osc(f,t,.09,v*.8,ty,f*1.5);AU.osc(f*1.5,t+.1,.12,v*.7,ty,f*1.35)}}
