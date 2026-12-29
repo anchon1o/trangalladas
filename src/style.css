@@ -89,3 +89,5 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
 .lob.cf .who canvas{height:min(150px,20vh);width:min(140px,19vh)}
 .lob .who canvas,.vst canvas{background:radial-gradient(circle closest-side at 50% 57%,var(--hl) 0 calc(100% - 1px),#0000 100%)}
 .lnks{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap}.lnks .lnk{font-size:min(15px,4vw);padding:6px 8px;white-space:nowrap}
+@keyframes bo{0%{opacity:1}100%{opacity:0}}
+.bo::after{content:'';position:absolute;inset:0;z-index:60;pointer-events:none;box-shadow:inset 0 0 0 14px #3fe07f,inset 0 0 70px #3fe07f;opacity:0;animation:bo .55s ease-out}

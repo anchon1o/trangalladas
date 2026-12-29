@@ -92,3 +92,6 @@ let TRL;const TRS=(s,de)=>{if(de==null||de==LG)return s;TRL||(TRL=[...Object.val
 /* sen escoller nada, un móbil en galego, catalán ou éuscaro usa o seu idioma; o resto segue o da tele */
 let AL=0;const autol=()=>{try{if(localStorage.getItem('tg-l'))return}catch{}const i=LANGS.indexOf((navigator.language||'').slice(0,2).toLowerCase());if(i>=0&&!['es','en'].includes(LANGS[i])){LG=i;AL=1;document.documentElement.lang=LANGS[i]}};
 const L=k=>T[k][LG], LGt=(g,j)=>TG[g][LG][j], LB=k=>TB[k]?TB[k][LG]:k;
+
+/* o xogo chámase distinto en cada idioma; o enderezo e a sala son os mesmos */
+const NOM=['Trangalladas','Trapelleries','Bihurrikeriak','Trastadas','Shenanigans'];setTimeout(()=>{for(const k in T)if(Array.isArray(T[k]))T[k]=T[k].map((v,i)=>typeof v=='string'?v.replace('Trangalladas',NOM[i]):v)});
