@@ -17,6 +17,7 @@ A web é un único `index.html` (Vercel publícao tal cal, sen compilar). O cód
 | `host.js` | a tele: ruleta, roldas, quendas, puntos |
 | `pad.js` | o mando |
 | `net.js` | conexión: Supabase Realtime (proxecto `xogos`, sen táboas) e WebRTC |
+| `musica.js` | que tema soa en cada momento e a gramola (`?musica`) |
 | `i18n.js` | textos en gl, ca, eu, es |
 
 Cada partida pregunta se gustou o xogo; os votos van á táboa `tra_votos` (Supabase `xogos`) e vense en `?votos`.
@@ -44,3 +45,7 @@ O reparto de botóns está en `src/ctl.js` (función `BIND`), e as lendas da tel
 - `minis.js` + `iconas.webp` (na raíz): miniaturas dos xogos, sacadas de partidas simuladas. Se faltan, úsanse os debuxos de `icons.js`.
 - `extras2.js`: modos (rápida, eliminatoria, equipos, tema, elixe a última posición), premios, comentarista, repetición, foto, récords e historial.
 - `?historial` abre o historial e os récords desa pantalla. `?f=…` abre a foto dunha partida (vai enteira no enderezo).
+
+## Música
+
+Os 43 temas están gravados en `musica/*.mp3`. As partituras (notación ABC), os instrumentos e a mestura están en `ferramentas/musica/`: `motor.js` compón e `fai.py [ids]` grava. Para cambiar un tema polo doutra persoa ou programa abonda con substituír o seu mp3, se o bucle dura o mesmo que di `src/musica.js`; o ficheiro leva 0,1 s de antes do principio e 0,25 s de despois do final.

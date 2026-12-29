@@ -25,9 +25,9 @@ function escolle(pl,nr,np,send,proba){document.querySelector('.esco')?.remove();
 let wl;const wake=async()=>{try{wl=await navigator.wakeLock?.request('screen')}catch{}};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wl)wake()});
 const X=()=>{const b=$(`<button class="ib" aria-label="${L('volver')}">${IC.x}</button>`);return b};
 let clean=()=>{};
-function home(){clean();AU.play(0);app.className='home';let stop=0;clean=()=>{stop=1};
+function home(){clean();MUSI.soa(null);app.className='home';let stop=0;clean=()=>{stop=1};
  const d=()=>{const ph=matchMedia('(pointer:coarse)').matches&&min(innerWidth,innerHeight)<600,B=[['tv',L('tele'),tele],['ph',L('mando'),()=>mando()],['so',L('so'),solo]];if(ph)B.unshift(B.splice(1,1)[0]);
-  app.innerHTML='<canvas class="bgc"></canvas><main><h1></h1><p></p><nav></nav></main>';app.querySelector('p').textContent=L('lema');B.forEach(([i,t,f],k)=>{const b=$(`<button class="hb h${k}">${IC[i]}<span>${t}</span></button>`);b.onclick=()=>{AU.go();f()};app.querySelector('nav').append(b)});{const b=$(`<button class="lnk his">${L('histo')}</button>`);b.onclick=historia;app.querySelector('main').append(b)}app.append(flags());
+  app.innerHTML='<canvas class="bgc"></canvas><main><h1></h1><p></p><nav></nav></main>';app.querySelector('p').textContent=L('lema');B.forEach(([i,t,f],k)=>{const b=$(`<button class="hb h${k}">${IC[i]}<span>${t}</span></button>`);b.onclick=()=>{AU.go();f()};app.querySelector('nav').append(b)});{const b=$(`<button class="lnk his">${L('histo')}</button>`);b.onclick=historia;app.querySelector('main').append(b);const e=$(`<button class="lnk his">${L('mu_tit')}</button>`);e.onclick=()=>{AU.go();gramola()};b.after(e)}app.append(flags());
   const cv=app.firstChild,c=cv.getContext('2d'),h=app.querySelector('h1');h.innerHTML=[...NOM[LG]].map((q,i)=>`<span style="--i:${i}">${q}</span>`).join('');h.setAttribute('aria-label',NOM[LG]);document.title=NOM[LG];
   const f=()=>{if(stop||!cv.isConnected)return;requestAnimationFrame(f);const r=min(2,devicePixelRatio||1),w=cv.clientWidth,H2=cv.clientHeight;if(cv.width!=w*r|0||cv.height!=H2*r|0){cv.width=w*r;cv.height=H2*r}c.setTransform(r,0,0,r,0,0);const t=now();c.fillStyle='#ffc62b';c.fillRect(0,0,w,H2);Host.prototype.rays.call(0,c,w/2,H2*.62,'#ffd24f',t);const n=w<560?5:8,s=min(w/n/104,H2/560),y=H2-16*s;c.fillStyle='#eaa81c';c.fillRect(0,H2-40*s,w,60*s);
    for(let i=0;i<n;i++){const u=(t*.9+i*.37)%5,a=u<.6?70*s*4*(u/.6)*(1-u/.6):0;chr(c,(i*5)%CH.length,w*(i+.5)/n,y,s,{air:a,mood:a?'win':'ok',arms:a?'up':undefined})}};f()};
@@ -62,4 +62,4 @@ async function go(code,name,msg,btn,back2){msg.textContent=L('conecta');btn.disa
  const wd=setInterval(()=>{if(stop)return;const u=now()-last;if(!P){if(u>9)fail('nonsala');return}const l=app.querySelector('.lost');if(l){l.hidden=u<6;l.textContent=L('sinrede')}if(u>9){last=now()-3;try{net?.close()}catch{}net=null;open()}},1000);
  window.N_=()=>net;open()}
 document.documentElement.lang=LANGS[LG];
-if(QP.get('f'))fotopax(QP.get('f'));else if(QP.has('historial'))historia();else if(QP.has('votos'))votos();else if(QP.has('tele'))tele();else if(QP.get('s'))mando(QP.get('s').toUpperCase().slice(0,4));else if(QP.has('so'))solo();else home();
+if(QP.get('f'))fotopax(QP.get('f'));else if(QP.has('historial'))historia();else if(QP.has('votos'))votos();else if(QP.has('musica'))gramola();else if(QP.has('tele'))tele();else if(QP.get('s'))mando(QP.get('s').toUpperCase().slice(0,4));else if(QP.has('so'))solo();else home();
