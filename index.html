@@ -7612,7 +7612,7 @@ fes:'limbo chanled pinata entroido fogueira autos fogos traca sardinas gaita rit
 /* miniaturas: os símbolos de icons.js con acabado (cor lisa, luz e sombra, sen contorno) nunha soa imaxe (iconas.webp), na orde desta lista. Xéranse con ferramentas/simbolos.py */
 const MINK='gaita carreira pementos pinchos garda crono cunca corda vacas memoria cesta sumo tira avoa labirinto gaivota cruza toupas voa equilibrio trileiro mais sombra ritmo xa valos martelo muxe pinta cadeiras xabaris cores conta pataca unica penalti pesca aterra serpe ovos xeo torre furna acantilado coroa foco recta sobe falta intruso reloxos maior cables pares pequeno radar cantasnotas moeda ppt maioria globo diana canastra trainera ra xusto estatuas carril ponte orde bomba talar lata tarta bocadillo dados retrato xirado ladrons chourizo caixaforte numeros escaleira canon doce cinta canas karate manivela boxeo telefono fogos letras piano empacho paracaidas saida coreo casa apostas arco bolos libros cristais tomates caramelos comanda traca porterias afiador grua galinas neve eslalon balanza segue calcetin volta tortilla chaves pratos sardinas codigo tesouro muino patas curling pelexa petardos tanques futbol coches calson foguetes beisbol golf vallas portaminas tragabolas redondo lava rocodromo papel atchis neboa circulo trampolin chancla pezas crocodilo ogro pocima besta mesmacor pinata entroido fogueira autos tenis parede rabos portas volei natacion esqui halteras esgrima chave reis tiro velas rodillo costa ordes topo ruta latas abreo fugas rasca bandexa sidra axita canto regata parkour pantasmas gato conquista duelo cuadrigas sonar cable sofa oficina vestiario orquestra lume caverna piramide momia polgar vikingos cinemudo videoclub gravidade acople asteroides casete dinos laser abellas fotocopia maleta equipaxes hospital flequillo agudo debuxo foto slot enredo rosca voos sinais cisterna aparca rotonda maxia globulos adn celula armario zombis ouija portais cuantico raio raiosx bala invisibles ventas robot detective vias tubos xornal peonzas tornado cespede paseo surf dentadas chanled limbo'.split(' '),MINZ=200,MINN=15;
 
-const VER='757c061ff0';
+const VER='8cda8a37cf';
 /* ===== MODOS, SORPRESAS, PREMIOS, COMENTARISTA, RÉCORDS E FOTO ===== */
 /* xogos que duran 25 s ou menos, medidos con 2, 5 e 8 xogadores: os da partida rápida */
 const CURTO=new Set('gaita carreira pementos pinchos garda crono cunca memoria avoa toupas mais sombra xa martelo muxe cores unica penalti acantilado sobe intruso maior pares pequeno radar ppt ponte lata canon doce karate manivela boxeo telefono empacho paracaidas arco bolos traca tortilla codigo golf vallas tira trainera'.split(' '));
@@ -7787,49 +7787,52 @@ const AU={on:true,mus:null,
 
 /* ===== MÚSICA ===== os temas están gravados en musica/*.mp3. As partituras (en notación ABC), os instrumentos e o que os grava están en ferramentas/musica/
  [ficheiro, tipo, nome, segundos exactos do bucle] */
-const VOL=.55,TEMAS=[['espera','menu','Sala de espera',51.42857],
- ['merenda','menu','Merenda',46.45161],
- ['cafe','menu','Café con xeo',55.38463],
- ['preparados','entre','Preparados',47.21311],
+const VOL=.55,TEMAS=[['espera','menu','Sala de espera',48.81356],
+ ['merenda','menu','Merenda',57.6],
+ ['cafe','menu','Café con xeo',62.60868],
+ ['preparados','entre','Preparados',43.63637],
  ['agora','entre','Que vén agora?',44.30769],
  ['escaparate','entre','Escaparate',49.65517],
- ['granfinal','final','A gran final',47.21311],
- ['podio','final','Podio',41.73914],
- ['contaatras','tension','Conta atrás',45.71429],
- ['fio','tension','O fío vermello',36.52175],
- ['casecase','tension','Case, case',41.73914],
- ['tictac','tension','Tic, tac',28.42104],
- ['cordafrouxa','tension','Corda frouxa',52.36363],
+ ['t0','festa','Muiñeira',24.94803],
+ ['t1','festa','Charanga',37.89474],
+ ['t2','festa','Romaría en menor',30.66896],
+ ['t3','festa','Valse tolo',19.58481],
+ ['t4','festa','Pasodobre',29.12002],
+ ['t5','festa','Surf',23.10002],
+ ['t6','festa','Polca',24.2259],
+ ['t7','festa','Habanera',33.5219],
+ ['t8','festa','Boogie',23.37472],
+ ['t9','festa','Ska',22.29034],
+ ['t10','festa','Xota',24.34866],
+ ['t11','festa','Tarantela',23.47907],
+ ['t12','festa','Klezmer',29.06132],
+ ['t13','festa','Country',23.31172],
+ ['t14','festa','Disco',30.28238],
+ ['t15','festa','Chachachá',28.48698],
  ['afondo','carreira','A fondo',34.6988],
  ['senfreos','carreira','Sen freos',33.48837],
  ['galope','carreira','Galope',36.45569],
  ['contrarreloxo','carreira','Contrarreloxo',35.12195],
  ['dousrodas','carreira','Dúas rodas',38.4],
+ ['contaatras','tension','Conta atrás',45.71429],
+ ['fio','tension','O fío vermello',36.52175],
+ ['casecase','tension','Case, case',41.73914],
+ ['tictac','tension','Tic, tac',28.42104],
+ ['cordafrouxa','tension','Corda frouxa',52.36363],
  ['ollo','punteria','Ollo de falcón',57.6],
- ['dedos','punteria','Dedos finos',48.81356],
+ ['dedos','punteria','Dedos finos',49.65517],
  ['pulso','punteria','Pulso firme',46.45161],
- ['menos','punteria','Canto menos, mellor',50.52633],
+ ['menos','punteria','Canto menos, mellor',53.33333],
  ['cabecina','enxeno','Cabeciña',53.33333],
  ['enigma','enxeno','Enigma',58.77551],
- ['pensa','enxeno','Pensa, pensa',54.33961],
+ ['pensa','enxeno','Pensa, pensa',53.33333],
  ['faiado','misterio','Pantasmas no faiado',61.2766],
  ['cama','misterio','Debaixo da cama',49.65517],
- ['t0','festa','Muiñeira',12.97297],
- ['t1','festa','Charanga',17.65029],
- ['t2','festa','Romaría en menor',18.40138],
- ['t3','festa','Valse tolo',14.10107],
- ['t4','festa','Pasodobre',19.21923],
- ['t5','festa','Surf',16.63202],
- ['t6','festa','Polca',16.47361],
- ['t7','festa','Habanera',20.11313],
- ['t8','festa','Boogie',17.2973],
- ['t9','festa','Ska',17.83227],
- ['t10','festa','Xota',12.01202],
- ['t11','festa','Tarantela',11.58302],
- ['t12','festa','Klezmer',18.01803],
- ['t13','festa','Country',16.31821],
- ['t14','festa','Disco',16.95814],
- ['t15','festa','Chachachá',18.80141]].map(([id,c,nome,d])=>({id,c,nome,d}));
+ ['granfinal','final','A gran final',51.42857],
+ ['podio','final','Podio',55.38463],
+ ['estadio','final','Estadio',48.81356],
+ ['heroes','final','Heroes',45.71429],
+ ['asalto','final','Último asalto',41.73914]].map(([id,c,nome,d])=>({id,c,nome,d}));
 const MUSI=(()=>{
  const lista=()=>TEMAS;
  /* baixa o tema cando vai facer falta e garda os últimos. O ficheiro trae un anaco de máis por cada lado para que o bucle non teña costura */
@@ -8072,7 +8075,7 @@ class Host{
   const k=this.o.force||mn||this.bag.splice(max(0,i),1)[0];this.pon(k);if(mn&&!this.o.force||M.m=='r'){this.g=null;this.list().forEach(p=>{p.rdy=0;p.f={}});this.heat()}else this.wheel(n)}
  /* deixa o xogo k preparado: quendas, música e reparto de tipos */
  pon(k,pr){const hs=this.hs_||(this.hs_=[]);this.bag=this.bag.filter(q=>q!=k);this.gk=k;
-  hs.push(this.gk);this.mod=G[this.gk];(this.xg||(this.xg=new Set)).add(this.gk);for(const k of[...(this.vd||(this.vd=new Set))])if(k.startsWith(this.gk+'|'))this.vd.delete(k);this.tc[TIPOS[this.gk][0]]=(this.tc[TIPOS[this.gk][0]]||0)+1;if(APO(this.gk))this.ap++;const mx=P=>P>8&&(this.o.mais||(GRANDE[this.gk]||8)>=P)?P:this.mod.max||8;let P=shuffle(this.xog());const h=Math.ceil(P.length/mx(P.length));if(this.tm_){const A=P.filter(p=>p.tm==0),B=P.filter(p=>p.tm==1),Q=[];while(A.length||B.length){if(A.length)Q.push(A.pop());if(B.length)Q.push(B.pop())}P=Q}this.heats=Array.from({length:h},(_,q)=>P.filter((_,j)=>(this.tm_?j>>1:j)%h==q));this.nh=h;this.hi=0;if(h>1)this.lq=this.rd;this.gain=new Map;this.lk=this.mod.ctl.k;if(!this.tb?.length)this.tb=shuffle(AU.TUN.map((_,i)=>i)).filter(i=>i!=AU.tn);AU.tune(this.tb.pop());this.mt=MUSI.saca(MUTI(this.gk));this.gain=new Map}
+  hs.push(this.gk);this.mod=G[this.gk];(this.xg||(this.xg=new Set)).add(this.gk);for(const k of[...(this.vd||(this.vd=new Set))])if(k.startsWith(this.gk+'|'))this.vd.delete(k);this.tc[TIPOS[this.gk][0]]=(this.tc[TIPOS[this.gk][0]]||0)+1;if(APO(this.gk))this.ap++;const mx=P=>P>8&&(this.o.mais||(GRANDE[this.gk]||8)>=P)?P:this.mod.max||8;let P=shuffle(this.xog());const h=Math.ceil(P.length/mx(P.length));if(this.tm_){const A=P.filter(p=>p.tm==0),B=P.filter(p=>p.tm==1),Q=[];while(A.length||B.length){if(A.length)Q.push(A.pop());if(B.length)Q.push(B.pop())}P=Q}this.heats=Array.from({length:h},(_,q)=>P.filter((_,j)=>(this.tm_?j>>1:j)%h==q));this.nh=h;this.hi=0;if(h>1)this.lq=this.rd;this.gain=new Map;this.lk=this.mod.ctl.k;if(!this.tb?.length)this.tb=shuffle(AU.TUN.map((_,i)=>i)).filter(i=>i!=AU.tn);AU.tune(this.tb.pop());{const c=MUTI(this.gk);/* o último xogo da partida leva música épica */this.mt=MUSI.saca(this.rd>=this.tot&&!['enxeno','misterio'].includes(c)?'final':c)};this.gain=new Map}
  wheel(n){const o=shuffle(GK.filter(k=>k!=this.gk&&this.fits(k,n))).slice(0,11);this.wi=rint(0,o.length);o.splice(this.wi,0,this.gk);this.wh=o;const P=this.xog(),m=min(...P.map(p=>p.score));this.sp=pick(P.filter(p=>p.score==m));this.list().forEach(p=>{p.rdy=0;p.f={}});this.g=null;this.ws=0;this.wk=0;this.set('rul')}
  heat(){this.grp=this.heats.shift();this.hi++;this.list().forEach(p=>{p.rdy=p.bot;p.f={}});this.dem=this.demo(this.gk);this.set('intro')}
  begin(vo=1,acc=new Map){const P=this.grp.filter(p=>this.P.has(p.pid)),h=this;const g=this.g={P:P.map((pl,i)=>({pl,i,ch:pl.ch,col:CH[pl.ch].col,sk:pl.sk,score:0})),n:NXG=P.length,t:0,T:this.mod.T,vo,acc,lag:(this.o.solo?.02:this.lag)*this.vel,

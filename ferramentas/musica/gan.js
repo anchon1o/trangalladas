@@ -1,1 +1,0 @@
-window.GAN={"xilo": 0.705, "vibra": 0.517, "glock": 0.644, "frauta": 0.403, "asubio": 0.453, "cad": 0.609, "sint": 0.842, "metal": 1.062, "corda": 1.479, "coro": 1.0, "orgo": 0.6, "acord": 1.08, "gaita": 1.005, "pizz": 1.583, "guit": 1.482, "banxo": 1.747, "surf": 1.411, "contra": 1.267, "baixo": 1.0, "sub": 0.791}

@@ -48,4 +48,8 @@ O reparto de botóns está en `src/ctl.js` (función `BIND`), e as lendas da tel
 
 ## Música
 
-Os 43 temas están gravados en `musica/*.mp3`. As partituras (notación ABC), os instrumentos e a mestura están en `ferramentas/musica/`: `motor.js` compón e `fai.py [ids]` grava. Para cambiar un tema polo doutra persoa ou programa abonda con substituír o seu mp3, se o bucle dura o mesmo que di `src/musica.js`; o ficheiro leva 0,1 s de antes do principio e 0,25 s de despois do final.
+Os 46 temas están gravados en `musica/*.mp3`. As partituras (notación ABC, acordes e instrumentos) están en `ferramentas/musica/temas.py`; `motor.py` convérteas en notas, `son.mjs` tócaas cun banco de instrumentos gravados e `fai.py [ids]` mestura e garda (a melodía sempre por riba do resto, tamén nun altofalante de móbil). `choque.py` e `rango.py` revisan a harmonía e a tesitura.
+
+O banco é MuseScore General (S. Christian Collins, licenza MIT; vén no paquete de npm `@librescore/sf3`) e tócao `spessasynth_core`; os dous van fóra do repositorio, no cartafol que diga a variable `SF`.
+
+Para cambiar un tema polo doutra persoa ou programa abonda con substituír o seu mp3, se o bucle dura o mesmo que di `src/musica.js`; o ficheiro leva 0,1 s de antes do principio e 0,25 s de despois do final.

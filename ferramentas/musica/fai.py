@@ -1,25 +1,43 @@
-# grava os temas da música: constrúeos co motor (motor.js) nun navegador, iguala o volume e gárdaos en musica/*.mp3. uso: fai.py [ids]
-import asyncio,base64,sys,json,os,re,subprocess,numpy as np
-from playwright.async_api import async_playwright
-OUT=os.environ.get('SAIDA','/home/claude/trangalladas/musica');URL=os.environ.get('URL_MOTOR','http://localhost:8123/mz/i.html');SR=44100
-async def m():
- os.makedirs(OUT,exist_ok=True);D=json.load(open('duras.json')) if os.path.exists('duras.json') else {}
- async with async_playwright() as p:
-  b=await p.chromium.launch();P=[await b.new_page() for _ in range(3)]
-  for t in P:t.on('pageerror',lambda e:print('ERR',e));await t.goto(URL)
-  L=[q for q in await P[0].evaluate("()=>MUSI.lista().map(q=>[q.id,q.c,q.nome,MUSI.dura(q)])") if len(sys.argv)<2 or q[0] in sys.argv[1:]]
-  async def fai(t):
-   while L:
-    i,c,n,du=L.pop(0)
-    s=await t.evaluate("""async id=>{const b=await MUSI.faise(MUSI.lista().find(q=>q.id==id)),n=b.length,o=new Float32Array(n*2),l=b.getChannelData(0),r=b.getChannelData(1);for(let i=0;i<n;i++){o[2*i]=l[i];o[2*i+1]=r[i]}const u=new Uint8Array(o.buffer);const S=[];for(let i=0;i<u.length;i+=49152)S.push(btoa(String.fromCharCode(...u.subarray(i,i+49152))));return S.join('')}""",i)
-    y=np.frombuffer(base64.b64decode(s),np.float32).reshape(-1,2);N=len(y);du=N/SR;y=y/np.sqrt((y**2).mean())*.1
-    z=np.concatenate([y,y,y]).astype(np.float32).tobytes()
-    ba=['ffmpeg','-v','info','-f','f32le','-ar',str(SR),'-ac','2','-i','-'];fl='highpass=f=40,lowshelf=g=-2:f=110,highshelf=g=4:f=2600,acompressor=threshold=-20dB:ratio=2.2:attack=12:release=160:makeup=1'
-    r=subprocess.run(ba+['-af',fl+',ebur128','-f','null','-'],input=z,capture_output=True).stderr.decode();I=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',r)[-1])
-    r=subprocess.run(['ffmpeg','-v','error','-y']+ba[3:]+['-af',f'{fl},volume={-17-I:.2f}dB,alimiter=limit=.8:attack=3:release=60:level=0,atrim=start_sample={N-4410}:end_sample={2*N+11025},asetpts=N/SR/TB','-c:a','libmp3lame','-b:a','96k','-joint_stereo','1',f'{OUT}/{i}.mp3'],input=z,capture_output=True);
+"""Grava os temas: motor.py -> son.mjs -> mestura (a melodía sempre por riba do resto) -> musica/*.mp3. uso: fai.py [ids]"""
+import sys,os,json,subprocess,re,numpy as np
+from scipy.signal import butter,sosfilt
+from temas import T,P
+from motor import monta
+SR=44100;OUT=os.environ.get('SAIDA','mz');os.makedirs(OUT,exist_ok=True);SF=os.environ.get('SF','/home/claude/tg/sf')
+SEC={'arpa','cel','glock','vib','coro','oohs','cor','corl','trem'}
+L=[S for S in T if len(sys.argv)<2 or S['id'] in sys.argv[1:]];D=json.load(open('duras.json')) if os.path.exists('duras.json') else {}
+J=[]
+for S in L:
+    G,d=monta(S);fx={}
+    for g in'lbcd':
+        ps=[]
+        for n in G[g]:
+            if n[2] not in ps:ps.append(n[2])
+        for i,p in enumerate(ps):
+            k=json.dumps(p,separators=(',',':'));pr=p[0]
+            fx[k]=dict(pan=64 if g in'bd' or (g=='l' and i==0) else [64,46,84,54,76,40][i%6] if g=='l' else [44,86,62,74,52,80][i%6],rev={'l':46,'b':8,'c':44,'d':22}[g]+(24 if S['c'] in('final','misterio') and g in'lc' else 0),at=34 if pr in(50,63) else 64,cho=30 if pr in(27,89,90,50) or pr in((20,81),(8,62)) else 0)
+    J.append(dict(id=S['id'],dur=d,g=G,fx=fx,saida=f'/tmp/{S["id"]}.f32'))
+json.dump(J,open('/tmp/j.json','w'))
+def corre(i):return subprocess.Popen(['node','son.mjs',f'/tmp/j{i}.json'],cwd=SF,env={**os.environ,'BANCO':SF+'/package/MuseScore_General_Lite.sf3.wasm'},stdout=subprocess.DEVNULL)
+for i in(0,1):json.dump(J[i::2],open(f'/tmp/j{i}.json','w'))
+q=[corre(i) for i in(0,1) if J[i::2]];[x.wait() for x in q]
+def kw(x):# ponderación K aproximada
+    s=butter(2,60,'hp',fs=SR,output='sos');h=butter(1,1700,'hp',fs=SR,output='sos');y=sosfilt(s,x,axis=0);return y+.58*sosfilt(h,y,axis=0)
+def lu(x):
+    y=kw(x);n=SR*4//10;m=len(y)//n;e=(y[:m*n].reshape(m,n,2)**2).mean(1).sum(1);e=e[e>e.max()*1e-2];return 10*np.log10(e.mean()+1e-12)
+MOB=butter(3,380,'hp',fs=SR,output='sos')
+for S,j in zip(L,J):
+    x=np.fromfile(j['saida'],np.float32);x=x.reshape(4,-1,2);os.remove(j['saida']);mi=dict(d=-8,b=-6,c=-8);mi.update(S.get('mix',{}))
+    g={'l':0,**mi};st={}
+    if np.abs(x).max()==0:print('BALEIRO',S['id']);continue
+    for k,y in zip('lbcd',x):st[k]=y*10**((g[k]-lu(y)-20)/20)
+    # por un altofalante de móbil (sen graves) a melodía ten que mandar tamén
+    a=lu(sosfilt(MOB,st['l'],axis=0));o=lu(sosfilt(MOB,st['b']+st['c']+st['d'],axis=0));f=min(0,a-o-2.5)
+    for k in'bcd':st[k]=st[k]*10**(f*(.5 if k=='b' else 1)/20)
+    y=sum(st.values());N=len(y);z=np.concatenate([y,y,y]).astype(np.float32).tobytes()
+    ba=['-f','f32le','-ar',str(SR),'-ac','2','-i','-'];fl='highpass=f=38,acompressor=threshold=-22dB:ratio=1.8:attack=18:release=180:makeup=1,highshelf=g=1.5:f=5000'
+    r=subprocess.run(['ffmpeg','-v','info']+ba+['-af',fl+',ebur128','-f','null','-'],input=z,capture_output=True).stderr.decode();I=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',r)[-1])
+    r=subprocess.run(['ffmpeg','-v','error','-y']+ba+['-af',f'{fl},volume={-17-I:.2f}dB,alimiter=limit=.82:attack=4:release=80:level=0,atrim=start_sample={N-4410}:end_sample={2*N+11025},asetpts=N/SR/TB','-c:a','libmp3lame','-b:a','112k','-joint_stereo','1',f'{OUT}/{S["id"]}.mp3'],input=z,capture_output=True)
     if r.returncode:print(r.stderr.decode()[:300])
-    M=y.mean(1);F=abs(np.fft.rfft(M))**2;f=np.fft.rfftfreq(len(M),1/SR);T=F.sum();bd=[round(10*np.log10(F[(f>=a)&(f<e)].sum()/T+1e-9)) for a,e in((30,120),(120,400),(400,1500),(1500,5000),(5000,16000))]
-    D[i]=round(du,5);print(i,n,f'{du:.1f}s {I:.1f} LUFS {os.path.getsize(f"{OUT}/{i}.mp3")//1024}KB',bd,flush=True)
-  await asyncio.gather(*[fai(t) for t in P]);await b.close()
- json.dump(D,open('duras.json','w'))
-asyncio.run(m())
+    D[S['id']]=round(N/SR,5);print(S['id'],S['nome'],f'{N/SR:.1f}s lonxe-móbil {a-o:.1f} -> {a-o-f:.1f}',[round(lu(v)-lu(st["l"])) for v in st.values()],flush=True)
+json.dump(D,open('duras.json','w'))
