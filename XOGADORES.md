@@ -12,7 +12,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | A caixa forte | `caixaforte` | 2 | 8 |  |
 | A casa encantada | `pantasmas` | 2 | 12 |  |
 | A caverna | `caverna` | 2 | 16 |  |
-| A chave | `chave` | 2 | 12 |  |
+| A chave | `chave` | 2 | 4 |  |
 | A chave boa | `chaves` | 2 | 16 |  |
 | A cinta e o boli | `casete` | 2 | 12 |  |
 | A cinta tola | `cinta` | 2 | 12 |  |
@@ -32,7 +32,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | A maleta chea | `maleta` | 2 | 12 |  |
 | A mesma cor | `mesmacor` | 2 | 16 |  |
 | A momia | `momia` | 2 | 12 |  |
-| A mudanza | `sofa` | 2 | 16 | número par |
+| A mudanza | `sofa` | 2 | 8 | número par |
 | A oficina | `oficina` | 2 | 12 |  |
 | A ollo de bo cubeiro | `recta` | 2 | 16 |  |
 | A ouija | `ouija` | 2 | 8 |  |
@@ -51,7 +51,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | Agora ou nunca | `paracaidas` | 2 | 16 |  |
 | Alto, ladróns! | `ladrons` | 2 | 16 |  |
 | Aparca de oído | `radar` | 2 | 16 |  |
-| Aparca! | `aparca` | 2 | 12 |  |
+| Aparca! | `aparca` | 2 | 8 |  |
 | As abellas bailarinas | `abellas` | 2 | 8 |  |
 | As cadeiras | `cadeiras` | 3 | 16 |  |
 | As doce en punto | `doce` | 2 | 16 |  |
@@ -60,7 +60,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | Asteroides | `asteroides` | 2 | 16 |  |
 | Atchís! | `atchis` | 2 | 12 |  |
 | Aterra de vagar | `aterra` | 2 | 16 |  |
-| Atracar na estación | `acople` | 2 | 12 |  |
+| Atracar na estación | `acople` | 2 | 4 |  |
 | Axita a lata | `lata` | 2 | 16 |  |
 | Baixo o foco | `foco` | 2 | 6 |  |
 | Ballesta ao dragón | `besta` | 2 | 16 |  |
@@ -69,7 +69,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | Cal son eu? | `calson` | 2 | 12 |  |
 | Cambia de carril | `carril` | 2 | 16 |  |
 | Cambio de vestiario | `vestiario` | 2 | 12 |  |
-| Cambio de vías | `vias` | 2 | 12 |  |
+| Cambio de vías | `vias` | 2 | 4 |  |
 | Canastra! | `canastra` | 2 | 12 |  |
 | Canta e voa | `canto` | 2 | 12 |  |
 | Cantas notas soaron? | `cantasnotas` | 2 | 16 |  |
@@ -116,7 +116,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | Equipaxes | `equipaxes` | 2 | 16 |  |
 | Escola de maxia | `maxia` | 2 | 16 |  |
 | Escribe a palabra | `letras` | 2 | 16 |  |
-| Esgrima | `esgrima` | 2 | 16 | número par |
+| Esgrima | `esgrima` | 2 | 8 | número par |
 | Eslálom | `eslalon` | 2 | 12 |  |
 | Facer lume | `lume` | 2 | 12 |  |
 | Falsa saída | `saida` | 2 | 12 |  |
@@ -135,7 +135,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | Invisibles | `invisibles` | 2 | 16 |  |
 | Lanzamento de chancla | `chancla` | 2 | 16 |  |
 | Lea de cables | `cables` | 2 | 16 |  |
-| Marchando un bocadillo | `bocadillo` | 2 | 16 |  |
+| Marchando! | `bocadillo` | 2 | 16 |  |
 | Mini porterías | `porterias` | 2 | 16 |  |
 | Monta o pincho | `pinchos` | 2 | 12 |  |
 | Muxe a vaca | `muxe` | 2 | 12 |  |
@@ -146,6 +146,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | O afiador | `afiador` | 2 | 12 |  |
 | O agudo | `agudo` | 2 | 12 |  |
 | O calcetín solteiro | `calcetin` | 2 | 16 |  |
+| O chan é lava | `chanled` | 2 | 12 |  |
 | O cortacéspede | `cespede` | 2 | 16 |  |
 | O círculo perfecto | `circulo` | 2 | 16 |  |
 | O código segredo | `codigo` | 2 | 4 |  |
@@ -157,6 +158,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | O globo | `globo` | 2 | 16 |  |
 | O gran premio | `apostas` | 2 | 16 |  |
 | O intruso | `intruso` | 2 | 16 |  |
+| O limbo | `limbo` | 2 | 16 |  |
 | O martelo da feira | `martelo` | 2 | 12 |  |
 | O miúdo | `pequeno` | 2 | 16 |  |
 | O museo dos láseres | `laser` | 2 | 16 |  |
@@ -197,7 +199,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | Pleno! | `bolos` | 2 | 12 |  |
 | Ponte de cristal | `ponte` | 2 | 16 |  |
 | Por onde cae? | `escaleira` | 2 | 16 |  |
-| Portais | `portais` | 2 | 16 |  |
+| Portais | `portais` | 2 | 6 |  |
 | Portas falsas | `portas` | 2 | 16 |  |
 | Pulso de ferro | `arco` | 2 | 8 |  |
 | Que hora é? | `reloxos` | 2 | 16 |  |
@@ -221,7 +223,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | Rocódromo | `rocodromo` | 2 | 12 |  |
 | Rouba o rabo | `rabos` | 2 | 16 |  |
 | Salta ou agáchate | `valos` | 2 | 12 |  |
-| Salto de esquí | `esqui` | 2 | 16 |  |
+| Salto de esquí | `esqui` | 2 | 4 |  |
 | Sardiñada | `sardinas` | 2 | 4 |  |
 | Sen atragoarse | `empacho` | 2 | 12 |  |
 | Silencio na biblioteca | `libros` | 2 | 8 |  |
@@ -231,7 +233,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | Submarinos | `sonar` | 2 | 16 |  |
 | Tanques | `tanques` | 2 | 6 |  |
 | Tarta na cara | `tarta` | 2 | 12 |  |
-| Tempo bala | `bala` | 2 | 12 |  |
+| Tempo bala | `bala` | 2 | 4 |  |
 | Tira da corda | `tira` | 4 | 12 | número par |
 | Tirachinas ás latas | `latas` | 2 | 12 |  |
 | Todos fóra do prato | `sumo` | 2 | 4 |  |

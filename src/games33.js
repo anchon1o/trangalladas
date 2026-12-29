@@ -1,0 +1,62 @@
+/* ===== O chan é lava: chan de luces. Vermello queima, laranxa avisa, azul dá puntos e verde é refuxio. Cada pouco cambia o debuxo das luces ===== */
+G.chanled={bg:'#241a4a',T:70,NX:16,NY:8,S:90,X0:26,Y0:70,ctl:{o:'h',k:'stick',b:Z1('#7a4fc0','all','move_')},
+ init(g){g.P.forEach((p,i)=>{const a=TAU*i/g.n;p.x=this.X0+720+430*cos(a);p.y=this.Y0+360+210*sin(a);p.pts=0;p.iv=0;p.st=0;p.jx=p.jy=0});g.C=new Uint8Array(128);g.C1=new Uint8Array(128);g.C2=new Uint8Array(128);g.B=[];g.k=-1;g.Or=['chuvia',...shuffle(['varre','aspa','taboleiro','serpes']),'illas'];const i=g.Or.pop();g.Or.splice(2,0,i);g.Or.push(i);this.fase(g)},
+ /* cada debuxo queda decidido enteiro ao empezar: así pódese saber que vai pasar (e avisar en laranxa) */
+ fase(g){const k=++g.k,z=g.Or[k%g.Or.length],v=1+.5*min(1,g.t/60),f=g.f={z,v,t0:g.t+1.1,T:8.4,s:pick([-1,1]),h:Math.random()<.6,a:rnd(TAU),d2:k>4};g.B=[];
+  if(z=='varre')f.G=Array.from({length:14},()=>rint(0,f.h?5:11));
+  if(z=='illas'){const P=f.P=3.5/v;f.T=P*3-.05;f.I=[0,1,2].map(j=>{const L=[];for(let q=0,n=max(2,Math.ceil(g.n/2.4)-j);q<90&&L.length<n;q++){const a=[rint(0,14),rint(0,6)];if(L.every(b=>abs(a[0]-b[0])>2||abs(a[1]-b[1])>2))L.push(a)}return L});f.pg=-1}
+  if(z=='chuvia'){f.Q=[];for(let t=.2;t<6.6;t+=.42/v)f.Q.push({x:rint(0,15),y:rint(0,7),r:rint(1,2),c:Math.random()<.5,t})}
+  if(z=='serpes')f.S=Array.from({length:k>4?5:4},(_,i)=>{let x=i%2?15:0,y=rint(0,7),d=[i%2?-1:1,0];const L=[];for(let n=0;n<70;n++){L.push([x,y]);if(Math.random()<.3||x+d[0]<0||x+d[0]>15||y+d[1]<0||y+d[1]>7){const O=(d[0]?[[0,1],[0,-1]]:[[1,0],[-1,0]]).filter(([a,b])=>x+a>=0&&x+a<16&&y+b>=0&&y+b<8);d=pick(O)}x+=d[0];y+=d[1]}return L})},
+ /* 0 apagado · 1 aviso · 2 lava · 4 refuxio */
+ pinta(g,A,t){A.fill(0);const f=g.f,u=t-f.t0;if(u<0||u>f.T)return A;const X=16,set=(x,y,v)=>{if(x>=0&&y>=0&&x<16&&y<8&&A[y*X+x]<v)A[y*X+x]=v};
+  if(f.z=='varre'){const N=f.h?16:8,M=f.h?8:16,ga=f.h?3:5,sp=f.h?6:5,V=(f.h?2.5:1.45)*f.v;for(let j=0;j<14;j++){const q=Math.floor(u*V-j*sp-1.3);for(const[e,v]of[[q,2],[q+1,1]])if(e>=0&&e<N)for(let m=0;m<M;m++)if(m<f.G[j]||m>=f.G[j]+ga){const l=f.s>0?e:N-1-e;f.h?set(l,m,v):set(m,l,v)}}}
+  else if(f.z=='aspa'){const L=q=>{const a=f.a+f.s*q*.6*f.v,s=sin(a),c=cos(a);return(x,y)=>abs((x-7.5)*s-(y-3.5)*c)<.6||f.d2&&abs((x-7.5)*c+(y-3.5)*s)<.6},a=L(u),b=L(u+.42);for(let y=0;y<8;y++)for(let x=0;x<16;x++){if(b(x,y))set(x,y,1);if(a(x,y))set(x,y,u<1?1:2)}}
+  else if(f.z=='illas'){const j=min(2,Math.floor(u/f.P)),q=u/f.P-j,v=q<.64?1:q<.9?2:0;if(v)A.fill(v);if(q<.9)for(const[a,b]of f.I[j])for(const i of[0,1])for(const e of[0,1])set(a+i,b+e,4)}
+  else if(f.z=='chuvia'){for(const q of f.Q){const e=u-q.t;if(e<0||e>1.75)continue;for(let a=-q.r;a<=q.r;a++)for(let b=-q.r;b<=q.r;b++)if(q.c?!a||!b:abs(a)+abs(b)<=q.r)set(q.x+a,q.y+b,e<1.05?1:2)}}
+  else if(f.z=='taboleiro'){const P=2.1/f.v,j=Math.floor(u/P),q=u/P-j;for(let y=0;y<8;y++)for(let x=0;x<16;x++){const k=((x>>1)+(y>>1)&1)==(j&1);if(j&&k&&q<.52)set(x,y,2);if(!k&&q>.42)set(x,y,1)}}
+  else for(const L of f.S){const i=Math.floor(u*4.2*f.v);for(let n=0;n<6;n++)if(L[i-n])set(...L[i-n],u<.7?1:2);if(L[i+1])set(...L[i+1],1)}
+  return A},
+ cela(p){return[clamp(Math.floor((p.x-this.X0)/90),0,15),clamp(Math.floor((p.y-this.Y0)/90),0,7)]},
+ input(g,p,m){joy(p,m)},
+ upd(g,dt){const f=g.f;if(g.t>f.t0+f.T){this.fase(g);g.sfx('pop')}this.pinta(g,g.C,g.t);this.pinta(g,g.C1,g.t+.35);this.pinta(g,g.C2,g.t+.8);const u=g.t-f.t0;
+  if(f.z=='illas'&&u>0){const j=min(2,Math.floor(u/f.P));if(u/f.P-j>.65&&f.pg<j){f.pg=j;g.sfx('boom');g.shake(.2);for(const p of g.P){const[x,y]=this.cela(p);if(g.C[y*16+x]==4){p.pts+=2;xogH(g,p,2)}}}}
+  else if(u>.6&&u<f.T-1.5&&g.B.length<Math.ceil(g.n*.7)+1&&g.t>(g.nb||0)){for(let q=0;q<20;q++){const x=rint(0,15),y=rint(0,7),i=y*16+x;if(g.C[i]||g.C1[i]||g.B.some(b=>abs(b.x-x)+abs(b.y-y)<3)||g.P.some(p=>{const[a,b]=this.cela(p);return abs(a-x)+abs(b-y)<2}))continue;g.B.push({x,y,t:g.t});g.nb=g.t+.18;break}}
+  for(const p of g.P){paz(g,p);if(g.t<p.st)p.jx_=0;mov(p,g.t<p.st?120:365,dt,13);p.x=clamp(p.x,this.X0+16,this.X0+1424);p.y=clamp(p.y,this.Y0+22,this.Y0+712);const[x,y]=this.cela(p),i=y*16+x;
+   if(g.C[i]==2&&g.t>p.iv){p.iv=g.t+1.5;p.st=g.t+.35;const v=min(2,p.pts);p.pts-=v;p.fx={s:'−'+(v||'!'),t:g.t,c:'#ffe14a'};humor(g,p,'hot',.9);g.sfx('bad');g.buzz(p)}
+   const b=g.B.findIndex(b=>b.x==x&&b.y==y);if(b>=0){g.B.splice(b,1);p.pts++;xogH(g,p,1);g.sfx('ok')}p.score=p.pts}
+  g.B=g.B.filter(b=>g.t-b.t<5.5&&g.C[b.y*16+b.x]!=2);xunta(g.P,34,.6)},
+ bot(g,p){if(g.t<(p.bt||0))return;p.bt=g.t+rnd(.1,.24)/p.sk;const[x,y]=this.cela(p);let b=null,B=1e9;const ceg=Math.random()<.13/p.sk;for(let r=-4;r<=4;r++)for(let q=-6;q<=6;q++){const X=x+q,Y=y+r;if(X<0||Y<0||X>15||Y>7)continue;const i=Y*16+X,d=Math.hypot(q,r),a=d<1?g.C[i]:0,s=d<1.6?g.C1[i]:g.C2[i];let v=d*.55+(a==2?9:0)+(!ceg&&s==2?8:s==1?1.6:0)-(s==4?12:0)+rnd(.7);if(d<1&&g.C2[i]==2)v+=3;if(g.B.some(b=>b.x==X&&b.y==Y))v-=4.6;if(v<B){B=v;b=[X,Y]}}goTo(p,this.X0+b[0]*90+45+rnd(-14,14),this.Y0+b[1]*90+50+rnd(-10,10))},
+ draw(c,g){const X0=this.X0,Y0=this.Y0,t=g.t,f=g.f,u=t-f.t0;c.fillStyle='#1c1340';c.fillRect(0,0,W,H);for(let i=0;i<5;i++){const x=150+i*330;poly(c,[[x-30,0],[x+30,0],[x+150+60*sin(t*.8+i),816],[x-150+60*sin(t*.8+i),816]],['#ff5a8a14','#5ac8ff14','#ffd23d14','#6cf0a014','#b48cff14'][i])}
+  rr(c,X0-18,Y0-12,1476,752,26,'#0f0a28');rr(c,X0-18,Y0-18,1476,752,26,'#4b3a86');rr(c,X0-8,Y0-8,1456,736,18,'#120c2e');const Q=['#e8382f','#ffc62b','#2fa553','#2f66e0','#ec5fa3','#9156d8'];for(let i=0;i<4;i++){const y=190+i*160;rr(c,1506,y,72,130,18,'#33285c');for(const d of[36,94]){ell(c,1542,y+d,26,26,'#1a1238');ell(c,1542,y+d,17+3*abs(sin(t*5+i)),17+3*abs(sin(t*5+i)),Q[(i*2+(d>50?1:0)+Math.floor(t*2))%6])}}
+  const ca=u<0,bl=t*7%1<.5;for(let y=0;y<8;y++)for(let x=0;x<16;x++){const v=g.C[y*16+x],a=X0+x*90+3,b=Y0+y*90+3;
+    if(ca){const w=Math.floor(x+y*.7+t*14)%12;rr(c,a,b,84,84,15,w<6?Q[w]+'aa':'#33285c');continue}
+    if(v==2){rr(c,a,b,84,84,15,'#c4182a');rr(c,a+7,b+7,70,70,11,'#ff3d3d');rr(c,a+20+4*sin(t*5+x*2+y),b+22,34,12,6,'#ff8a5c');rr(c,a+34-4*sin(t*4+x+y*2),b+50,28,10,5,'#ffb03d')}
+    else if(v==1){rr(c,a,b,84,84,15,bl?'#e0762a':'#5d3148');rr(c,a+9,b+9,66,66,10,bl?'#ff9b3d':'#6d3a4c')}
+    else if(v==4){const k=.5+.5*sin(t*6);rr(c,a,b,84,84,15,'#1f9d57');rr(c,a+7,b+7,70,70,11,k>.5?'#4fe08a':'#3fd07a');ell(c,a+42,b+42,20,20,'#fff');ell(c,a+42,b+42,12,12,'#1f9d57')}
+    else{rr(c,a,b,84,84,15,(x+y)%2?'#352a62':'#3a2f6b');rr(c,a+9,b+9,66,66,10,(x+y)%2?'#3b2f6d':'#413576')}}
+  if(!ca)for(const o of g.B){const k=max(.02,back(clamp((t-o.t)*4))),fi=t-o.t>4.3&&t*8%1<.4,x=X0+o.x*90+45,y=Y0+o.y*90+45;if(fi)continue;rr(c,x-42*k,y-42*k,84*k,84*k,15*k,'#2f7fe8');rr(c,x-34*k,y-34*k,68*k,68*k,11*k,'#5cb3ff');const r=19*k*(1+.12*sin(t*6+o.x));poly(c,Array.from({length:10},(_,i)=>{const a=-PI/2+i*PI/5,q=i%2?r*.48:r;return[x+cos(a)*q,y+sin(a)*q]}),'#fff')}
+  if(f.z=='illas'&&u>-1.1){const s=L('cl_verde');rr(c,610,4,380,50,25,'#2fa553');txt(c,s,800,30,30,'#fff',{max:340})}
+  const z=g.n>10?.5:g.n>6?.58:.66;[...g.P].sort((a,b)=>a.y-b.y).forEach(p=>{c.globalAlpha=t<p.iv&&t*12%1<.4?.45:1;ell(c,p.x,p.y+2,34*z*1.15,12*z*1.15,p.col);chr(c,p.ch,p.x,p.y+6,z,{walk:p.mv?p.w:null,dir:p.dr||1,mood:p.mood||(g.C1[this.cela(p)[1]*16+this.cela(p)[0]]==2?'wow':'ok'),arms:p.mood=='hot'?'fle':undefined});c.globalAlpha=1;tag(c,p,p.x,p.y+22,16,96);fxd(c,g,p,p.x,p.y-90*z)});pePu(c,g)}};
+/* ===== O limbo: mantén para dobrarte, solta para erguerte. Canto máis xusto pases por baixo da barra, máis puntos. Se baixas de máis, cu ao chan ===== */
+G.limbo={bg:'#e8703d',T:60,noclock:1,N:6,ctl:{o:'v',k:'hold',b:Z1('#ec5fa3','dn','li_baixa')},UA:[.26,.4,.52,.63,.72,.8],
+ al:u=>118*(1-.64*u),
+ init(g){g.P.forEach(p=>{p.pts=0;p.u=0;p.h=0});g.r=-1;this.nx(g)},
+ nx(g){g.r++;g.t0=g.t;g.tb=g.t+[3,2.9,2.7,2.6,2.4,2.3][g.r]+(g.r>2?rnd(-.35,.35):0);g.ua=this.UA[g.r]+rnd(-.03,.03);g.rv=0;g.P.forEach(p=>{p.fa=0;p.q=null;p.mood=0;p.bo=null});g.sfx('pop')},
+ input(g,p,m){p.h=m.d?1:0},
+ upd(g,dt){for(const p of g.P){if(p.fa){p.u=max(.5,p.u-dt*.8);continue}p.u=clamp(p.u+(p.h&&!g.rv?.56:-.95)*dt,0,1);if(p.u>=1&&!g.rv){p.fa=g.t;p.q=0;p.mood='hot';p.fx={s:L('li_cu'),t:g.t,c:'#ffe14a'};g.sfx('bump');g.shake(.2);g.buzz(p)}p.score=p.pts}
+  if(!g.rv&&g.t>g.tb+(g.lag||0)){g.rv=g.t;let k=0;for(const p of g.P){if(p.fa)continue;const m=p.u-g.ua,v=m<0?0:m<.07?3:m<.16?2:1;p.q=v;p.pts+=v;p.score=p.pts;if(v){xogH(g,p,v);p.mt=1e9;k=1}else{p.gol=g.t;p.fx={s:'✗',t:g.t,c:'#ffe14a'};p.mood='hot';g.buzz(p)}}g.sfx(k?'ok':'bad')}
+  if(g.rv&&g.t>g.rv+1.7){if(g.r>=this.N-1)g.end();else this.nx(g)}},
+ bot(g,p){if(g.rv||p.fa){p.h=0;return}if(p.bo==null)p.bo=g.ua+rnd(.02,.2)+(Math.random()<.2?-.12:0)/p.sk;p.h=g.t>g.tb-p.bo/.56-.25&&p.u<p.bo?1:0},
+ draw(c,g){FD(c,'verbena');const t=g.t,YG=742,s=min(1.75,1500/g.n/112),q=clamp((t-g.t0-.4)/(g.tb-g.t0-.4),0,1.0),pa=g.rv?clamp((t-g.tb)/.55):0,hb=this.al(g.ua)*s;
+  /* pasarela de area cara a quen mira */poly(c,[[560,560],[1040,560],[1660,816],[-60,816]],'#f2cf85');poly(c,[[600,560],[1000,560],[1500,816],[100,816]],'#ffe0a0');for(let i=0;i<14;i++)ell(c,(i*277)%1200+200,640+(i*53)%160,10+i%3*5,4,'#e2b765');
+  const barra=(k,al=1)=>{const e=k*k*.75+k*.25,y=lerp(566,YG+4,e),w=lerp(230,790,e),z=lerp(.3,1,e),h=hb*z;c.globalAlpha=al;for(const d of[-1,1]){const x=800+d*w;ell(c,x,y+4,46*z,13*z,'rgba(36,22,61,.3)');rr(c,x-30*z,y-14*z,60*z,18*z,8*z,'#7c4a26');for(let i=0;i<5;i++)rr(c,x-9*z,y-(i+1)*56*z,18*z,56*z,3,i%2?'#fff3d6':'#2f9d8f');const f=sin(t*11+d)*5*z,Y=y-284*z;poly(c,[[x-13*z,Y],[x+13*z,Y],[x+f,Y-58*z]],'#ff7a2f');poly(c,[[x-7*z,Y],[x+7*z,Y],[x+f*.6,Y-34*z]],'#ffe14a')}const n=16;for(let i=0;i<n;i++){c.fillStyle=i%2?'#fff':'#e8382f';c.fillRect(800-w+2*w*i/n,y-h-9*z,2*w/n+1,18*z)}c.globalAlpha=1};
+  if(!g.rv)barra(q);
+  /* a altura á que hai que quedar */c.setLineDash([18,14]);c.lineDashOffset=-t*40;c.strokeStyle='#fff';c.lineWidth=5;c.globalAlpha=.85;c.beginPath();c.moveTo(20,YG-hb);c.lineTo(1580,YG-hb);c.stroke();c.setLineDash([]);c.globalAlpha=1;
+  g.P.forEach(p=>{const x=colx(g,p.i),go=p.gol&&t-p.gol<1.7&&p.gol>=g.t0,k=go?clamp((t-p.gol)*3.2):0,u=p.u;c.save();c.translate(x,YG);if(p.fa){chr(c,p.ch,0,4,s,{sy:.62,sx:1.22,mood:'hot',arms:'cover'});for(let i=0;i<3;i++){const a=t*5+i*TAU/3;txt(c,'✦',cos(a)*44*s,-86*s+sin(a)*12*s,22*s,'#ffc62b')}}else if(go)chr(c,p.ch,0,0,s,{rot:-1.35*ease(k),mood:'wow',arms:'fle'});else chr(c,p.ch,(u>.75?3*sin(t*34):0)*s,0,s,{sy:1-.64*u,sx:1+.24*u,arms:g.rv&&p.q?'up':u>.05?'fle':undefined,mood:p.mood||(u>.86?'wow':'ok')});c.restore();
+   /* canto che queda para caer */if(!g.rv&&!p.fa&&u>.03){const w=min(92,1300/g.n);rr(c,x-w/2-3,YG+14,w+6,18,9,INK);rr(c,x-w/2,YG+17,max(10,w*u),12,6,u>.88?'#ff5a4a':u>g.ua?'#7dff9b':'#ffc62b')}fxd(c,g,p,x,YG-150*s)});
+  if(g.rv&&pa<1)barra(1+pa*.35,1-pa);dots(c,6,g.r);pePu(c,g)}};
+Object.assign(TG,{chanled:[['O chan é lava','O chan acéndese: o vermello queima e o laranxa avisa. Pisa as estrelas azuis e, se todo arde, corre ao verde!'],['El terra és lava','El terra s’il·lumina: el vermell crema i el taronja avisa. Trepitja les estrelles blaves i, si tot crema, corre al verd!'],['Lurra laba da','Lurra pizten da: gorriak erretzen du eta laranjak abisatzen. Zapaldu izar urdinak eta, dena sutan badago, korrika berdera!'],['El suelo es lava','El suelo se ilumina: el rojo quema y el naranja avisa. Pisa las estrellas azules y, si todo arde, ¡corre al verde!'],['The floor is lava','The floor lights up: red burns, orange is a warning. Step on the blue stars and, when it all burns, run to green!']],
+ limbo:[['O limbo','Mantén para dobrarte e solta para erguerte. Pasa xusto por baixo da barra. Se baixas de máis, cu ao chan!'],['El limbo','Mantén per ajupir-te i deixa anar per aixecar-te. Passa ben just per sota la barra. Si baixes massa, de cul a terra!'],['Limboa','Eduki makurtzeko eta askatu altxatzeko. Pasatu justu barraren azpitik. Gehiegi jaitsiz gero, ipurdiz lurrera!'],['El limbo','Mantén para doblarte y suelta para levantarte. Pasa justo por debajo de la barra. Si bajas de más, ¡culo al suelo!'],['Limbo','Hold to bend, let go to stand up. Pass just under the bar. Go too low and you land on your bum!']]});
+Object.assign(TB,{li_baixa:['Baixa','Baixa','Makurtu','Baja','Bend']});
+Object.assign(T,{cl_verde:['Todos ao verde!','Tots al verd!','Denok berdera!','¡Todos al verde!','Everyone to green!'],li_cu:['Pum!','Pum!','Danba!','¡Pum!','Thud!']});
+const GK=Object.keys(G);

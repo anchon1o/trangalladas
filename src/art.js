@@ -74,7 +74,7 @@ function limb(c,x0,y0,x1,y1,bend,w,col){const mx=(x0+x1)/2,my=(y0+y1)/2,dx=x1-x0
 let LOW=0;const SPR=new Map;
 /* nos xogos vistos desde arriba ou de fronte, as pernas van segundo cara a onde se move na pantalla:
  arriba, de costas; abaixo, de fronte alternando os pés; aos lados, a carreira de perfil. o.back ou o.fr mandan se veñen postos */
-const LIBRE=new Set('sumo petardos regata labirinto pinta gato conquista sofa vikingos dinos laser portais bala invisibles tornado cespede dentadas'.split(' ')),RUM=new Map;
+const LIBRE=new Set('sumo petardos regata labirinto pinta gato conquista sofa vikingos dinos laser portais bala invisibles tornado cespede dentadas chanled'.split(' ')),RUM=new Map;
 const rumbo=(c,i,x,y)=>{const m=c.getTransform(),X=m.a*x+m.c*y+m.e,Y=m.b*x+m.d*y+m.f,k=Math.hypot(m.a,m.b)||1,t=performance.now()/1000;let q=RUM.get(i);if(!q||t-q.t>.35||Math.hypot(X-q.X,Y-q.Y)>90*k){RUM.set(i,q={X,Y,t,u:0,v:0,d:q?.d||'h'});return q.d}
  const dt=t-q.t;if(dt<.012)return q.d;const e=1-Math.exp(-dt*12);q.u+=((X-q.X)/dt/k-q.u)*e;q.v+=((Y-q.Y)/dt/k-q.v)*e;q.X=X;q.Y=Y;q.t=t;const U=abs(q.u),V=abs(q.v);if(U+V>25){if(V>U*1.25)q.d=q.v<0?'u':'d';else if(U>V*1.25)q.d='h';else if(q.d!='h')q.d=q.v<0?'u':'d'}return q.d};
 function chr(c,i,x,y,s=1,o={}){if(o.walk!=null&&!o.air&&o.back===undefined&&o.fr===undefined&&LIBRE.has(window.H_?.gk)){const d=rumbo(c,i,x,y);if(d!='h')o=d=='u'?{...o,back:1}:{...o,fr:1}}
