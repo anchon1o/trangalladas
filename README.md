@@ -21,6 +21,8 @@ A web é un único `index.html` (Vercel publícao tal cal, sen compilar). O cód
 
 Cada partida pregunta se gustou o xogo; os votos van á táboa `tra_votos` (Supabase `xogos`) e vense en `?votos`.
 
+Os comentarios dos móbiles (ata 1000 caracteres) van a `tra_comentarios`; `feito` leva a data na que se atenderon e queda baleiro nos pendentes.
+
 Para volver montar `index.html`: `cd src && npm install && python3 build.py`
 
 Para probar un xogo concreto: `?tele&force=toupas` ou `?so&force=toupas`.
