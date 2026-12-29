@@ -22,6 +22,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | A coreografía | `coreo` | 2 | 16 |  |
 | A coroa | `coroa` | 2 | 12 |  |
 | A célula larpeira | `celula` | 2 | 16 |  |
+| A dentadas | `dentadas` | 2 | 12 |  |
 | A fogueira de San Xoán | `fogueira` | 2 | 16 |  |
 | A foto do cadro | `foto` | 2 | 16 |  |
 | A fotocopiadora | `fotocopia` | 2 | 12 |  |
@@ -34,7 +35,7 @@ Os datos están en `src/grande.js` (máximos) e en `min`/`even` de cada xogo.
 | A mudanza | `sofa` | 2 | 16 | número par |
 | A oficina | `oficina` | 2 | 12 |  |
 | A ollo de bo cubeiro | `recta` | 2 | 16 |  |
-| A ouija | `ouija` | 2 | 16 |  |
+| A ouija | `ouija` | 2 | 8 |  |
 | A parede que vén | `parede` | 2 | 16 |  |
 | A pillar ondas! | `surf` | 2 | 12 |  |
 | A pirámide | `piramide` | 4 | 12 | número par |

@@ -19,7 +19,7 @@ class Host{
  /* quen aínda xoga: na eliminatoria, os que non caeron */
  xog(){return this.live().filter(p=>!p.el)}
  lead(){return this.list().find(p=>!p.bot&&p.conn)}
- add(pid,name,ch,bot){const used=new Set(this.list().map(p=>p.ch));if(this.P.size>=MXP||bot&&this.P.size>=8&&!this.o.mais)return null;if(!(ch>=0&&ch<CH.length)||used.has(ch))ch=this.libre(used);
+ add(pid,name,ch,bot){const used=new Set(this.list().map(p=>p.ch));if(this.P.size>=MXP)return null;if(!(ch>=0&&ch<CH.length)||used.has(ch))ch=this.libre(used);
   const p={pid,name:String(name||'?').replace(/[\u0000-\u001f]/g,'').slice(0,12)||'?',ch,bot,conn:1,seen:now(),score:0,ord:this.ord=(this.ord||0)+1,sk:rnd(.82,1.08),f:{},old:0,born:now(),lk:bot?aochouK():[0,0,0,0],e:VACIA()};this.P.set(pid,p);AU.fx('pop');this.push();if(!bot)voz(p.ch,'ola');return p}
  /* quen chega coa partida empezada colle o sitio dun robot, cos seus puntos, ou empata con quen vai na última posición */
  tarde(pid,m){const b=this.P.size>=8&&this.list().reverse().find(q=>q.bot);if(this.P.size>=MXP&&!b)return null;const L1=this.live(),lo=L1.length?min(...L1.map(p=>p.score)):0;if(b)this.P.delete(b.pid);const p=this.add(pid,m.n,m.c);if(!p)return null;p.score=p.old=b?b.score:lo;if(this.tm_)p.tm=b?b.tm:L1.filter(q=>q.tm==0).length<=L1.filter(q=>q.tm==1).length?0:1;if(this.elim)p.el=b?b.el:this.rd||1;return p}
