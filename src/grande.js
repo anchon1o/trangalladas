@@ -7,4 +7,4 @@ const POUCOS={4:'sumo pezas codigo adn sardinas',6:'unica debuxo pratos slot voo
 const GRANDE={};for(const k of GK)GRANDE[k]=OITO.includes(k)||G[k].max&&G[k].max<=8&&!['tira','trainera'].includes(k)?8:D12.includes(k)?12:16;
 /* mínimo e máximo de cada xogo, coa xente toda á vez. Todo o que decide que sae ou que se pode escoller pregunta aquí */
 const XMIN=k=>G[k].min||2,XMAX=k=>G[k].max||GRANDE[k],XLIM=k=>XMIN(k)+'–'+XMAX(k)+(G[k].even?' '+L('pares2'):''),XCAB=(k,n)=>n>=XMIN(k)&&n<=XMAX(k)&&(!G[k].even||n%2==0);
-Object.assign(T,{caben:['Caben {n}','Hi caben {n}','{n} batera','Caben {n}'],pares2:['(pares)','(parells)','(bikoiti)','(pares)'],xogad:['xogadores','jugadors','jokalari','jugadores'],porq:['Por quendas','Per torns','Txandaka','Por tandas']});
+Object.assign(T,{caben:['Caben {n}','Hi caben {n}','{n} batera','Caben {n}','Fits {n}'],pares2:['(pares)','(parells)','(bikoiti)','(pares)','(even)'],xogad:['xogadores','jugadors','jokalari','jugadores','players'],porq:['Por quendas','Per torns','Txandaka','Por tandas','In turns']});

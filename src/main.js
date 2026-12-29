@@ -1,10 +1,10 @@
 /* ===== ARRANQUE E PANTALLAS ===== */
 const app=document.getElementById('app'),ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
-const FLAG={gl:'<rect width="30" height="20" fill="#fff"/><path d="M0 0H5L30 16V20H25L0 4Z" fill="#3aa3e3"/>',
+const FLAG={en:'<rect width="30" height="20" fill="#1b3a8f"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#d8232e" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6.6"/><path d="M15 0V20M0 10H30" stroke="#d8232e" stroke-width="3.8"/>',gl:'<rect width="30" height="20" fill="#fff"/><path d="M0 0H5L30 16V20H25L0 4Z" fill="#3aa3e3"/>',
  ca:'<rect width="30" height="20" fill="#fcd116"/><path d="M0 2.2H30V4.4H0ZM0 6.700H30V8.900H0ZM0 11.100H30V13.300H0ZM0 15.600H30V17.800H0Z" fill="#d8202a"/>',
  eu:'<rect width="30" height="20" fill="#d52b1e"/><path d="M0 0 30 20M30 0 0 20" stroke="#009b48" stroke-width="3.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="3"/>',
  es:'<rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/>'};
-const LN={gl:'Galego',ca:'Català',eu:'Euskara',es:'Castellano'},fl=k=>`<svg viewBox="0 0 30 20" aria-hidden="true">${FLAG[k]}</svg>`;
+const LN={gl:'Galego',ca:'Català',eu:'Euskara',es:'Castellano',en:'English'},fl=k=>`<svg viewBox="0 0 30 20" aria-hidden="true">${FLAG[k]}</svg>`;
 let redo=()=>{};
 function flags(){const d=$('<div class="fl"></div>'),r=()=>{d.innerHTML=`<button aria-label="${LN[LANGS[LG]]}">${fl(LANGS[LG])}</button><div hidden>${LANGS.filter((_,i)=>i!=LG).map(k=>`<button data-k="${k}" aria-label="${LN[k]}">${fl(k)}</button>`).join('')}</div>`;d.firstChild.onclick=()=>d.lastChild.hidden=!d.lastChild.hidden;d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{LG=LANGS.indexOf(b.dataset.k);ls('tg-l',b.dataset.k);document.documentElement.lang=b.dataset.k;document.querySelectorAll('.fl').forEach(e=>e.r?.());redo()})};d.r=r;r();return d}
 /* bandeiras para pintar na tele */

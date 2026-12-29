@@ -23,6 +23,6 @@ G.talar={bg:'#8fdcf2',T:26,ctl:{o:'h',k:'tap',b:ZL(['#ff7a2f','lf','esq'],['#2f6
    tag(c,p,x,770,25,180);txt(c,p.n,x,836,58,'#fff',{sh:INK});fxd(c,g,p,X,b-130*z)})}};
 
 Object.assign(TG,{
- bomba:[['Pasa a bomba','Se a tes, corre e toca a alguén. Se non, foxe!'],['Passa la bomba','Si la tens, corre i toca algú. Si no, fuig!'],['Pasatu bonba','Zuk baduzu, korrika egin eta ukitu norbait. Bestela, ihes egin!'],['Pasa la bomba','Si la tienes, corre y toca a alguien. Si no, ¡huye!']],
- talar:[['Fóra, árbore!','Dálle co machado e cambia de lado para que non che caian as pólas'],['Arbre va!','Dona-li amb la destral i canvia de costat perquè no et caiguin les branques'],['Zuhaitza lurrera!','Jo aizkoraz eta aldatu aldez adarrak gainera eror ez dakizkizun'],['¡Árbol va!','Dale con el hacha y cambia de lado para que no te caigan las ramas']],
+ bomba:[['Pasa a bomba','Se a tes, corre e toca a alguén. Se non, foxe!'],['Passa la bomba','Si la tens, corre i toca algú. Si no, fuig!'],['Pasatu bonba','Zuk baduzu, korrika egin eta ukitu norbait. Bestela, ihes egin!'],['Pasa la bomba','Si la tienes, corre y toca a alguien. Si no, ¡huye!'],['Pass the bomb','If you have it, run and touch someone. If not, run away!']],
+ talar:[['Fóra, árbore!','Dálle co machado e cambia de lado para que non che caian as pólas'],['Arbre va!','Dona-li amb la destral i canvia de costat perquè no et caiguin les branques'],['Zuhaitza lurrera!','Jo aizkoraz eta aldatu aldez adarrak gainera eror ez dakizkizun'],['¡Árbol va!','Dale con el hacha y cambia de lado para que no te caigan las ramas'],['Timber!','Swing the axe and switch sides so the branches don’t hit you']],
 });
