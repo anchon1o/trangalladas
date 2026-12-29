@@ -52,7 +52,7 @@ t('escaparate','entre','Escaparate',116,8,
  ['C G Am7 D7 C Bm7 Am7,D7 G',"e'3 d' c'2 g2|d'3 b g4|c'3 b a2 e2|a2 f2 d4|e'3 d' c'2 e'2|d'3 b f4|c'2 a2 f2 a2|g4 z4"],
  ks=1,v=[[('steel',0,1)],[('steel',0,1),('fl',0,.6)],[('tpt',0,.9),('sax',0,.6)]],h=1,ff=.85,ba=['bx','1..5..8.'],ac=[['limpa','..x...x.',0,1,.35],['mar','0.12.102',0,.7,.6]],kit=8,dr={'k':'x...x...','r':'..x..x..','m':'xoxoxoxo','u':'...x..xx'},mix=dict(d=-8,b=-6,c=-7))
 # ---------------- festa: as de sempre -----------------
-tun(0,vel=.86,H='D D A A D G A7 D',k_=2,v=[[('acor',0,1)],[('fl',0,1)],[('acor',0,1),('fl',1,.45)]],forma='AAA',ff=.8,ba=['cb','1..5..'],ac=[['nai','..x..x',0,1,.5]],kit=8,dr={'p':'XooXoo','k':'x.....'},mix=dict(d=-11,b=-8,c=-10))
+tun(0,vel=.86,H='D D A A D G A7 D',k_=2,v=[[('acor',0,1)],[('fl',0,1)],[('acor',0,1),('fl',1,.45)]],forma='AAA',ff=.8,ba=['cb','1..5..'],ac=[['nai','..x..x',0,1,.5]],kit=8,dr={'p':'XooXoo','k':'x.....'},mix=dict(d=-6))
 t('t1','festa','Charanga',152,8,
  ['F C7 C7 F F Bb C7 F',"c2 f2 a2 g f|g2 e2 c4|c2 e2 b2 a g|a2 f2 c4|c'3 a f2 a2|d'4 b4|c' b g e c2 e2|f4 z4"],
  ['Bb F C7 F Bb F Gm,C7 F',"d'2 d' c' b2 d'2|c'2 c' b a4|b2 b a g2 b2|a2 a g f4|d'2 d' c' b2 d'2|f'3 d' c'2 a2|b2 d'2 c'2 e2|f4 z4"],
