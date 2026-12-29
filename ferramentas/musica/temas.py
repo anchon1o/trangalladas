@@ -37,22 +37,30 @@ t('cafe','menu','Café con xeo',92,8,
  ['Abmaj7 Gm7 Fm7,Bb7 Ebmaj7 Am7b5,D7 Gm7,C7 F7 Fm7,Bb7',"c'3 b g2 e2|d'3 c' b2 f2|a2 c'2 b a f d|g6 z2|=a2 c'2 ^f2 =a2|b3 g =e2 c'2|=a2 c'2 e'4|c'2 a2 b2 d2"],
  ks=-3,sw=.17,v=[[('sord',0,1)],[('jazz',0,1)],[('tsax',-1,1)]],ff=.95,ba=['cb','1.3.1.a.'],ac=[['piano','x..x....',0,1,.5],['corl','x.......',0,.4,1]],kit=40,dr={'y':'x.xxx.xx','h':'..x...x.'},mix=dict(d=-13,b=-6,c=-7))
 # ---------------- entre xogo e xogo -----------------
-t('preparados','entre','Preparados',132,8,
- ['Dm7 G7 Cmaj7 Am7 Dm7 G7 C6 C6',"z f2 f a2 f2|g2 z d g2 b2|z c'2 b g2 e2|a4 z2 g2|z f2 f a2 c'2|b2 z g b2 d'2|c'2 z g c'2 g2|c'4 z4"],
- ['Fmaj7 Em7 Dm7 Cmaj7 Fmaj7 Em7 Dm7 G7',"a2 c'2 z a2 c'|b4 g4|f2 a2 z f2 a|g4 e4|a2 c'2 z a2 c'|d'2 b2 g4|a2 a2 c'2 a2|g2 g2 b2 d'2"],
- v=[[('tpt',0,1),('tbn',-1,.6)],[('tsax',0,1),('tpt',0,.7)],[('metais',0,1)]],h=1,ff=.72,ba=['bx','1..1.5..'],ac=[['clavi','..x..x.x',0,1,.35],['orgr','x.....x.',0,.6,.8]],kit=8,dr={'k':'x..x..x.','s':'..x...x.','h':'xoxoxoxo','p':'....x...'},mix=dict(d=-5,b=-5,c=-8))
-vello('agora',v=[[('cl',0,1)],[('sord',0,1),('cl',-1,.5)],[('tpt',0,1),('cl',0,.6)]],ff=.8,ba=['tuba','1.5.1.5.'],ac=[['piano','..x...x.',0,1,.4],['banxo','x.x.x.x.',0,.5,.4]],kit=8,dr={'k':'x...x...','s':'..o...oo','y':'x.xxx.xx'},mix=dict(d=-9,b=-6,c=-7))
+t('preparados','entre','Preparados',152,8,
+ ['Dm7 G7 Cmaj7 Am7 Dm7 G7 C6 C6',"f2 e f a2 g f|g2 f g b2 a g|c'2 b a g2 a b|c'4 z4|f2 e f a2 g f|g2 a b d'2 c' b|c'2 b a g2 e2|c'2 z6"],
+ ['Fmaj7 Em7 Dm7 Cmaj7 Fmaj7 Em7 Dm7 G7',"a2 g a c'2 b a|b2 a g e4|f2 g a d'2 c' b|c'2 b a g4|a2 g a c'2 b a|g2 a b e'2 d' c'|d'2 c' b a2 g f|g2 a2 b2 z2"],
+ v=[[('tpt',0,1)],[('tsax',0,1),('tpt',0,.7)],[('metais',0,1)]],h=1,ff=.72,ba=['bx','1..1.5..'],ac=[['clavi','..x..x.x',0,1,.35],['orgr','x.....x.',0,.6,.8]],kit=8,dr={'k':'x..x..x.','s':'..x...x.','h':'xoxoxoxo','p':'....x...'},cala=[(0,7,2),(1,7,2),(2,7,6)],mix=dict(d=-5,b=-5,c=-8))
+t('agora','entre','Que vén agora?',130,8,
+ ['C C G7 G7 G7 G7 C C',"e f ^f g c'2 g2|e2 g2 c4|d e f ^f g2 b2|f2 d2 B4|g ^g a b d'2 b2|a g f d B2 d2|e g c' e' d' c' a g|c'2 z6"],
+ ['F F C C D7 D7 G7 G7',"a2 c'2 a2 f2|c2 f2 a4|g2 c'2 g2 e2|c2 e2 g4|^f2 a2 c'2 a2|d2 ^f2 a4|g f e d B2 d2|g2 z2 g2 z2"],
+ forma='AABA',v=[[('cl',0,1)],[('sord',0,1),('cl',-1,.5)],[('tpt',0,1),('cl',0,.6)],[('tpt',0,1),('cl',0,.7)]],ff=.8,ba=['tuba','1.5.1.5.'],ac=[['piano','..x...x.',0,1,.4],['banxo','x.x.x.x.',0,.5,.4]],kit=8,dr={'k':'x...x...','s':'..o...oo','y':'x.xxx.xx'},
+ # remate de cada frase de oito compases: a banda para e queda un oco; na segunda volta, catro compases de golpe seco (stop-time)
+ cala=[(0,7,2),(1,7,2),(2,7,2),(3,7,2)],seco=[(1,0),(1,1),(1,2),(1,3)],toc=[(0,7,4,'w'),(0,7,5,'w'),(1,7,4,'w'),(1,7,5,'W'),(2,7,3,'w'),(2,7,6,'s'),(2,7,7,'s'),(3,7,4,'w'),(3,7,5,'w'),(3,7,6,'c')],mix=dict(d=-9,b=-6,c=-7))
 t('escaparate','entre','Escaparate',116,8,
  ['G C D7 G G Em Am7 D7',"d2 g2 z b2 g|e'2 c'2 g4|z a2 a c'2 a2|b4 z4|d'2 b2 z g2 b|e'2 b2 g4|z c'2 c' b a2 g|f2 a2 d4"],
  ['C G Am7 D7 C Bm7 Am7,D7 G',"e'3 d' c'2 g2|d'3 b g4|c'3 b a2 e2|a2 f2 d4|e'3 d' c'2 e'2|d'3 b f4|c'2 a2 f2 a2|g4 z4"],
  ks=1,v=[[('steel',0,1)],[('steel',0,1),('fl',0,.6)],[('tpt',0,.9),('sax',0,.6)]],h=1,ff=.85,ba=['bx','1..5..8.'],ac=[['limpa','..x...x.',0,1,.35],['mar','0.12.102',0,.7,.6]],kit=8,dr={'k':'x...x...','r':'..x..x..','m':'xoxoxoxo','u':'...x..xx'},mix=dict(d=-8,b=-6,c=-7))
 # ---------------- festa: as de sempre -----------------
-tun(0,vel=.78,H='D D A A D G A D',k_=2,v=[[('gaita',0,1)],[('gaita',0,1),('fl',1,.4)],[('acor',0,1),('fid',0,.6)]],forma='AAA',ff=.97,ba=['cb','1..5..'],ac=[['ace','x..x..',0,.9,.8],['acor','x.....',0,.5,1]],kit=8,dr={'p':'XoxXox','u':'x..x..','k':'x.....'},mix=dict(d=-7,b=-9,c=-9))
+tun(0,vel=.86,H='D D A A D G A7 D',k_=2,v=[[('acor',0,1)],[('fl',0,1)],[('acor',0,1),('fl',1,.45)]],forma='AAA',ff=.8,ba=['cb','1..5..'],ac=[['nai','..x..x',0,1,.5]],kit=8,dr={'p':'XooXoo','k':'x.....'},mix=dict(d=-11,b=-8,c=-10))
 t('t1','festa','Charanga',152,8,
  ['F C7 C7 F F Bb C7 F',"c2 f2 a2 g f|g2 e2 c4|c2 e2 b2 a g|a2 f2 c4|c'3 a f2 a2|d'4 b4|c' b g e c2 e2|f4 z4"],
  ['Bb F C7 F Bb F Gm,C7 F',"d'2 d' c' b2 d'2|c'2 c' b a4|b2 b a g2 b2|a2 a g f4|d'2 d' c' b2 d'2|f'3 d' c'2 a2|b2 d'2 c'2 e2|f4 z4"],
  ks=-1,v=[[('tpt',0,1),('cl',0,.5)],[('tpt',0,1),('sax',0,.6)],[('metais',0,1),('pic',1,.35)]],h=1,ff=.8,ba=['tuba','1...5...'],ac=[['tbn','..x...x.',0,1,.4],['sax','..x...x.',0,.6,.4]],kit=8,dr={'B':'x...x...','s':'o.xxo.xX','c':'x.......|........','Y':'..x...x.'},mix=dict(d=-6,b=-6,c=-9))
-tun(2,vel=.6,H='Am Am E7 E7 Am Dm E7 Am',k_=0,v=[[('cl',0,1)],[('mando',0,1),('fid',0,.6)]],ff=.92,ba=['cb','1...5...'],ac=[['nai','..x...x.',0,1,.5],['acor','x.......',0,.45,.95]],kit=8,dr={'p':'x.xxx.xx','k':'x...x...'},mix=dict(d=-9,b=-7,c=-8))
+t('t2','festa','Romaría en menor',126,8,
+ ['Am Am Dm Am Am Dm E7 Am',"e2 e d c2 d e|e f e d c4|d2 d e f2 e d|e2 d c A4|e2 e d c2 d e|f2 g a f4|e2 d c B2 ^G2|A4 z4"],
+ ['C G F C Dm Am E7 Am',"g2 g a g2 f e|d2 e f g4|a2 a b a2 g f|g2 f e c4|f2 f g a2 g f|e2 d c A2 c2|B2 c d e2 d B|A6 z2"],
+ k_=0,v=[[('acor',0,1)],[('cl',0,1)],[('acor',0,1),('cl',0,.6)]],ff=.85,ba=['cb','1...5...'],ac=[['nai','..x...x.',0,1,.5]],kit=8,dr={'p':'x.xxx.xx','k':'x...x...'},mix=dict(d=-10,b=-7,c=-9))
 tun(3,vel=.72,H='F F C7 C7 Bb F C7 F',k_=-1,v=[[('cali',0,1)],[('acor',0,1),('pic',0,.6)]],ff=.85,ba=['tuba','1.....'],ac=[['acor','..x.x.',0,1,.4]],kit=8,dr={'k':'x.....','h':'..x.x.','z':'x.....'},mix=dict(d=-10,b=-6,c=-7))
 tun(4,vel=.66,H='E F E E Am G F E',k_=0,v=[[('tpt',0,1)],[('metais',0,1),('cl',0,.5)]],ff=.88,ba=['tuba','1...5...'],ac=[['tbn','..x...x.',0,.8,.4],['nai','x.xxx.x.',0,.9,.4]],kit=8,dr={'s':'x.xxx.x.','B':'x...x...','a':'x.oox.oo'},mix=dict(d=-9,b=-6,c=-8))
 tun(5,vel=.72,H='Am Am F F Dm Dm E E',k_=0,v=[[('limpa',-1,1)],[('tsax',-1,1),('limpa',-1,.5)]],ff=.8,ba=['bpua','1.1.5.5.'],ac=[['limpa','..x...x.',0,.8,.3],['orgr','x.......',0,.6,.95]],kit=8,dr={'k':'x..xx...','s':'..x...xx','y':'x.x.x.x.'},mix=dict(d=-5,b=-6,c=-9))
@@ -60,7 +68,7 @@ tun(6,vel=.68,H='C G7 G7 C F C G7 C',k_=0,v=[[('acor',0,1)],[('cl',0,1),('acor',
 tun(7,vel=.6,H='Dm Dm Gm Dm A7 A7 A7 Dm',k_=-1,v=[[('vl',0,1)],[('band',0,1),('vl',0,.5)]],ff=.97,ba=['piz','1..5a.5.'],bo=0,ac=[['nai','x..xx.x.',0,1,.6],['corl','x.......',0,.6,1]],kit=8,dr={'p':'x..xx.x.','a':'....oox.'},mix=dict(d=-12,b=-11,c=-7))
 tun(8,vel=.74,H='G7 G7 C7 C7 G7 D7 C7 G7',k_=1,sw=.17,v=[[('piano',0,1)],[('tsax',-1,1),('piano',0,.5)]],ff=.85,ba=['cb','1.3.5.6.'],ac=[['piano','..x..x..',0,.9,.35],['bpiano','1.3.5.6.',0,.8,.8]],kit=8,dr={'k':'x...x...','s':'..x...x.','y':'x.xxx.xx'},mix=dict(d=-7,b=-7,c=-6))
 tun(9,vel=.8,H='D Bm G A D Bm G A',k_=2,v=[[('tpt',-1,1),('tbn',-1,.6)],[('tsax',-1,1),('tpt',-1,.8)]],h=1,ff=.75,ba=['bx','1.3.5.3.'],ac=[['limpa','.x.x.x.x',1,1,.22],['orgr','.x.x.x.x',0,.7,.3]],kit=8,dr={'k':'....x...','r':'....x...','s':'....X...','h':'xoxoxoxo'},dr2={'k':'x...x...','s':'..X...X.','h':'xoxoxoxo'},mix=dict(d=-4,b=-5,c=-6))
-tun(10,vel=.74,H='C C G7 G7 G7 G7 C C',k_=0,v=[[('fl',0,1),('mando',0,.5)],[('acor',0,1),('fl',1,.4)],[('gaita',0,1)]],forma='AAA',ff=.85,ba=['cb','1.....'],ac=[['ace','x.xxxx',0,1,.5]],kit=8,dr={'a':'x.xxxx','p':'x..x..','k':'x.....'},mix=dict(d=-9,b=-7,c=-8))
+tun(10,vel=.74,H='C C G7 G7 G7 G7 C C',k_=0,v=[[('fl',0,1)],[('acor',0,1)],[('acor',0,1),('fl',1,.5)]],forma='AAA',ff=.78,ba=['cb','1.....'],ac=[['nai','..x.x.',0,1,.4]],kit=8,dr={'a':'x..x.x','p':'x.....'},mix=dict(d=-11,b=-7,c=-10))
 tun(11,vel=.74,H='Am Am Dm Am E7 Am E7 Am',k_=0,v=[[('mando',0,1)],[('mando',0,1),('acor',0,.7)],[('mando',0,1),('vl',0,.7)]],forma='AAA',ff=.85,ba=['cb','1..5..'],ac=[['nai','x.xx.x',0,1,.5],['acor','x..x..',-1,.45,.5]],kit=8,dr={'p':'XoxXox','k':'x..x..'},mix=dict(d=-9,b=-7,c=-8))
 tun(12,vel=.62,H='D D Cm D Gm D Cm D',k_=-2,v=[[('cl',0,1)],[('vl',0,1),('cl',0,.7)]],ff=.82,ba=['tuba','1...5...'],ac=[['acor','..x...x.',0,1,.35],['piano','..x...x.',0,.7,.3]],kit=8,dr={'k':'x...x...','s':'..xo..xo','Y':'..x...x.'},mix=dict(d=-10,b=-6,c=-8))
 tun(13,vel=.7,H='G G C G G Em D G',k_=1,v=[[('ace',0,1),('fid',0,.6)],[('armo',0,1),('ace',0,.7)]],ff=.85,ba=['cb','1...5...'],ac=[['banxo','0212021202120212',0,1,.8],['ace','..x...x.',0,.9,.4]],kit=40,dr={'k':'x...x...','s':'ooxoooxo'},mix=dict(d=-9,b=-6,c=-7))
@@ -69,9 +77,12 @@ tun(15,vel=.66,H='F C7 C7 F Bb F C7 F',k_=-1,v=[[('fl',0,1)],[('tpt',0,1),('tbn'
 # ---------------- carreira -----------------
 vello('afondo',v=[[('over',-1,1)],[('over',-1,1),('orgr',0,.5)],[('dist',-1,1)]],k_=3,ff=.9,ba=['bpua','11111111'],ac=[['muda','xxxxxxxx',-1,.9,.4],['orgr','x.......',0,.6,1]],kit=16,dr={'k':'x..xx...','s':'..X...X.','h':'xxxxxxxx'},mix=dict(d=-4,b=-5,c=-8))
 vello('senfreos',v=[[('saw2',-1,1)],[('saw2',0,.8),('smet',-1,.8)],[('smet',0,1)]],k_=1,ff=.88,ba=['sb','1.11.111'],ac=[['poli','0120120201201202',0,.8,.6],['scor','x.......',0,.6,1]],kit=24,dr={'k':'x...x...','s':'..X...X.','h':'xoxoxoxo'},mix=dict(d=-4,b=-5,c=-9))
-vello('galope',v=[[('xil',0,1),('vl',0,.5)],[('fl',0,1),('xil',0,.7)],[('tpt',0,1),('vl',0,.5)]],k_=1,ff=.6,ba=['tuba','1.5.1.5.'],bl=.45,ac=[['piz','.x.x.x.x',0,1,.4],['trompa','..x...x.',0,.7,.35]],kit=48,dr={'s':'xooxooxo','B':'x...x...','Y':'..x...x.'},mix=dict(d=-9,b=-7,c=-7))
+vello('galope',v=[[('xil',0,1)],[('cl',0,1),('xil',0,.6)],[('tpt',0,1),('xil',0,.5)]],k_=1,ff=.6,ba=['tuba','1...5...'],bl=.45,ac=[['piano','..x...x.',0,1,.3],['tbn','..x...x.',0,.6,.3]],kit=8,dr={'k':'x...x...','s':'..x...x.','w':'x.xxx.xx'},mix=dict(d=-8,b=-6,c=-8))
 vello('contrarreloxo',v=[[('metais',-1,1)],[('metais',-1,1),('cor',0,.8)],[('tpt',-1,1),('smet',-1,.6)]],k_=2,ff=.82,ba=['bpua','1.1.5.8.'],ac=[['limpa','x..x..x.',0,.9,.5],['cor','x.xxx.xx',0,.8,.35]],kit=16,dr={'k':'x..xx.x.','s':'..X...X.','h':'xoxoxoxo'},mix=dict(d=-4,b=-5,c=-8))
-vello('dousrodas',v=[[('limpa',0,1)],[('limpa',0,.9),('glock',1,.5)],[('asub',0,1)]],k_=0,ff=.88,ba=['bx','1.1.1.5.'],ac=[['uke','x.xxx.xx',0,1,.45],['rhodes','x.......',0,.6,1]],kit=8,dr={'k':'x.x.x.x.','n':'..x...x.','p':'xoxoxoxo'},mix=dict(d=-6,b=-6,c=-7))
+t('dousrodas','carreira','Dúas rodas',150,8,
+ ['C G Am F C G F G',"e2 f g g2 f e|d3 e d4|c2 d e e2 d c|A3 c c4|e2 f g g2 a g|b3 a g4|a2 b c' a2 g f|g6 z2"],
+ ['Am Em F C Dm Am F G',"c'3 b a2 b c'|b3 a g4|a3 g f2 g a|g3 f e4|f2 e d f2 g a|c'2 b a e4|f2 g a c'2 b a|b2 a b d'4"],
+ k_=0,v=[[('limpa',0,1)],[('limpa',0,.9),('glock',1,.5)],[('asub',0,1)]],ff=.88,ba=['bx','1.1.1.5.'],ac=[['uke','x.xxx.xx',0,1,.45],['rhodes','x.......',0,.6,1]],kit=8,dr={'k':'x.x.x.x.','n':'..x...x.','p':'xoxoxoxo'},mix=dict(d=-6,b=-6,c=-7))
 # ---------------- tensión -----------------
 vello('contaatras',v=[[('piz',-1,1)],[('piz',0,1),('cl',-1,.7)],[('cor',0,1)]],k_=0,ff=.8,ba=['vc','1.1.1.1.'],bl=.4,ac=[['trem','x.......',0,.8,1],['timp','1.......',-1,.8,.8]],kit=48,dr={'w':'x.o.x.o.','h':'....x...'},dr2={'w':'x.o.x.o.','B':'x..x..x.','s':'oooooo.X'},mix=dict(d=-10,b=-6,c=-8))
 vello('fio',v=[[('mar',0,1)],[('mar',0,1),('cl',-1,.8)],[('sord',-1,1),('vl',0,.6)]],k_=-3,ff=.85,ba=['cb','1.5.1.a'],ac=[['piz','..x.x.x',0,1,.4],['trem','x......',0,.6,1]],kit=40,dr={'y':'x.x.x.x','r':'..x....','k':'x...x..'},dr2={'k':'x...x..','s':'..x...x','y':'xoxoxox'},mix=dict(d=-9,b=-5,c=-8))
@@ -97,7 +108,7 @@ t('pensa','enxeno','Pensa, pensa',108,8,
  ['C G Am Em F C Dm7 E7',"g3 e c'2 g2|b3 d' g4|a3 c' e'2 c'2|b4 g4|a3 c' f'2 e' d'|e'3 c' g4|f2 a2 d'2 c'2|b2 ^g2 e4"],
  v=[[('piz',0,1),('glock',0,.35)],[('clave',0,1)],[('fl',0,1),('piz',0,.5)]],ff=.85,ba=['vc','1...3...'],bl=.6,ac=[['piz','..x...x.',0,1,.4],['clave','0121',0,.5,.8]],kit=48,dr={'w':'x.o.x.o.'},mix=dict(d=-15,b=-7,c=-8))
 # ---------------- misterio -----------------
-vello('faiado',v=[[('asub',0,1)],[('cel',0,1),('asub',0,.5)],[('oohs',0,1),('vl',0,.6)]],k_=-3,ff=.98,ba=['cb','1...5...'],ac=[['piz','..x...x.',0,1,.4],['oohs','x.......',-1,.6,1],['orgr','x.......',0,.3,1]],kit=48,dr={'w':'x.o.o.o.','B':'x.......'},mix=dict(d=-13,b=-7,c=-7))
+vello('faiado',esva=1,v=[[('asub',0,1)],[('cel',0,1),('asub',0,.6)],[('oohs',0,1),('asub',0,.6)]],k_=-3,ff=.98,ba=['cb','1...5...'],ac=[['piz','..x...x.',0,1,.4],['oohs','x.......',-1,.6,1],['orgr','x.......',0,.3,1]],kit=48,dr={'w':'x.o.o.o.','B':'x.......'},mix=dict(d=-13,b=-7,c=-7))
 vello('cama',v=[[('fag',0,1)],[('cl',0,1),('fag',0,.7)],[('cl',0,1),('xil',0,.6)]],k_=-4,ff=.65,ba=['piz','1...5...'],bo=0,ac=[['piz','..x...x.',0,1,.35],['trem','x.......',0,.5,1]],kit=48,dr={'w':'x.x...x.','B':'x.......'},mix=dict(d=-12,b=-9,c=-8))
 # ---------------- gran final: épicas -----------------
 vello('granfinal',v=[[('trompa',0,1),('tpt',0,.7)],[('tpt',0,1),('cor',0,.7)],[('metais',0,1),('cor',1,.6),('coro',0,.5)]],h=1,k_=2,bpm=112,ff=.93,ba=['cbtb','1...5...'],ac=[['cor','x.xxx.x.',0,.8,.45],['trompa','x.......',0,.6,1],['timp','1..11.1.',-1,.8,.6]],kit=48,dr={'s':'x.ooxooo','B':'x...x...','c':'x.......|........|........|........'},mix=dict(d=-7,b=-6,c=-7))

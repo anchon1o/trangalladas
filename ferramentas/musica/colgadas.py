@@ -3,7 +3,7 @@ import json,os,subprocess,numpy as np
 from temas import T
 from motor import monta
 SF='/home/claude/tg/sf';env={**os.environ,'BANCO':SF+'/package/MuseScore_General_Lite.sf3.wasm'}
-ids='preparados t0 t1 t4 t5 t9 t11 t13 afondo senfreos contrarreloxo dousrodas cordafrouxa pulso menos cama granfinal estadio heroes asalto'.split();A=[S for S in T if S['id'] in ids];J=[]
+import sys;ids=sys.argv[1:] or [S['id'] for S in T];A=[S for S in T if S['id'] in ids];J=[]
 for S in A:G,d=monta(S);J.append(dict(id=S['id'],dur=d,g=G,fx={},saida=f'/tmp/c_{S["id"]}.f32'))
 json.dump(J,open('/tmp/c.json','w'));print(subprocess.run(['node','son.mjs','/tmp/c.json'],cwd=SF,env=env,capture_output=True,text=True).stderr[:500])
 for j in J:

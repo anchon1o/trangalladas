@@ -27,6 +27,22 @@ def harmo(S,sec):
         cs=c.split(',');R+=[(i*m+j*m/len(cs),m/len(cs),cor(x)) for j,x in enumerate(cs)]
     return R
 def pats(p,i):q=p.split('|');return q[i%len(q)]
+def esvara(R,p,M,tm,v):
+    """frauta de émbolo: cada frase é un só son que esvara dunha nota á outra, máis tempo canto maior é o salto"""
+    import math
+    Fr=[]
+    for x,d,no in M:
+        if Fr and abs(Fr[-1][-1][0]+Fr[-1][-1][1]-x)<.01 and len(Fr[-1])<8 and x%16:Fr[-1].append((x,d,no))
+        else:Fr.append([(x,d,no)])
+    for f in Fr:
+        a=tm(f[0][0]);b=tm(f[-1][0]+f[-1][1])-.12;ba=sorted(n for _,_,n in f)[len(f)//2];B=[];t=a
+        while t<b:
+            i=max(k for k,(x,_,_) in enumerate(f) if tm(x)<=t+1e-6);no=f[i][2]
+            if i+1<len(f):
+                t1=tm(f[i+1][0]);du=min(.06+.035*abs(f[i+1][2]-no),.38,(t1-tm(f[i][0]))*.6);q=(t-(t1-du))/du
+                if q>0:q=min(1,q);no+=(f[i+1][2]-no)*(q*q*(3-2*q))
+            q=min(1,max(0,(t-tm(f[i][0])-.15)/.4));B.append((round(t,4),round(no-ba+.22*q*math.sin(t*33),3)));t+=.008
+        R.append((round(max(0,a),4),round(b-a,4),p,ba,v,B))
 # onde soa ben cada instrumento cando leva a melodía: se a partitura cae fóra, baixa ou sobe oitavas enteiras
 RAN=dict(fl=(62,93),cl=(50,84),sord=(54,79),tpt=(54,82),tbn=(40,72),trompa=(43,77),tsax=(46,77),sax=(50,81),fag=(34,69),oboe=(60,86),ci=(52,79),vl=(57,93),fid=(57,89),pic=(74,105),metais=(48,80),acor=(55,86),mando=(55,90),over=(45,84),dist=(45,84),limpa=(45,84),jazz=(45,81),vib=(53,88),mar=(48,88),steel=(55,88),band=(50,88),gaita=(55,81),coro=(48,79),oohs=(48,79),armo=(57,88),smet=(45,86),smet2=(45,90),saw2=(45,88),cel=(60,103),clave=(45,87),ace=(45,84),xil=(65,103),asub=(72,103),piz=(45,86),cali=(60,91),cor=(55,93),piano=(48,93),poli=(50,88),banxo=(50,82),glock=(76,108))
 def oit(p,o,M,tr):
@@ -41,7 +57,13 @@ def monta(S):
     rnd=random.Random(S['id']);m=S['m'];F=S.get('forma','AAB');u=30/S['bpm'];sw=S.get('sw',0);ks=S.get('ks',0);kk=S.get('k_',ks);tr=S.get('tr',0)
     G=dict(l=[],b=[],c=[],d=[]);tm=lambda x:(x+(sw*2 if abs(x%2-1)<.01 else sw if x%2 in(.5,1.5) else 0))*u
     esc={(x+7*kk)%12 for x in(0,2,4,5,7,9,11)};n0=0;prev=None
+    CA={(a,b):c for a,b,c in S.get('cala',[])};SE=set(S.get('seco',[]))
     def pon(g,p,x,d,no,v,le=1,j=.004):
+        if g in'bcd' and p!=('D',S['kit'],1):
+            z=x-n0;k=(vi,int(z//m));y=z%m
+            if k in CA and y>=CA[k]-.01 or k in SE and y>.06*3:return
+            if k in CA:d=min(d,max(.5,(CA[k]-y)*.8))
+            if k in SE:d=min(d,1)
         a=max(0,tm(x)+(rnd.uniform(-j,j) if x>0 else 0));e=max(a+.04,tm(x)+(tm(x+d)-tm(x))*le);a-=TAR.get(p[0],0) if not isinstance(p[0],(tuple,str)) else 0;G[g].append((round(a,4),round(max(.04,e-a),4),p,int(no+tr),max(1,min(127,round(v*rnd.uniform(.95,1.05))))))
     for vi,sc in enumerate(F):
         sec=S[sc];H=harmo(S,sec);nb=len(sec[0].split());Mel=sec[1] if isinstance(sec[1],list) else abc(sec[1],ks,m)
@@ -49,6 +71,7 @@ def monta(S):
         # ---- melodía
         for iv,(p,o,g) in enumerate(S['v'][vi]):
             o=oit(p,o,Mel,tr)
+            if S.get('esva') and p=='asub':esvara(G['l'],(P[p],iv),[(n0+x,d,no+12*o+tr) for x,d,no in Mel],tm,round(100*(.55+.45*g)));continue
             for x,d,no in Mel:
                 ac=1 if x%m==0 else .94 if x%2==0 else .87
                 pon('l',(P[p],iv),n0+x,d,no+12*o,100*ac*(.55+.45*g),S.get('ff',.9) if d<3 else max(.9,S.get('ff',.9)))
@@ -108,7 +131,7 @@ def monta(S):
         KK=dict(k=36,s=38,S=40,r=37,h=42,o=46,c=49,Y=59,y=51,p=54,m=70,g=73,G=74,w=76,W=77,n=39,C=56,j=69,q=75,u=64,v=62,V=63,T=45,z=81,K=35,B=35,a=85)
         NI=dict(h=62,o=66,y=66,m=58,p=70,g=74,C=60,n=80,r=74,w=78,z=70,Y=70)
         for b in range(nb):
-            ul=b==nb-1 and 's' in''.join(DR) and m==8 and S['kit'] in(8,16,24)
+            ul=b==nb-1 and (vi,b) not in CA and 's' in''.join(DR) and m==8 and S['kit'] in(8,16,24)
             for L,pa in DR.items():
                 pa=pats(pa,b);st=m/len(pa)
                 for k,q in enumerate(pa):
@@ -116,6 +139,8 @@ def monta(S):
                     pon('d',('D',S['kit']),n0+b*m+k*st,st,KK[L],NI.get(L,92)*dict(X=1.2,o=.55).get(q,1),1,.003)
             if ul:
                 for k,(no,ve) in enumerate([(38,70),(38,84),(48,90),(45,100)]):pon('d',('D',S['kit']),n0+b*m+6+k*.5,.5,no,ve,1,.003)
+        for a,b,c,L in S.get('toc',[]):
+            if a==vi:pon('d',('D',S['kit'],1),n0+b*m+c,.5,KK[L],96,1,.002)
         n0+=nb*m
     return G,n0*u
 def revisa(S):

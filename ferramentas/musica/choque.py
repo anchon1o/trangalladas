@@ -6,7 +6,7 @@ for S in T:
     for sc in S.get('forma','AAB'):
         for a,l,(r,I) in harmo(S,S[sc]):C.append(((n0+a)*u,(n0+a+l)*u,{(r+i+S.get('tr',0))%12 for i in I}))
         n0+=len(S[sc][0].split())*m
-    N=[(a,a+e,n,p[1]) for g in'lbc' for a,e,p,n,v in G[g]];out={}
+    N=[(a,a+e,n,p[1]) for g in'lbc' for a,e,p,n,v,*_ in G[g]];out={}
     for i,(a,b,n,p) in enumerate(N):
         for (c,e,k,q) in N[i+1:]:
             if (n-k)%12 in(1,11):

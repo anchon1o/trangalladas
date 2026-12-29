@@ -6,7 +6,7 @@ for k,v in P.items():N.setdefault(v,k)
 for S in T:
     G,d=monta(S);q={}
     for g in'lbc':
-        for a,e,p,n,v in G[g]:
+        for a,e,p,n,v,*_ in G[g]:
             k=N.get(p[0]);
             if k in R:
                 z=q.setdefault((g,k,p[1]),[200,0]);z[0]=min(z[0],n);z[1]=max(z[1],n)
