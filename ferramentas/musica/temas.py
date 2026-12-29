@@ -40,7 +40,7 @@ t('cafe','menu','Café con xeo',92,8,
 t('preparados','entre','Preparados',132,8,
  ['Dm7 G7 Cmaj7 Am7 Dm7 G7 C6 C6',"z f2 f a2 f2|g2 z d g2 b2|z c'2 b g2 e2|a4 z2 g2|z f2 f a2 c'2|b2 z g b2 d'2|c'2 z g c'2 g2|c'4 z4"],
  ['Fmaj7 Em7 Dm7 Cmaj7 Fmaj7 Em7 Dm7 G7',"a2 c'2 z a2 c'|b4 g4|f2 a2 z f2 a|g4 e4|a2 c'2 z a2 c'|d'2 b2 g4|a2 a2 c'2 a2|g2 g2 b2 d'2"],
- v=[[('tpt',0,1),('tbn',-1,.6)],[('tsax',0,1),('tpt',0,.7)],[('metais',0,1)]],h=1,ff=.72,ba=['slap','1..1.51a'],ac=[['clavi','..x..x.x',0,1,.35],['orgr','x.....x.',0,.6,.8]],kit=8,dr={'k':'x..x..x.','s':'..x...x.','h':'xoxoxoxo','p':'....x...'},mix=dict(d=-5,b=-5,c=-8))
+ v=[[('tpt',0,1),('tbn',-1,.6)],[('tsax',0,1),('tpt',0,.7)],[('metais',0,1)]],h=1,ff=.72,ba=['bx','1..1.5..'],ac=[['clavi','..x..x.x',0,1,.35],['orgr','x.....x.',0,.6,.8]],kit=8,dr={'k':'x..x..x.','s':'..x...x.','h':'xoxoxoxo','p':'....x...'},mix=dict(d=-5,b=-5,c=-8))
 vello('agora',v=[[('cl',0,1)],[('sord',0,1),('cl',-1,.5)],[('tpt',0,1),('cl',0,.6)]],ff=.8,ba=['tuba','1.5.1.5.'],ac=[['piano','..x...x.',0,1,.4],['banxo','x.x.x.x.',0,.5,.4]],kit=8,dr={'k':'x...x...','s':'..o...oo','y':'x.xxx.xx'},mix=dict(d=-9,b=-6,c=-7))
 t('escaparate','entre','Escaparate',116,8,
  ['G C D7 G G Em Am7 D7',"d2 g2 z b2 g|e'2 c'2 g4|z a2 a c'2 a2|b4 z4|d'2 b2 z g2 b|e'2 b2 g4|z c'2 c' b a2 g|f2 a2 d4"],
