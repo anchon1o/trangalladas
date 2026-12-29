@@ -22,7 +22,7 @@ G.pelexa={bg:'#6cc3ee',T:50,ctl:{o:'h',k:'duo',b:[Z(0,0,0,.5,1,'#2f66e0','all','
    const q=clamp(p.dm/110);tag(c,p,p.x,p.y+20,23,130);txt(c,p.dm+'%',p.x,p.y-126-(hm?70:0),30,q<.3?'#fff':q<.65?'#ffc62b':'#ff5a4a',{sh:INK,shd:3});if(p.y<20){poly(c,[[clamp(p.x,40,1560)-18,40],[clamp(p.x,40,1560)+18,40],[clamp(p.x,40,1560),12]],p.col)}fxd(c,g,p,p.x,p.y-160)}
   for(const e of g.ef){const u=(g.t-e.t)/.35,z=(e.b?74:46)*(.5+u);c.globalAlpha=1-u;for(let i=0;i<7;i++){const a=i/7*TAU;limb(c,e.x+cos(a)*z*.5,e.y+sin(a)*z*.5,e.x+cos(a)*z,e.y+sin(a)*z,0,9,i%2?'#ffc62b':'#fff')}c.globalAlpha=1}
   const sp=min(184,1380/g.n);g.P.forEach((p,i)=>{const x=60+sp*(i+.5);rr(c,x-sp/2+4,14,sp-8,62,20,p.col);txt(c,p.pl.name,x-sp*.13,46,24,CH[p.ch].ink?INK:'#fff',{max:sp*.56});txt(c,p.pts,x+sp*.3,46,38,CH[p.ch].ink?INK:'#fff',{max:sp*.26});if(p.dead)fxd(c,g,p,x,150)})},
- mz(c,x,y,r,s){c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);rr(c,-6,-20,12,74,5,'#7c3626');rr(c,-40,-50,80,42,10,INK);rr(c,-36,-46,72,34,8,'#e8382f');rr(c,-36,-46,14,34,6,'#ffc62b');rr(c,22,-46,14,34,6,'#ffc62b');c.restore()}};
+ mz(c,x,y,r,s){c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);rr(c,-6,-20,12,74,5,'#7c3626');rr(c,-40,-50,80,42,10,'#e8382f');rr(c,-36,-46,72,34,8,'#e8382f');rr(c,-36,-46,14,34,6,'#ffc62b');rr(c,22,-46,14,34,6,'#ffc62b');c.restore()}};
 
 /* petardos nun labirinto de caixas; ao final as paredes van pechando */
 G.petardos={bg:'#8fce5a',T:80,noclock:1,C:15,R:9,S:82,X0:185,Y0:108,ctl:{o:'h',k:'duo',b:[Z(0,0,0,.6,1,'#2f66e0','all','arr'),Z('A',.6,0,.4,1,CO.v,'circ','petardo')]},
